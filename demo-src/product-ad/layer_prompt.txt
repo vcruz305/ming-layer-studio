@@ -1,0 +1,9 @@
+Decompose this image into 6 layers with the following specifications:
+
+Number of layers: 6
+Layer 1: Subline text. The small light-grey sans-serif line "Wireless noise-cancelling headphones" directly under the headline in the upper left; isolate only the letters on a transparent canvas.
+Layer 2: Headline text. The large bold white condensed headline "SOUND, UNLAYERED" in one line across the upper left third; isolate only the letters on a transparent canvas.
+Layer 3: Product. The sleek matte-teal wireless over-ear headphones floating centre-right, with the thin silver headband and soft highlights on the ear cups; keep the exact shape and position, transparent elsewhere.
+Layer 4: Contact shadow. A soft dark translucent teal elliptical shadow on the ground directly beneath the headphones; transparent elsewhere.
+Layer 5: Accent shapes. A large translucent coral circle at the upper right behind the headphones, a thin amber ring at the lower left, and a pale mint triangle near the bottom centre; transparent elsewhere.
+Layer 6: Background. Smooth teal-to-deep-blue gradient stage filling the full canvas with soft studio lighting from the upper left.

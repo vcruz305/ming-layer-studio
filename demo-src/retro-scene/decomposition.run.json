@@ -1,0 +1,90 @@
+{
+ "run_id": "layer_mls_retro_scene",
+ "task": "layer-decompose",
+ "model": "models/Ming-Image-0.2-Design-Layer",
+ "input_image": "mls-demo/inputs/mls_retro_scene.png",
+ "input_sha256": "8d3fb8c50b79ccae7252617dcae086530ef2fa4e7ed2a90cb02bc9fb453dd262",
+ "prompt_file": "mls-demo/prompts/mls_retro_scene.txt",
+ "prompt_sha256": "34f639534b85762e92bd06673aecea822ee2b623520c2369f6f064eff30e2d55",
+ "num_layers_parsed": 6,
+ "resolution_bucket": 1024,
+ "steps": 12,
+ "cfg": 2.0,
+ "seed": 42,
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "started": "2026-12-08T11:07:22-0800",
+ "generate_s": 669.7,
+ "ok": true,
+ "outputs": [
+  {
+   "file": "frame_00_composite.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_01.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_02.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_03.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_04.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_05.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_06.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "output_count": 7,
+ "host_memory": {
+  "method": "/proc/meminfo MemAvailable sampled every 0.2 s, system-wide",
+  "min_mem_available_gib": 32.6,
+  "mem_total_gib": 121.69,
+  "swap_growth_mib": 1.3
+ },
+ "cuda_memory": {
+  "method": "torch.cuda peak counters for this process during the job",
+  "max_allocated_gib": 71.97,
+  "max_reserved_gib": 82.85
+ },
+ "finished": "2026-12-08T11:18:33-0800"
+}

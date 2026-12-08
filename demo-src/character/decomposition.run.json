@@ -1,0 +1,130 @@
+{
+ "run_id": "layer_mls_character_r512",
+ "task": "layer-decompose",
+ "model": "models/Ming-Image-0.2-Design-Layer",
+ "input_image": "mls-demo/inputs/mls_character.png",
+ "input_sha256": "2edbb1f602301b03ae99de00d1d7c31a232b939bf14d193511eac418116f915a",
+ "prompt_file": "mls-demo/prompts/mls_character.txt",
+ "prompt_sha256": "2a806783a7be061c1ca6e7defbed31c8c38d9f033b17c57d221c734d9070114b",
+ "num_layers_parsed": 11,
+ "resolution_bucket": 512,
+ "steps": 12,
+ "cfg": 2.0,
+ "seed": 42,
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "started": "2026-12-08T11:18:33-0800",
+ "generate_s": 215.2,
+ "ok": true,
+ "outputs": [
+  {
+   "file": "frame_00_composite.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_01.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_02.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_03.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_04.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_05.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_06.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_07.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_08.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_09.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_10.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_11.png",
+   "size": [
+    426,
+    640
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "output_count": 12,
+ "host_memory": {
+  "method": "/proc/meminfo MemAvailable sampled every 0.2 s, system-wide",
+  "min_mem_available_gib": 49.46,
+  "mem_total_gib": 121.69,
+  "swap_growth_mib": 0.0
+ },
+ "cuda_memory": {
+  "method": "torch.cuda peak counters for this process during the job",
+  "max_allocated_gib": 59.12,
+  "max_reserved_gib": 66.16
+ },
+ "finished": "2026-12-08T11:22:09-0800"
+}

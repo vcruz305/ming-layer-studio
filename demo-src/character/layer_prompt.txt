@@ -1,0 +1,14 @@
+Decompose this image into 11 layers with the following specifications:
+
+Number of layers: 11
+Layer 1: Eyes. Two small glowing cyan robot eyes set in the teal visor band on the upper face.
+Layer 2: Eyewear (Visor Band). Teal visor band across the upper face of the cream-white robot head.
+Layer 3: Antenna. Short orange antenna with a yellow ball on top, rising from the crown of the head.
+Layer 4: Head (Source Base). Rounded cream-white robot head with a dark outline, without the visor and eyes.
+Layer 5: Satchel Strap. Brown leather strap crossing the teal chest diagonally from the left shoulder to the right hip.
+Layer 6: Topwear. Compact teal robot torso with a yellow chest badge and a short neck joint to the head.
+Layer 7: Held Parcel Box. Small brown parcel box held in the robot's right hand, intact and separate from the hand.
+Layer 8: Arms and Hands. Two thin articulated cream arms with cyan hands hanging at the sides of the torso.
+Layer 9: Bottomwear. Dark-blue robot waist with a yellow belt around the hips.
+Layer 10: Legs and Footwear (Both). Two sturdy dark-blue legs ending in rounded black boots, standing side by side without overlapping.
+Layer 11: Background. Plain pale grey backdrop with no scenery, text, shadows or symbols.

@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><defs><filter id="f"><feImage href="http://evil.example/fi.png"/></filter></defs><rect width="10" height="10" filter="url(#f)"/></svg>

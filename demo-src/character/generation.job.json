@@ -1,0 +1,16 @@
+{
+ "name": "mls_character",
+ "width": 1664,
+ "height": 2496,
+ "steps": 12,
+ "cfg": 1.0,
+ "seed": 42,
+ "prompt": "Original stylized full-body character illustration, flat vector style with clean dark outlines, portrait 2:3 composition, one character centred and standing in a neutral front-facing pose on a plain pale grey background. A cheerful round-headed robot courier: a rounded cream-white head with a teal visor band and two small cyan eyes, and a short orange antenna with a yellow ball on top. A compact teal torso with a yellow chest badge and a brown leather satchel strap crossing the chest. Two thin articulated cream arms with cyan hands, the right hand holding a small brown parcel box. A dark-blue waist with a yellow belt. Two sturdy dark-blue legs ending in rounded black boots. No text, no letters, no logos, no background scenery.",
+ "model": "models/Ming-Image-0.2-Design",
+ "ok": true,
+ "outputs": [
+  "ming-demo/outputs/t2i/mls_character/image_00.png"
+ ],
+ "generate_s": 131.5,
+ "min_mem_available_gib": 44.6
+}

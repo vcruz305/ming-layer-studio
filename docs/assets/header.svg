@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Ming Layer Studio</title>
+  <desc id="desc">Stacked translucent layer planes in teal and violet beside the name and tagline: Your images. Your layers. Your hardware.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1d23"/>
+      <stop offset="1" stop-color="#101216"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planeTV" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="planeVT" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="url(#glow)"/>
+
+  <!-- stacked layer planes (back to front, translucent) -->
+  <g stroke="#e5e7eb" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round">
+    <polygon points="96,300 400,300 456,410 152,410" fill="url(#planeTV)" fill-opacity="0.14"/>
+    <polygon points="146,250 450,250 506,360 202,360" fill="url(#planeVT)" fill-opacity="0.2"/>
+    <polygon points="196,200 500,200 556,310 252,310" fill="url(#planeTV)" fill-opacity="0.28"/>
+    <polygon points="246,150 550,150 606,260 302,260" fill="url(#planeVT)" fill-opacity="0.38"/>
+  </g>
+  <!-- layer edge highlights -->
+  <g fill="none" stroke="#5eead4" stroke-opacity="0.7" stroke-width="2.5" stroke-linejoin="round">
+    <polyline points="246,150 302,260 606,260"/>
+  </g>
+  <g fill="none" stroke="#c4b5fd" stroke-opacity="0.6" stroke-width="2" stroke-linejoin="round">
+    <polyline points="196,200 252,310 556,310"/>
+  </g>
+  <!-- small vertical guide dots marking the layer stack -->
+  <g fill="#5eead4" fill-opacity="0.9">
+    <circle cx="302" cy="260" r="5"/>
+    <circle cx="252" cy="310" r="5"/>
+    <circle cx="202" cy="360" r="5"/>
+    <circle cx="152" cy="410" r="5"/>
+  </g>
+
+  <!-- wordmark and tagline -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="640" y="186" font-size="56" font-weight="700" fill="#f3f4f6" letter-spacing="-1">Ming Layer Studio</text>
+    <text x="642" y="236" font-size="26" font-weight="500" fill="#2dd4bf">Your images. Your layers. Your hardware.</text>
+    <text x="642" y="290" font-size="20" fill="#9ca3af">Generate · Decompose · Edit · Vectorize · Export</text>
+    <text x="642" y="336" font-size="16" fill="#6b7280">Local-first layered image editing, in your browser.</text>
+    <text x="642" y="382" font-size="14" fill="#4b5563">Independent community project. Not affiliated with inclusionAI or Google.</text>
+  </g>
+</svg>

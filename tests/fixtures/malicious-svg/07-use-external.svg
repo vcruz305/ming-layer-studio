@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="10" height="10"><use href="http://evil.example/sprite.svg#a"/><use xlink:href="https://evil.example/sprite.svg#b"/></svg>

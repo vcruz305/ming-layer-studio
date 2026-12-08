@@ -1,0 +1,87 @@
+{
+  "id": "retro-scene",
+  "title": "Retro pixel-art side-scroller",
+  "description": "Original 16-bit pixel-art side-scroller scene decomposed into 6 semantic layers: background, far mountains, midground ruins, terrain, foreground grass and actors.",
+  "width": 1280,
+  "height": 720,
+  "source": "source.png",
+  "composite": "composite.png",
+  "thumbnail": "thumbnail.jpg",
+  "layers": [
+    {
+      "name": "Background",
+      "file": "layers/01-background.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Far",
+      "file": "layers/02-far.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Midground",
+      "file": "layers/03-midground.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Terrain",
+      "file": "layers/04-terrain.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Actors",
+      "file": "layers/05-actors.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Foreground",
+      "file": "layers/06-foreground.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    }
+  ],
+  "generation": {
+    "model": "inclusionAI/Ming-Image-0.2-Design",
+    "prompt": "16-bit pixel-art retro side-scrolling platformer environment, landscape 16:9, strict fixed side-on camera, crisp hard pixel edges, limited palette of warm dusk colours. Far background: a pale peach sky with a large pale-yellow sun near the top right. Far layer: distant layered violet mountain ranges across the horizon. Midground: crumbling grey-blue stone ruin towers and round dark-green pine trees on the left and right. Playable terrain: a continuous brown-earth ground strip with a bright green grass top along the lower third of the frame, with one raised stone ledge in the centre. Foreground: dark olive grass tufts and small bushes silhouetted along the very bottom edge, in front of the ground. Actors: a small pixel knight with a red cape and silver helmet standing on the grass at the left third, and one spinning gold coin collectible floating above the stone ledge on the right. No text, no HUD, no letters, no logos, no panels.",
+    "width": 2560,
+    "height": 1440,
+    "seed": 42,
+    "steps": 12,
+    "cfg": 1.0,
+    "ms": 110700,
+    "precomputed": true
+  },
+  "decomposition": {
+    "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+    "runtime": "Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)",
+    "mode": "semantic",
+    "prompt": "Decompose this image into 6 layers with the following specifications:\n\nNumber of layers: 6\nLayer 1: Foreground. Dark olive grass tufts and small bushes silhouetted along the very bottom edge of the scene; transparent elsewhere.\nLayer 2: Actors. A small pixel knight with a red cape and silver helmet standing on the grass at the left third, and one spinning gold coin floating above the stone ledge on the right; transparent elsewhere.\nLayer 3: Terrain. The continuous brown-earth ground strip with a bright green grass top along the lower third and one raised stone ledge in the centre; transparent elsewhere.\nLayer 4: Midground. Crumbling grey-blue stone ruin towers and round dark-green pine trees on the left and right; transparent elsewhere.\nLayer 5: Far. Distant layered violet mountain ranges across the horizon; transparent elsewhere.\nLayer 6: Background. Pale peach sky with a large pale-yellow sun near the top right, filling the full canvas.\n",
+    "workingSize": [
+      1280,
+      720
+    ],
+    "ms": 669700,
+    "seed": 42,
+    "steps": 12,
+    "cfg": 2.0,
+    "bucket": 1024,
+    "precomputed": true
+  }
+}

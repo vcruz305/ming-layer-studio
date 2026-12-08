@@ -1,0 +1,305 @@
+{
+  "demos": [
+    {
+      "id": "product-ad",
+      "title": "Product ad: wireless headphones",
+      "description": "Original generated product advertisement (matte-teal headphones, headline and subline text, accent shapes, contact shadow) decomposed into 6 semantic layers.",
+      "width": 1152,
+      "height": 864,
+      "source": "source.png",
+      "composite": "composite.png",
+      "thumbnail": "thumbnail.jpg",
+      "layers": [
+        {
+          "name": "Background",
+          "file": "layers/01-background.png",
+          "x": 0,
+          "y": 0,
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "name": "Accent shapes",
+          "file": "layers/02-accent-shapes.png",
+          "x": 0,
+          "y": 0,
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "name": "Contact shadow",
+          "file": "layers/03-contact-shadow.png",
+          "x": 0,
+          "y": 0,
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "name": "Product",
+          "file": "layers/04-product.png",
+          "x": 0,
+          "y": 0,
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "name": "Headline text",
+          "file": "layers/05-headline-text.png",
+          "x": 0,
+          "y": 0,
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "name": "Subline text",
+          "file": "layers/06-subline-text.png",
+          "x": 0,
+          "y": 0,
+          "w": 1152,
+          "h": 864
+        }
+      ],
+      "generation": {
+        "model": "inclusionAI/Ming-Image-0.2-Design",
+        "prompt": "Premium product advertisement, landscape 4:3 composition, studio lighting from the upper left. A sleek matte-teal wireless over-ear headphone floats centre-right on a smooth teal-to-deep-blue gradient stage, with soft highlights on the ear cups and a thin silver headband. Large bold white condensed sans-serif headline text reads exactly 'SOUND, UNLAYERED' in one line across the upper left third. Directly under the headline, a small light-grey sans-serif subline reads exactly 'Wireless noise-cancelling headphones'. Abstract geometric accent shapes: a large translucent coral circle behind the headphones at the upper right, a thin amber ring at the lower left, and a pale mint triangle near the bottom centre. A soft elliptical contact shadow sits on the ground under the headphones. Clean minimal high-end product-photography style. Render the text exactly as written, with no other text and no logos.",
+        "width": 2432,
+        "height": 1824,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 1.0,
+        "ms": 148500,
+        "precomputed": true
+      },
+      "decomposition": {
+        "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+        "runtime": "Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)",
+        "mode": "semantic",
+        "prompt": "Decompose this image into 6 layers with the following specifications:\n\nNumber of layers: 6\nLayer 1: Subline text. The small light-grey sans-serif line \"Wireless noise-cancelling headphones\" directly under the headline in the upper left; isolate only the letters on a transparent canvas.\nLayer 2: Headline text. The large bold white condensed headline \"SOUND, UNLAYERED\" in one line across the upper left third; isolate only the letters on a transparent canvas.\nLayer 3: Product. The sleek matte-teal wireless over-ear headphones floating centre-right, with the thin silver headband and soft highlights on the ear cups; keep the exact shape and position, transparent elsewhere.\nLayer 4: Contact shadow. A soft dark translucent teal elliptical shadow on the ground directly beneath the headphones; transparent elsewhere.\nLayer 5: Accent shapes. A large translucent coral circle at the upper right behind the headphones, a thin amber ring at the lower left, and a pale mint triangle near the bottom centre; transparent elsewhere.\nLayer 6: Background. Smooth teal-to-deep-blue gradient stage filling the full canvas with soft studio lighting from the upper left.\n",
+        "workingSize": [
+          1152,
+          864
+        ],
+        "ms": 764100,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 2.0,
+        "bucket": 1024,
+        "precomputed": true
+      }
+    },
+    {
+      "id": "character",
+      "title": "Robot courier (character rig)",
+      "description": "Original stylized robot courier decomposed in character-rig mode into 11 body-part layers, with the background as the back-most layer.",
+      "width": 426,
+      "height": 640,
+      "source": "source.png",
+      "composite": "composite.png",
+      "thumbnail": "thumbnail.jpg",
+      "layers": [
+        {
+          "name": "Background",
+          "file": "layers/01-background.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Legs and Footwear (Both)",
+          "file": "layers/02-legs-and-footwear-both.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Bottomwear",
+          "file": "layers/03-bottomwear.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Arms and Hands",
+          "file": "layers/04-arms-and-hands.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Held Parcel Box",
+          "file": "layers/05-held-parcel-box.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Topwear",
+          "file": "layers/06-topwear.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Satchel Strap",
+          "file": "layers/07-satchel-strap.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Head (Source Base)",
+          "file": "layers/08-head-source-base.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Antenna",
+          "file": "layers/09-antenna.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Eyewear (Visor Band)",
+          "file": "layers/10-eyewear-visor-band.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        },
+        {
+          "name": "Eyes",
+          "file": "layers/11-eyes.png",
+          "x": 0,
+          "y": 0,
+          "w": 426,
+          "h": 640
+        }
+      ],
+      "generation": {
+        "model": "inclusionAI/Ming-Image-0.2-Design",
+        "prompt": "Original stylized full-body character illustration, flat vector style with clean dark outlines, portrait 2:3 composition, one character centred and standing in a neutral front-facing pose on a plain pale grey background. A cheerful round-headed robot courier: a rounded cream-white head with a teal visor band and two small cyan eyes, and a short orange antenna with a yellow ball on top. A compact teal torso with a yellow chest badge and a brown leather satchel strap crossing the chest. Two thin articulated cream arms with cyan hands, the right hand holding a small brown parcel box. A dark-blue waist with a yellow belt. Two sturdy dark-blue legs ending in rounded black boots. No text, no letters, no logos, no background scenery.",
+        "width": 1664,
+        "height": 2496,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 1.0,
+        "ms": 131500,
+        "precomputed": true
+      },
+      "decomposition": {
+        "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+        "runtime": "Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)",
+        "mode": "rig",
+        "prompt": "Decompose this image into 11 layers with the following specifications:\n\nNumber of layers: 11\nLayer 1: Eyes. Two small glowing cyan robot eyes set in the teal visor band on the upper face.\nLayer 2: Eyewear (Visor Band). Teal visor band across the upper face of the cream-white robot head.\nLayer 3: Antenna. Short orange antenna with a yellow ball on top, rising from the crown of the head.\nLayer 4: Head (Source Base). Rounded cream-white robot head with a dark outline, without the visor and eyes.\nLayer 5: Satchel Strap. Brown leather strap crossing the teal chest diagonally from the left shoulder to the right hip.\nLayer 6: Topwear. Compact teal robot torso with a yellow chest badge and a short neck joint to the head.\nLayer 7: Held Parcel Box. Small brown parcel box held in the robot's right hand, intact and separate from the hand.\nLayer 8: Arms and Hands. Two thin articulated cream arms with cyan hands hanging at the sides of the torso.\nLayer 9: Bottomwear. Dark-blue robot waist with a yellow belt around the hips.\nLayer 10: Legs and Footwear (Both). Two sturdy dark-blue legs ending in rounded black boots, standing side by side without overlapping.\nLayer 11: Background. Plain pale grey backdrop with no scenery, text, shadows or symbols.\n",
+        "workingSize": [
+          426,
+          640
+        ],
+        "ms": 215200,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 2.0,
+        "bucket": 512,
+        "precomputed": true
+      }
+    },
+    {
+      "id": "retro-scene",
+      "title": "Retro pixel-art side-scroller",
+      "description": "Original 16-bit pixel-art side-scroller scene decomposed into 6 semantic layers: background, far mountains, midground ruins, terrain, foreground grass and actors.",
+      "width": 1280,
+      "height": 720,
+      "source": "source.png",
+      "composite": "composite.png",
+      "thumbnail": "thumbnail.jpg",
+      "layers": [
+        {
+          "name": "Background",
+          "file": "layers/01-background.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Far",
+          "file": "layers/02-far.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Midground",
+          "file": "layers/03-midground.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Terrain",
+          "file": "layers/04-terrain.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Actors",
+          "file": "layers/05-actors.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Foreground",
+          "file": "layers/06-foreground.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "generation": {
+        "model": "inclusionAI/Ming-Image-0.2-Design",
+        "prompt": "16-bit pixel-art retro side-scrolling platformer environment, landscape 16:9, strict fixed side-on camera, crisp hard pixel edges, limited palette of warm dusk colours. Far background: a pale peach sky with a large pale-yellow sun near the top right. Far layer: distant layered violet mountain ranges across the horizon. Midground: crumbling grey-blue stone ruin towers and round dark-green pine trees on the left and right. Playable terrain: a continuous brown-earth ground strip with a bright green grass top along the lower third of the frame, with one raised stone ledge in the centre. Foreground: dark olive grass tufts and small bushes silhouetted along the very bottom edge, in front of the ground. Actors: a small pixel knight with a red cape and silver helmet standing on the grass at the left third, and one spinning gold coin collectible floating above the stone ledge on the right. No text, no HUD, no letters, no logos, no panels.",
+        "width": 2560,
+        "height": 1440,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 1.0,
+        "ms": 110700,
+        "precomputed": true
+      },
+      "decomposition": {
+        "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+        "runtime": "Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)",
+        "mode": "semantic",
+        "prompt": "Decompose this image into 6 layers with the following specifications:\n\nNumber of layers: 6\nLayer 1: Foreground. Dark olive grass tufts and small bushes silhouetted along the very bottom edge of the scene; transparent elsewhere.\nLayer 2: Actors. A small pixel knight with a red cape and silver helmet standing on the grass at the left third, and one spinning gold coin floating above the stone ledge on the right; transparent elsewhere.\nLayer 3: Terrain. The continuous brown-earth ground strip with a bright green grass top along the lower third and one raised stone ledge in the centre; transparent elsewhere.\nLayer 4: Midground. Crumbling grey-blue stone ruin towers and round dark-green pine trees on the left and right; transparent elsewhere.\nLayer 5: Far. Distant layered violet mountain ranges across the horizon; transparent elsewhere.\nLayer 6: Background. Pale peach sky with a large pale-yellow sun near the top right, filling the full canvas.\n",
+        "workingSize": [
+          1280,
+          720
+        ],
+        "ms": 669700,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 2.0,
+        "bucket": 1024,
+        "precomputed": true
+      }
+    }
+  ]
+}

@@ -74,6 +74,41 @@ export function peekContentFraction(url: string): ContentFraction | null | undef
 }
 
 /**
+ * A raster whose mask loaded but has no content above the residue threshold gets a small
+ * placeholder card at the layer's position instead of a full-canvas empty outline: the side is
+ * this fraction of the smaller bounds side, clamped to doc px.
+ */
+export const EMPTY_PLACEHOLDER_FRACTION = 0.08;
+export const EMPTY_PLACEHOLDER_MIN_PX = 16;
+export const EMPTY_PLACEHOLDER_MAX_PX = 128;
+
+/**
+ * The content rect a plane contributes, from its alpha content fraction:
+ * - the fraction box mapped onto the bounds, when content was found;
+ * - a small centred placeholder when the mask loaded but found nothing (`fr === null`), so the
+ *   exploded card collapses to a small card at the layer's position, never a full-canvas outline;
+ * - `undefined` while the mask is still loading or for vector/text layers (bounds are used then).
+ */
+export function contentRectFor(bounds: Rect, fr: ContentFraction | null | undefined): Rect | undefined {
+  if (fr) {
+    return {
+      x: bounds.x + fr.x0 * bounds.w,
+      y: bounds.y + fr.y0 * bounds.h,
+      w: (fr.x1 - fr.x0) * bounds.w,
+      h: (fr.y1 - fr.y0) * bounds.h,
+    };
+  }
+  if (fr === null) {
+    const side = Math.min(
+      EMPTY_PLACEHOLDER_MAX_PX,
+      Math.max(EMPTY_PLACEHOLDER_MIN_PX, Math.min(bounds.w, bounds.h) * EMPTY_PLACEHOLDER_FRACTION),
+    );
+    return { x: bounds.x + (bounds.w - side) / 2, y: bounds.y + (bounds.h - side) / 2, w: side, h: side };
+  }
+  return undefined;
+}
+
+/**
  * The plane a layer contributes to the exploded view: its bounds and transform, plus the content
  * rect (absolute doc px at identity) once the raster's alpha is known. Vector and text layers, and
  * rasters still loading, use their bounds.
@@ -81,11 +116,6 @@ export function peekContentFraction(url: string): ContentFraction | null | undef
 export function planeOf(l: Pick<Layer, 'name' | 'bounds' | 'transform' | 'raster'>): ExplodePlane {
   const url = l.raster?.url;
   const fr = url ? peekContentFraction(url) : undefined;
-  let content: Rect | undefined;
-  if (fr) {
-    const b = l.bounds;
-    content = { x: b.x + fr.x0 * b.w, y: b.y + fr.y0 * b.h, w: (fr.x1 - fr.x0) * b.w, h: (fr.y1 - fr.y0) * b.h };
-  }
-  return { name: l.name, bounds: l.bounds, transform: l.transform, content };
+  return { name: l.name, bounds: l.bounds, transform: l.transform, content: contentRectFor(l.bounds, fr) };
 }
 

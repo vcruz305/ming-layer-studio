@@ -611,8 +611,11 @@ export function Workspace({ showHud = false }: { showHud?: boolean } = {}) {
   const docMax = doc ? Math.max(doc.width, doc.height) : 1;
   const isDecompose = mode === 'decompose';
   const hasLayers = !!doc && doc.layers.length > 0;
-  // Source-only docs show the original as the base image (never a layer); Decompose keeps it under the boxes.
-  const showBackdrop = !!doc?.source && (!hasLayers || isDecompose);
+  const hasVisibleLayers = !!doc && doc.layers.some((l) => l.visible);
+  // The source backdrop must never duplicate the exploded cards: with any layers in the doc it is
+  // only drawn in the flat view, and only while nothing is visible (source-only docs and the
+  // pre-decompose box workflow). Exploded mode draws the layers, not a flat copy of the picture.
+  const showBackdrop = !!doc?.source && (explodedMode ? !hasLayers : !hasVisibleLayers);
   const selected = doc && selectedId ? doc.layers.find((l) => l.id === selectedId) : undefined;
   const gizmo = selected && !isDecompose && !explodedMode ? gizmoOf(selected.bounds, selected.transform, view.zoom) : null;
   const cellDoc = Math.max(8, docMax / 48);
@@ -770,7 +773,7 @@ export function Workspace({ showHud = false }: { showHud?: boolean } = {}) {
         )}
       </div>
 
-      {doc && doc.source && !hasLayers && (
+      {doc && doc.source && showBackdrop && (
         <div
           data-source-chip=""
           className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-md border border-white/10 bg-[#16161b]/90 px-2 py-1 text-xs text-zinc-300"

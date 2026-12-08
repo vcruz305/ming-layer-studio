@@ -186,12 +186,18 @@ export function pickLayer(layers: Layer[], p: Pt, maskFor: (l: Layer) => AlphaMa
 // The cards sit on one rig, which turns about the doc centre (rotateX then rotateY) while each card
 // is pushed back or forward along the rig's Z by its depth. The stage perspective projects it.
 
-/** Rig rotation at full explode, deg. Negative Y puts the front (last) layers on the left, near the viewer. */
-export const EXPLODE_ROTATE_Y_DEG = -38;
-export const EXPLODE_ROTATE_X_DEG = -18;
-/** Plane spacing and total depth budget, as fractions of the larger doc side. */
+/** Rig rotation at full explode, deg. Negative Y puts the front (last) layers on the left, near the viewer.
+ * Kept close to front-facing so the cards read as a coherent diagonal stack (reference look). */
+export const EXPLODE_ROTATE_Y_DEG = -30;
+export const EXPLODE_ROTATE_X_DEG = -10;
+/** Plane spacing and total depth budget, as fractions of the larger doc side. The budget caps the
+ * whole stack's depth relative to the doc width so even the nearest card stays part of the group. */
 export const EXPLODE_SPACING = 0.26;
-export const EXPLODE_STACK_BUDGET = 1.3;
+export const EXPLODE_STACK_BUDGET = 0.62;
+/** 0 = uniform gaps. Higher compresses the gaps progressively toward the viewer (gap i shrinks with
+ * i), keeping the front cards near the stack instead of flying away from it. The stack still spans
+ * exactly ±span/2, so the fit and the centred projection are unchanged. */
+export const EXPLODE_FRONT_COMPRESSION = 0.5;
 /** CSS perspective distance, as a multiple of the larger doc side. The perspective origin is the doc centre. */
 export const EXPLODE_PERSPECTIVE = 2.6;
 /** Doc px added around each layer's content box, so anti-aliased edges sit inside the card. */
@@ -224,9 +230,26 @@ export function explodeSpacing(count: number, docMax: number): number {
   return Math.min(docMax * EXPLODE_SPACING, (docMax * EXPLODE_STACK_BUDGET) / (count - 1));
 }
 
-/** Depth of card `index` of `count` at full explode, centred on z = 0 (higher index = nearer the viewer). */
+/** Depth of card `index` of `count` at full explode, centred on z = 0 (higher index = nearer the
+ * viewer). Gaps shrink toward the front (`EXPLODE_FRONT_COMPRESSION`), so the nearest planes stay
+ * with the group; the stack still spans exactly ±(count − 1)·spacing/2. */
 export function cardDepth(index: number, count: number, docMax: number): number {
-  return (index - (count - 1) / 2) * explodeSpacing(count, docMax);
+  if (count <= 1) return 0;
+  const spacing = explodeSpacing(count, docMax);
+  const span = (count - 1) * spacing;
+  if (count === 2 || EXPLODE_FRONT_COMPRESSION <= 0) {
+    return (index - (count - 1) / 2) * spacing;
+  }
+  // Gap between cards i and i+1 gets weight 1 − c·i/(count − 2): the back gaps are the widest and
+  // the front gaps the tightest. Normalised so the cumulative depth lands exactly on ±span/2.
+  let cum = 0;
+  let total = 0;
+  for (let i = 0; i < count - 1; i++) {
+    const w = 1 - EXPLODE_FRONT_COMPRESSION * (i / (count - 2));
+    if (i < index) cum += w;
+    total += w;
+  }
+  return span * (cum / total - 0.5);
 }
 
 /** Perspective distance (doc px) of the exploded stage. Mirrors the `perspective` CSS on the stage. */

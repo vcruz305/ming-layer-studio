@@ -74,8 +74,8 @@ describe('Workspace rendering', () => {
     act(() => s().setView({ exploded: 0.75 }));
     rerender(<Workspace />);
     // The displayed amount eases toward the store value; wait for it to settle on 0.75.
-    await waitFor(() => expect(rig.style.transform).toMatch(/rotateY\(-28\.5/), { timeout: 4000 });
-    expect(rig.style.transform).toMatch(/rotateX\(-13\.5/);
+    await waitFor(() => expect(rig.style.transform).toMatch(/rotateY\(-22\.5/), { timeout: 4000 });
+    expect(rig.style.transform).toMatch(/rotateX\(-7\.5/);
     const depths = ['a', 'b', 'c'].map((id) => {
       const el = container.querySelector(`[data-layer-id="${id}"]`) as HTMLElement;
       return Number(/translateZ\((-?[\d.]+)px\)/.exec(el.style.transform)![1]);
@@ -108,6 +108,49 @@ describe('Workspace rendering', () => {
     const backdrop = container.querySelector('[data-source-backdrop]') as HTMLImageElement;
     expect(backdrop.getAttribute('src')).toBe('img:source');
     expect(container.querySelector('[data-layer-id]')).toBeNull();
+    expect(container.querySelector('[data-source-chip]')?.textContent).toContain('not a layer');
+  });
+
+  it('never draws the source backdrop in exploded mode when the doc has layers', () => {
+    const src = { url: 'img:source', width: 300, height: 200, name: 's' };
+    useStudio.setState({
+      doc: { ...doc([layer('a'), layer('b')]), source: src },
+      selectedId: null, boxes: [], mode: 'decompose',
+      view: { zoom: 1, panX: 0, panY: 0, exploded: 1, showSource: false }, _history: EMPTY_HISTORY, _gesture: null,
+    });
+    const { container } = render(<Workspace />);
+    expect(container.querySelector('[data-layer-card]')).not.toBeNull();
+    // No flat duplicate of the picture behind the cards, and no chip claiming a source backdrop.
+    expect(container.querySelector('[data-source-backdrop]')).toBeNull();
+    expect(container.querySelector('[data-source-chip]')).toBeNull();
+  });
+
+  it('hides the source backdrop in exploded mode even when every layer is hidden', () => {
+    const src = { url: 'img:source', width: 300, height: 200, name: 's' };
+    useStudio.setState({
+      doc: { ...doc([layer('a', { visible: false })]), source: src },
+      selectedId: null, boxes: [], mode: 'decompose',
+      view: { zoom: 1, panX: 0, panY: 0, exploded: 1, showSource: false }, _history: EMPTY_HISTORY, _gesture: null,
+    });
+    const { container } = render(<Workspace />);
+    expect(container.querySelector('[data-source-backdrop]')).toBeNull();
+  });
+
+  it('draws the source backdrop in the flat view only while no layer is visible', () => {
+    const src = { url: 'img:source', width: 300, height: 200, name: 's' };
+    useStudio.setState({
+      doc: { ...doc([layer('a')]), source: src },
+      selectedId: null, boxes: [], mode: 'decompose',
+      view: { zoom: 1, panX: 0, panY: 0, exploded: 0, showSource: false }, _history: EMPTY_HISTORY, _gesture: null,
+    });
+    const { container, rerender } = render(<Workspace />);
+    // Visible layers replace the backdrop in the flat view.
+    expect(container.querySelector('[data-source-backdrop]')).toBeNull();
+    expect(container.querySelector('[data-source-chip]')).toBeNull();
+    // Hide the last layer: the backdrop (and its chip) come back for the source-only look.
+    act(() => s().updateLayer('a', { visible: false }));
+    rerender(<Workspace />);
+    expect(container.querySelector('[data-source-backdrop]')).not.toBeNull();
     expect(container.querySelector('[data-source-chip]')?.textContent).toContain('not a layer');
   });
 

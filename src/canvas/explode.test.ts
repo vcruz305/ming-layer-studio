@@ -28,7 +28,27 @@ describe('card depth', () => {
     const d = Array.from({ length: n }, (_, i) => cardDepth(i, n, docMax));
     for (let i = 1; i < n; i++) expect(d[i]).toBeGreaterThan(d[i - 1]);
     near(d[0] + d[n - 1], 0, 1e-9);
-    near(d[2] + d[3], 0, 1e-9);
+  });
+
+  it('compresses the gaps toward the viewer so the front cards stay with the group', () => {
+    const n = 6;
+    const d = Array.from({ length: n }, (_, i) => cardDepth(i, n, docMax));
+    const gaps = d.slice(1).map((v, i) => v - d[i]);
+    for (let i = 1; i < gaps.length; i++) expect(gaps[i]).toBeLessThan(gaps[i - 1]);
+    // The stack still spans the full depth budget, centred on zero.
+    const spacing = explodeSpacing(n, docMax);
+    const span = (n - 1) * spacing;
+    near(d[0], -span / 2, 1e-6);
+    near(d[n - 1], span / 2, 1e-6);
+    // The front gap is tighter than the uniform spacing, the back gap wider.
+    expect(gaps[gaps.length - 1]).toBeLessThan(spacing);
+    expect(gaps[0]).toBeGreaterThan(spacing);
+  });
+
+  it('two-card stacks keep the plain centred depths (no compression to profile)', () => {
+    const spacing = explodeSpacing(2, docMax);
+    near(cardDepth(0, 2, docMax), -spacing / 2, 1e-9);
+    near(cardDepth(1, 2, docMax), spacing / 2, 1e-9);
   });
 
   it('scales with the doc size', () => {

@@ -83,7 +83,7 @@ export async function storageDump(page: Page): Promise<string> {
       /* ignore */
     }
     try {
-      document.cookie && parts.push(document.cookie);
+      if (document.cookie) parts.push(document.cookie);
     } catch {
       /* ignore */
     }

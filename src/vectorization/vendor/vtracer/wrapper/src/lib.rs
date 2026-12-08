@@ -4,8 +4,9 @@
 //! Output: an SVG document string (vtracer's own writer output).
 //!
 //! Alpha handling (the point of this wrapper):
-//! * Pixels with alpha < 128 are background; the rest are opaque (alpha forced 255),
-//!   so semi-transparent fringe pixels never leak arbitrary RGB into the trace.
+//! * Pixels below the layer's alpha cut (see `alpha_cut`) are background; the rest are opaque (alpha forced 255),
+//!   so faint residue never leaks arbitrary RGB into the trace. The cut is the half-maximum of the layer's own
+//!   opaque plateau, so semi-transparent flat shapes are not notched where their alpha crosses a fixed 128.
 //! * Colour modes: background pixels are painted with a key colour that no opaque
 //!   pixel is close to, so they cluster as their own region instead of merging with
 //!   a neighbour. Binary mode: background pixels become white (never foreground).
@@ -23,8 +24,45 @@ use vtracer::progress::Ctx;
 use vtracer::{Clustering, Color, ColorImage, Config, Error, FitMode, Hierarchical};
 use wasm_bindgen::prelude::*;
 
-/// Alpha below this is background.
-const ALPHA_CUT: u8 = 128;
+/// Alpha below this never counts as foreground (low-level residue: alpha 1..7 fills ~70k pixels per layer).
+const ALPHA_FLOOR: u8 = 16;
+/// Upper bound of the alpha cut: the 50% contour of a solid shape (text, anti-aliased edges, opaque layers).
+const ALPHA_CUT_MAX: u8 = 128;
+
+/// Foreground cut for one image: half of its opaque plateau, where the plateau is the 95th percentile of alpha
+/// over pixels with alpha >= ALPHA_FLOOR, clamped to [ALPHA_FLOOR, ALPHA_CUT_MAX].
+///
+/// Why not a fixed 128: product-ad accent layers hold semi-transparent flat fills (coral plateau 120..200, blue
+/// shadow 60..135). A cut at 128 ran through those plateaus, carving a jagged notch into the coral's lower edge
+/// and reducing the shadow under the orange ring to one stray dark dot. Half of the plateau is the edge of such a
+/// fill (the FWHM contour). Solid or fully anti-aliased layers have plateau 255 and keep the 50% contour, so
+/// text, product and backgrounds are unchanged. A fixed low cut (32) was tried and rejected: it fattened the
+/// anti-aliased text edges and soft contact shadow.
+fn alpha_cut(rgba: &[u8]) -> u8 {
+    let mut hist = [0u64; 256];
+    let mut n = 0u64;
+    for p in rgba.chunks_exact(4) {
+        if p[3] >= ALPHA_FLOOR {
+            hist[p[3] as usize] += 1;
+            n += 1;
+        }
+    }
+    if n == 0 {
+        return ALPHA_CUT_MAX;
+    }
+    let target = (n * 95).div_ceil(100);
+    let mut acc = 0u64;
+    let mut plateau = 255u32;
+    for (a, c) in hist.iter().enumerate() {
+        acc += c;
+        if acc >= target {
+            plateau = a as u32;
+            break;
+        }
+    }
+    (plateau.div_ceil(2)).clamp(ALPHA_FLOOR as u32, ALPHA_CUT_MAX as u32) as u8
+}
+
 /// Minimum L-inf distance between the chosen key colour and every opaque colour.
 const KEY_MIN_SEP: i32 = 24;
 
@@ -224,7 +262,8 @@ impl Frontend for BgFrontend {
 /// Build the pipeline and the normalised input image for `rgba`.
 fn prepare(rgba: &[u8], w: usize, h: usize, config: &Config) -> Result<(vtracer::Pipeline, ColorImage), String> {
     let mut img = ColorImage { pixels: rgba.to_vec(), width: w, height: h };
-    let opaque: Vec<bool> = img.pixels.chunks_exact(4).map(|p| p[3] >= ALPHA_CUT).collect();
+    let cut = alpha_cut(&img.pixels);
+    let opaque: Vec<bool> = img.pixels.chunks_exact(4).map(|p| p[3] >= cut).collect();
     let has_bg = opaque.iter().any(|o| !o);
     for (px, o) in img.pixels.chunks_exact_mut(4).zip(opaque.iter()) {
         if *o {
@@ -296,6 +335,52 @@ pub fn version() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn alpha_cut_is_half_the_plateau() {
+        let px = |n: usize, a: u8| (0..n).flat_map(|_| [10u8, 20, 30, a]).collect::<Vec<u8>>();
+        // solid and anti-aliased content keeps the 50% contour
+        assert_eq!(alpha_cut(&px(100, 255)), 128);
+        // a semi-transparent plateau at 200 (with residue below the floor) gets half its level
+        let mut mixed = px(1000, 200);
+        mixed.extend(px(50, 3));
+        assert_eq!(alpha_cut(&mixed), 100);
+        // residue only: never below the floor
+        assert_eq!(alpha_cut(&px(100, 20)), 16);
+        // nothing above the floor: the default
+        assert_eq!(alpha_cut(&px(100, 3)), 128);
+    }
+
+    #[test]
+    fn semi_transparent_plateau_is_fully_segmented() {
+        // 64x64 fill with alpha 122..134 (straddles the fixed 128 contour), transparent border.
+        let (w, h) = (64usize, 64usize);
+        let mut v = vec![0u8; w * h * 4];
+        for y in 8..56 {
+            for x in 8..56 {
+                let a = 122 + ((x * 7 + y * 13) % 13) as u8;
+                v[(y * w + x) * 4..(y * w + x) * 4 + 4].copy_from_slice(&[255, 160, 140, a]);
+            }
+        }
+        let config = build_config(&Opts::default()).unwrap();
+        let (pipeline, img) = prepare(&v, w, h, &config).unwrap();
+        let seg = pipeline.frontend.segment(&img).unwrap();
+        for y in 12..52 {
+            for x in 12..52 {
+                let covered = seg.layers.iter().any(|l| {
+                    let m = &l.mask;
+                    let lx = x as i32 - m.offset.x;
+                    let ly = y as i32 - m.offset.y;
+                    lx >= 0
+                        && ly >= 0
+                        && (lx as usize) < m.image.width
+                        && (ly as usize) < m.image.height
+                        && m.image.get_pixel(lx as usize, ly as usize)
+                });
+                assert!(covered, "interior pixel ({x},{y}) was carved out of the fill");
+            }
+        }
+    }
 
     #[test]
     fn corner_transparency_is_not_filled() {

@@ -16,7 +16,7 @@ export function svgSafetyReportInPage(svg: string) {
   const styleProblems: string[] = [];
   const disallowedElements: string[] = [];
   const isLocalDataImage = (v: string) => /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(v);
-  const norm = (v: string) => v.replace(/[\u0000-\u0020]/g, '').toLowerCase();
+  const norm = (v: string) => Array.from(v).filter((c) => c.charCodeAt(0) > 0x20).join('').toLowerCase();
   let images = 0;
   let paths = 0;
   let imageDataUris = 0;
@@ -36,7 +36,7 @@ export function svgSafetyReportInPage(svg: string) {
       const v = a.value;
       const nv = norm(v);
       if (name.startsWith('on')) events.push(`${ln}@${a.name}`);
-      if (/^(javascript|vbscript):/.test(nv) || /^data:text\/html/.test(nv) || /^data:(application|text)\/(x-)?(xml|html|javascript)/.test(nv)) {
+      if (/^(javascript|vbscript):/.test(nv) || nv.startsWith('data:text/html') || /^data:(application|text)\/(x-)?(xml|html|javascript)/.test(nv)) {
         dangerousUrls.push(`${ln}@${a.name}=${v.slice(0, 60)}`);
       }
       if (v.startsWith('data:')) imageDataUris++;

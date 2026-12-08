@@ -4,7 +4,7 @@ import { unzipSync, strFromU8 } from 'fflate';
 import { test, expect, APP_ORIGIN } from './support/fixtures';
 import {
   gotoApp, openConnectionWizard, fillConnection, runConnectionTest, control, openImageViaChooser,
-  selectDecomposeMethod, layerRows, layerNames, bboxGroups, stage, exportSvgViaMenu,
+  selectDecomposeMethod, layerRows, layerNames, bboxGroups, stage,
 } from './support/ui';
 import { startBridge, bridgeAvailable, BRIDGE_URL, FAKE_API_KEY, BRIDGE_MISSING_MESSAGE, REPO_ROOT, type RunningBridge } from './support/bridge';
 
@@ -52,7 +52,7 @@ test.describe('decompose', () => {
     fs.mkdirSync(dir, { recursive: true });
     const zipDl = page.waitForEvent('download');
     await control(page, /project (&|and) export|^export$/i).click();
-    await control(page, /^zip bundle$/i).click();
+    await control(page, /^zip bundle\b/i).click();
     const dl = await zipDl;
     const zipPath = path.join(dir, dl.suggestedFilename() || 'bundle.zip');
     await dl.saveAs(zipPath);

@@ -107,6 +107,19 @@ export function visibilityToggle(row: Locator): Locator {
   return row.getByRole('button', { name: /^(Hide|Show) / }).first();
 }
 
+/** Narrow (<900px) layouts keep the layers list in a drawer: its toggle is the TopBar "Open layers panel" button. */
+export function layersDrawerToggle(page: Page): Locator {
+  return page.getByRole('button', { name: /^(Open|Close) layers panel$/i });
+}
+
+/** Opens the layers drawer if it is closed (no-op on desktop, where the drawer is always shown). */
+export async function openLayersDrawer(page: Page): Promise<void> {
+  const toggle = layersDrawerToggle(page);
+  if (!(await toggle.isVisible())) return;
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+}
+
 // ---- stage (Workspace.tsx renders the document inside [data-stage])
 export function stage(page: Page): Locator {
   return page.locator('[data-stage]').first();
@@ -118,7 +131,9 @@ export async function stageShot(page: Page): Promise<Uint8Array> {
 }
 
 // ---- project & export menu (ProjectMenu.tsx: trigger "Project & export"; items are menuitems)
-/** Opens Project & export, picks a menu item, downloads the SVG from ExportDialog. Returns the saved file path. */
+/** Opens Project & export, picks a menu item, downloads the SVG from ExportDialog. Returns the saved file path.
+ * The dialog stays open after a download (by design), so it is closed again here: later steps would be
+ * blocked by its backdrop otherwise. */
 export async function exportSvgViaMenu(page: Page, menuLabel: string, dir: string): Promise<string> {
   await control(page, /project (&|and) export|^export$/i).click();
   await control(page, menuLabel).click();
@@ -129,6 +144,8 @@ export async function exportSvgViaMenu(page: Page, menuLabel: string, dir: strin
   const dl = await download;
   const file = path.join(dir, dl.suggestedFilename() || 'export.svg');
   await dl.saveAs(file);
+  await dialog.getByRole('button', { name: /^close$/i }).first().click();
+  await expect(dialog).toBeHidden();
   return file;
 }
 
@@ -141,7 +158,7 @@ export async function selectDecomposeMethod(page: Page, label: 'Auto' | 'Semanti
 /** Every integer group of the form [a, b, c, d] found in text. */
 export function bboxGroups(text: string): number[][] {
   const groups: number[][] = [];
-  const re = /[\[(]\s*(\d{1,4})\s*[,\s]\s*(\d{1,4})\s*[,\s]\s*(\d{1,4})\s*[,\s]\s*(\d{1,4})\s*[\])]/g;
+  const re = /[[(]\s*(\d{1,4})\s*[,\s]\s*(\d{1,4})\s*[,\s]\s*(\d{1,4})\s*[,\s]\s*(\d{1,4})\s*[\])]/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) groups.push([m[1], m[2], m[3], m[4]].map(Number));
   return groups;

@@ -1,4 +1,4 @@
-import { unzipSync, strFromU8 } from 'fflate';
+import { unzipSync } from 'fflate';
 // known-bad: trusts entry names as layer ids/urls, never validates the manifest.
 export async function loadProject(blob) {
   const files = unzipSync(new Uint8Array(await blob.arrayBuffer()));

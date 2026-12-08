@@ -10,6 +10,7 @@ export function RightPanel() {
   const hasDoc = useStudio((s) => s.doc !== null);
   return (
     <aside
+      id="layers-drawer"
       aria-label="Layers and properties"
       className={cx(
         'w-[min(88vw,320px)] shrink-0 flex-col border-l border-ink-700 bg-ink-800',

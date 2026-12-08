@@ -40,7 +40,8 @@ function normalizeForScheme(s: string): string {
   const decoded = s
     .replace(/&#x([0-9a-f]+);?/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);?/g, (_, d: string) => String.fromCodePoint(parseInt(d, 10)));
-  return decoded.replace(/[\u0000-\u0020\u007f-\u009f]/g, '').toLowerCase();
+  // Drop whitespace and C0/C1 control characters (U+0000-U+0020, U+007F-U+009F).
+  return Array.from(decoded).filter((c) => { const k = c.charCodeAt(0); return k > 0x20 && (k < 0x7f || k > 0x9f); }).join('').toLowerCase();
 }
 
 /** Returns human-readable problems; an empty array means the output is clean. */

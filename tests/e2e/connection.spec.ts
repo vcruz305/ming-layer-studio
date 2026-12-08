@@ -71,14 +71,19 @@ test.describe('connection wizard', () => {
     expect(status, `status text: "${status}"`).toMatch(/Endpoint unreachable|Local network access denied/);
   });
 
-  test('bridge CORS allow-list excludes the app origin -> "Blocked by CORS"', async ({ page }) => {
+  test('bridge CORS allow-list excludes the app origin -> "Endpoint unreachable" with the CORS / --allow-origin hint', async ({ page }) => {
     test.skip(!bridgeAvailable(), BRIDGE_MISSING_MESSAGE);
     bridge = await startBridge({ apiKey: FAKE_API_KEY, allowOrigins: ['https://not-the-app.invalid'] });
     await gotoApp(page);
     const dialog = await openConnectionWizard(page);
     await fillConnection(dialog, { baseUrl: BRIDGE_URL, apiKey: FAKE_API_KEY, protocol: 'ming-bridge' });
     const status = await runConnectionTest(dialog);
-    expect(status, `status text: "${status}"`).toMatch(/Blocked by CORS/);
+    // Browsers hide CORS from script: a blocked cross-origin request is indistinguishable from a closed port,
+    // so the app reports one combined status (providers/errors.ts CROSS_ORIGIN_MESSAGE) and names both causes.
+    expect(status, `status text: "${status}"`).toMatch(/Endpoint unreachable/);
+    expect(status, `status text: "${status}"`).toMatch(/blocked this site \(CORS\)/);
+    expect(status, `status text: "${status}"`).toMatch(/--allow-origin list include/);
+    expect(status, 'the combined status must not claim a specific cause').not.toMatch(/Blocked by CORS/);
   });
 
   test('API key never appears in localStorage, sessionStorage, URLs, or console output', async ({ page, net }) => {

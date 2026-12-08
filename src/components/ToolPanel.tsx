@@ -23,6 +23,7 @@ export function ToolPanel() {
 
   return (
     <aside
+      id="tools-drawer"
       aria-label="Tools"
       className={cx(
         'w-[min(88vw,320px)] shrink-0 flex-col border-r border-ink-700 bg-ink-800',

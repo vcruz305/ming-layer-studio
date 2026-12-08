@@ -122,13 +122,13 @@ Targets are limited to 1..9 (10 layers in total). The bridge also accepts the bb
 
 Source lines for the grammar and the mapping:
 
-- `~/ming-demo/Ming-Image/README.md` L316-335: the 0-999 `xyxy` description and the six-layer example
+- [`inclusionAI/Ming-Image` README.md](https://github.com/inclusionAI/Ming-Image) L316-335: the 0-999 `xyxy` description and the six-layer example
   (`Layer N: The foreground element at bbox [..] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: ...`).
-- `~/ming-image-to-game/phase2/scripts/make_crops.py` `norm()` (about L37-44): inclusive pixel edges,
+- the crop-normalisation helper of an earlier internal pipeline that produced working layers: inclusive pixel edges,
   `round(999 * v / (W - 1))`, clamped to `0..999`, and `assert x2 > x1`. The client uses this for
   the full-frame crop (`toNormalizedBox`, inclusive `x + w - 1` edge).
-- `make_crops.py` `bbox_prompt()` (about L53-62): the exact line format above.
-- `~/ming-demo/Ming-Image/infer.py` L26-30 `TASK_RESOLUTION_BUCKETS` and L31-35
+- the same pipeline's bbox-prompt builder: the exact line format above.
+- `inclusionAI/Ming-Image` `infer.py` L26-30 `TASK_RESOLUTION_BUCKETS` and L31-35
   `TASK_DEFAULT_RESOLUTIONS` (layer: buckets 512 and 1024, default 1024; edit: 1024; t2i: 1024/2048, default 2048),
   L109 `parse_num_layers`, L124-132 `resolve_task_resolution`.
 

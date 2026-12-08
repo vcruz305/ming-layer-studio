@@ -29,6 +29,9 @@ export function TopBar() {
         label={drawers.tools ? 'Close tools panel' : 'Open tools panel'}
         icon="menu"
         active={drawers.tools}
+        aria-expanded={drawers.tools}
+        aria-pressed={undefined}
+        aria-controls="tools-drawer"
         onClick={() => toggleDrawer('tools')}
         className="min-[900px]:hidden"
       />
@@ -72,6 +75,9 @@ export function TopBar() {
         label={drawers.layers ? 'Close layers panel' : 'Open layers panel'}
         icon="layers"
         active={drawers.layers}
+        aria-expanded={drawers.layers}
+        aria-pressed={undefined}
+        aria-controls="layers-drawer"
         onClick={() => toggleDrawer('layers')}
         className="min-[900px]:hidden"
       />

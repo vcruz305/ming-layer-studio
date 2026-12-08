@@ -11,7 +11,7 @@ import { useNow } from '../hooks';
 import { Icon } from '../icons';
 import { useUi } from '../ui-store';
 import { Button, Checkbox, Field, IconButton, INPUT_CLASS, Notice, NumberInput, SectionTitle, SELECT_CLASS, Spinner, TEXTAREA_CLASS, cx } from '../ui';
-import { elapsedSeconds, parseSeed, randomSeed, supports, supportsTransparent } from './shared';
+import { elapsedSeconds, parseSeed, randomSeed, roleModelId, supports, supportsTransparent } from './shared';
 
 export const GENERATE_LABEL = 'Generating image';
 
@@ -35,7 +35,11 @@ export function GeneratePanel() {
   async function onGenerate() {
     if (!canRun || !confirmReplace()) return;
     setError(null);
-    const cfg = useConnection.getState().design;
+    const conn = useConnection.getState();
+    // One server for both roles: the Generate request must name the Design model, never the Layer id.
+    const cfg = conn.shared
+      ? { ...conn.design, model: roleModelId('design', [conn.design.model, ...(conn.lastTest.design?.models ?? [])]) }
+      : conn.design;
     const prompt = form.prompt.trim();
     const seed = parseSeed(form.seed);
     const transparent = form.transparent && transparentOk;

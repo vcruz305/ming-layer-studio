@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { initSync } from './vendor/vtracer/ming_vtracer_wasm.js';
-import { synthLogo } from './testutil';
+import { accentLayerChecks, decodePng, rasterizeSvgPaths, synthLogo } from './testutil';
 import { PRESETS, finalizeMarkup, traceSize } from './index';
 import { traceRequest } from '../workers/vectorize.worker';
 
 const WASM = fileURLToPath(new URL('./vendor/vtracer/ming_vtracer_wasm_bg.wasm', import.meta.url));
+const ACCENT_LAYER = fileURLToPath(new URL('../../public/demos/product-ad/layers/02-accent-shapes.png', import.meta.url));
 
 beforeAll(() => {
   initSync({ module: readFileSync(WASM) });
@@ -129,6 +130,53 @@ describe('vtracer wasm (node)', () => {
     expect(res.pathCount).toBeGreaterThanOrEqual(2);
     expect(res.ms).toBeGreaterThan(0);
   });
+});
+
+describe('semi-transparent fills (regression: notch + dark fragments)', () => {
+  // Source fill alpha is a 122..134 plateau (straddling the old 128 cut), like the product-ad accent layer's coral
+  // lower band. Interior pixels are solid fill and must be traced as solid; with a 128 cut they were carved out.
+  it('a disc whose alpha plateau straddles 128 is traced without holes in its interior', async () => {
+    const w = 96, h = 96, cx = 48, cy = 48, R = 36;
+    const rgba = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (Math.hypot(x + 0.5 - cx, y + 0.5 - cy) >= R) continue;
+      rgba.set([255, 160, 140, 122 + ((x * 7 + y * 13) % 13)], (y * w + x) * 4);
+    }
+    const res = await trace(w, h, rgba, PRESETS.logo.params);
+    const painted = rasterizeSvgPaths(res.markup, w, h);
+    let interior = 0, holes = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (Math.hypot(x + 0.5 - cx, y + 0.5 - cy) >= R - 3) continue;
+      interior++;
+      if (painted[(y * w + x) * 4 + 3] !== 255) holes++;
+    }
+    expect(holes, `${holes}/${interior} interior pixels missing from the trace`).toBe(0);
+  });
+});
+
+describe('product-ad accent-shapes layer (real demo asset, every preset)', () => {
+  const src = decodePng(readFileSync(ACCENT_LAYER));
+
+  it('decodes the asset as 1152x864 RGBA', () => {
+    expect(src.w).toBe(1152);
+    expect(src.h).toBe(864);
+  });
+
+  for (const [name, preset] of Object.entries(PRESETS)) {
+    it(`${name}: coral fill has no notch, the shadow is not reduced to a dot, nothing dark paints over the coral`, async () => {
+      const res = await traceRequest({ id: 1, rgba: src.rgba.slice().buffer, w: src.w, h: src.h, params: preset.params });
+      if (!res.ok) throw new Error(res.error);
+      const fin = finalizeMarkup(res.markup, { x: 0, y: 0, w: src.w, h: src.h }, src.w, src.h);
+      const c = accentLayerChecks(fin.markup, src);
+      expect(c.coralTotal).toBeGreaterThan(10000);
+      expect(c.coralCoverage, `${name}: coral interior coverage`).toBeGreaterThanOrEqual(0.995);
+      expect(c.coralBandCoverage, `${name}: coral lower-edge band coverage (notch)`).toBeGreaterThanOrEqual(0.995);
+      expect(c.coralDark, `${name}: dark pixels painted over coral`).toBe(0);
+      expect(c.shadowTotal).toBeGreaterThan(500);
+      expect(c.shadowCoverage, `${name}: shadow under the orange ring coverage`).toBeGreaterThanOrEqual(0.9);
+      expect(c.colourPsnr, `${name}: colour PSNR`).toBeGreaterThanOrEqual(25);
+    });
+  }
 });
 
 describe('finalizeMarkup / traceSize', () => {

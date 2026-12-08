@@ -13,7 +13,7 @@ import { moveBox, normalizeOrders, removeBox, renameBox } from '../boxes';
 import { DemoRunNotice, useIsDemo } from '../PrecomputedBadge';
 import { useUi } from '../ui-store';
 import { Button, Disclosure, Field, IconButton, INPUT_CLASS, Kbd, Notice, NumberInput, RangeInput, Segmented, SectionTitle, Spinner, TEXTAREA_CLASS, cx } from '../ui';
-import { elapsedSeconds, parseSeed, supports } from './shared';
+import { elapsedSeconds, parseSeed, roleModelId, supports } from './shared';
 
 const DECOMPOSE_LABEL = 'Decomposing image';
 const EXTRACT_LABEL = 'Extracting objects';
@@ -63,8 +63,15 @@ export function DecomposePanel() {
     if (!current || !canRun || current.meta.demo || !confirmReplace()) return;
     setError(null);
     // Connection store does not mirror design into layer when shared, so resolve it here.
+    // A shared endpoint keeps the design entry's URL/key/protocol, but the request must name
+    // the Layer model (sending the Design model id makes the server reject the job).
     const conn = useConnection.getState();
-    const layerCfg = conn.shared ? conn.design : conn.layer;
+    const layerCfg = conn.shared
+      ? {
+          ...conn.design,
+          model: roleModelId('layer', [...(conn.lastTest.design?.models ?? []), conn.layer.model]),
+        }
+      : conn.layer;
     const seed = parseSeed(form.seed);
     const mode = sub;
     const bucket = form.bucket;
@@ -252,7 +259,9 @@ export function DecomposePanel() {
       <Disclosure title="Advanced: prompt sent to the model">
         {sub === 'bbox' ? (
           <pre className="max-h-48 overflow-auto rounded bg-ink-950 p-2 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-ink-300">
-            {bboxPrompt || 'Box at least one object to see the prompt.'}
+            {bboxPrompt ||
+              (lastDecompose?.mode === 'bbox' && lastDecompose.requestPrompt) ||
+              'Box at least one object to see the prompt.'}
           </pre>
         ) : (
           <pre className="max-h-48 overflow-auto rounded bg-ink-950 p-2 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-ink-300">

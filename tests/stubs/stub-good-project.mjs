@@ -1,4 +1,4 @@
-import { unzipSync, strFromU8 } from 'fflate';
+import { unzipSync } from 'fflate';
 // Validation stub (reference checker, NOT product code): rejects unsafe names, allows only the real project entries,
 // parses project.json strictly. Mirrors the real loader's messages so the corpus expectations apply.
 const safe = (n) => !(n.startsWith('/') || n.includes('\\') || n.includes('\0') || /^[A-Za-z]:/.test(n) || n.split('/').some((s) => s === '..' || s === '.' || s === ''));

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T19:42:29.634Z",
+  "generated": "2026-12-08T20:38:58.060Z",
   "method": {
     "harness": "bench/harness.ts in headless Chrome (HeadlessChrome/155.0.0.0 Safari/537.36), production build via bench/vite.bench.config.mjs",
     "trace": "vectorizeLayer() from src/vectorization/index.ts: real Web Worker + vendored VTracer WASM; traced at layer size (no downscale: all demo layers <= 2048 px)",
@@ -11,14 +11,14 @@
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36",
     "reps": 3,
     "coldFirstCall": {
-      "wall": 115.4,
-      "ms": 61.4,
+      "wall": 142,
+      "ms": 80.9,
       "pathCount": 1,
       "bytes": 115
     },
     "secondCall": {
-      "wall": 37.9,
-      "ms": 27.3,
+      "wall": 44.8,
+      "ms": 28.8,
       "pathCount": 1,
       "bytes": 115
     },
@@ -70,22 +70,22 @@
       "bytes": 174,
       "runs": [
         {
-          "ms": 105.7,
-          "wall": 132.7,
+          "ms": 120,
+          "wall": 150.9,
           "pathCount": 1,
           "bytes": 174,
           "downscaled": false
         },
         {
-          "ms": 104.9,
-          "wall": 129.9,
+          "ms": 102.1,
+          "wall": 136.3,
           "pathCount": 1,
           "bytes": 174,
           "downscaled": false
         },
         {
-          "ms": 103.5,
-          "wall": 129.2,
+          "ms": 101.1,
+          "wall": 133.8,
           "pathCount": 1,
           "bytes": 174,
           "downscaled": false
@@ -111,8 +111,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 104.9,
-      "wallMed": 129.9,
+      "msMed": 102.1,
+      "wallMed": 136.3,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -135,22 +135,22 @@
       "bytes": 51,
       "runs": [
         {
-          "ms": 103.4,
-          "wall": 133.2,
+          "ms": 102.3,
+          "wall": 134,
           "pathCount": 1,
           "bytes": 51,
           "downscaled": false
         },
         {
-          "ms": 108.4,
-          "wall": 136.9,
+          "ms": 103.1,
+          "wall": 137.1,
           "pathCount": 1,
           "bytes": 51,
           "downscaled": false
         },
         {
-          "ms": 105.8,
-          "wall": 130.8,
+          "ms": 103,
+          "wall": 142.5,
           "pathCount": 1,
           "bytes": 51,
           "downscaled": false
@@ -176,8 +176,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 105.8,
-      "wallMed": 133.2,
+      "msMed": 103,
+      "wallMed": 137.1,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -200,22 +200,22 @@
       "bytes": 491189,
       "runs": [
         {
-          "ms": 440.4,
-          "wall": 518.1,
+          "ms": 459.1,
+          "wall": 534.9,
           "pathCount": 5521,
           "bytes": 491189,
           "downscaled": false
         },
         {
-          "ms": 425.5,
-          "wall": 501.6,
+          "ms": 414.7,
+          "wall": 481.1,
           "pathCount": 5521,
           "bytes": 491189,
           "downscaled": false
         },
         {
-          "ms": 392.1,
-          "wall": 454.3,
+          "ms": 405.9,
+          "wall": 476,
           "pathCount": 5521,
           "bytes": 491189,
           "downscaled": false
@@ -241,8 +241,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 425.5,
-      "wallMed": 501.6,
+      "msMed": 414.7,
+      "wallMed": 481.1,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -265,22 +265,22 @@
       "bytes": 208505,
       "runs": [
         {
-          "ms": 328.8,
-          "wall": 369.8,
+          "ms": 346.7,
+          "wall": 381.4,
           "pathCount": 321,
           "bytes": 208505,
           "downscaled": false
         },
         {
-          "ms": 317.3,
-          "wall": 367.5,
+          "ms": 360.7,
+          "wall": 397.8,
           "pathCount": 321,
           "bytes": 208505,
           "downscaled": false
         },
         {
-          "ms": 366.1,
-          "wall": 408.2,
+          "ms": 326.5,
+          "wall": 361.9,
           "pathCount": 321,
           "bytes": 208505,
           "downscaled": false
@@ -306,8 +306,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 328.8,
-      "wallMed": 369.8,
+      "msMed": 346.7,
+      "wallMed": 381.4,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -330,22 +330,22 @@
       "bytes": 21249,
       "runs": [
         {
-          "ms": 284.1,
-          "wall": 320.1,
+          "ms": 298.7,
+          "wall": 330.4,
           "pathCount": 17,
           "bytes": 21249,
           "downscaled": false
         },
         {
-          "ms": 268.5,
-          "wall": 296.4,
+          "ms": 269.2,
+          "wall": 303.2,
           "pathCount": 17,
           "bytes": 21249,
           "downscaled": false
         },
         {
-          "ms": 287.8,
-          "wall": 332.9,
+          "ms": 270.2,
+          "wall": 299.9,
           "pathCount": 17,
           "bytes": 21249,
           "downscaled": false
@@ -371,8 +371,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 284.1,
-      "wallMed": 320.1,
+      "msMed": 270.2,
+      "wallMed": 303.2,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -383,36 +383,36 @@
       "preset": "logo",
       "w": 1152,
       "h": 864,
-      "psnrDb": 13.31,
-      "mse": 3032.263,
-      "colorPsnrDb": 35.78,
-      "iou": 0.9889,
+      "psnrDb": 13.71,
+      "mse": 2765.162,
+      "colorPsnrDb": 35.85,
+      "iou": 0.9334,
       "refPx": 195125,
       "refOpaquePx": 109597,
-      "fpPx": 1086,
-      "missPx": 148,
-      "pathCount": 5,
-      "bytes": 3251,
+      "fpPx": 7794,
+      "missPx": 24,
+      "pathCount": 10,
+      "bytes": 4464,
       "runs": [
         {
-          "ms": 86.4,
-          "wall": 126.7,
-          "pathCount": 5,
-          "bytes": 3251,
+          "ms": 89.2,
+          "wall": 140.2,
+          "pathCount": 10,
+          "bytes": 4464,
           "downscaled": false
         },
         {
-          "ms": 80.7,
-          "wall": 106.5,
-          "pathCount": 5,
-          "bytes": 3251,
+          "ms": 83.3,
+          "wall": 111.1,
+          "pathCount": 10,
+          "bytes": 4464,
           "downscaled": false
         },
         {
-          "ms": 81.6,
-          "wall": 107.1,
-          "pathCount": 5,
-          "bytes": 3251,
+          "ms": 84.8,
+          "wall": 115.2,
+          "pathCount": 10,
+          "bytes": 4464,
           "downscaled": false
         }
       ],
@@ -436,8 +436,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-accent-shapes.png",
-      "msMed": 81.6,
-      "wallMed": 107.1,
+      "msMed": 84.8,
+      "wallMed": 115.2,
       "type": "flat-vector",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -448,36 +448,36 @@
       "preset": "flat",
       "w": 1152,
       "h": 864,
-      "psnrDb": 13.29,
-      "mse": 3049.086,
-      "colorPsnrDb": 35.78,
-      "iou": 0.9897,
+      "psnrDb": 13.71,
+      "mse": 2764.601,
+      "colorPsnrDb": 35.85,
+      "iou": 0.9344,
       "refPx": 195125,
       "refOpaquePx": 109597,
-      "fpPx": 956,
-      "missPx": 184,
-      "pathCount": 3,
-      "bytes": 1024,
+      "fpPx": 7700,
+      "missPx": 0,
+      "pathCount": 6,
+      "bytes": 1283,
       "runs": [
         {
-          "ms": 88.1,
-          "wall": 112.3,
-          "pathCount": 3,
-          "bytes": 1024,
+          "ms": 84.8,
+          "wall": 113.9,
+          "pathCount": 6,
+          "bytes": 1283,
           "downscaled": false
         },
         {
-          "ms": 85.1,
-          "wall": 110,
-          "pathCount": 3,
-          "bytes": 1024,
+          "ms": 115.7,
+          "wall": 141.7,
+          "pathCount": 6,
+          "bytes": 1283,
           "downscaled": false
         },
         {
-          "ms": 85.2,
-          "wall": 112.6,
-          "pathCount": 3,
-          "bytes": 1024,
+          "ms": 80.7,
+          "wall": 106.4,
+          "pathCount": 6,
+          "bytes": 1283,
           "downscaled": false
         }
       ],
@@ -501,8 +501,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-accent-shapes.png",
-      "msMed": 85.2,
-      "wallMed": 112.3,
+      "msMed": 84.8,
+      "wallMed": 113.9,
       "type": "flat-vector",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -513,36 +513,36 @@
       "preset": "pixel",
       "w": 1152,
       "h": 864,
-      "psnrDb": 12.91,
-      "mse": 3325.362,
-      "colorPsnrDb": 38.93,
-      "iou": 1,
+      "psnrDb": 13.35,
+      "mse": 3009.033,
+      "colorPsnrDb": 38.91,
+      "iou": 0.9444,
       "refPx": 195125,
       "refOpaquePx": 109597,
-      "fpPx": 0,
+      "fpPx": 6447,
       "missPx": 0,
-      "pathCount": 3072,
-      "bytes": 192665,
+      "pathCount": 3463,
+      "bytes": 220391,
       "runs": [
         {
-          "ms": 157.9,
-          "wall": 199.3,
-          "pathCount": 3072,
-          "bytes": 192665,
+          "ms": 151.2,
+          "wall": 193.7,
+          "pathCount": 3463,
+          "bytes": 220391,
           "downscaled": false
         },
         {
-          "ms": 151.8,
-          "wall": 194.5,
-          "pathCount": 3072,
-          "bytes": 192665,
+          "ms": 162.3,
+          "wall": 204.4,
+          "pathCount": 3463,
+          "bytes": 220391,
           "downscaled": false
         },
         {
-          "ms": 141.5,
-          "wall": 183.3,
-          "pathCount": 3072,
-          "bytes": 192665,
+          "ms": 153.1,
+          "wall": 193.9,
+          "pathCount": 3463,
+          "bytes": 220391,
           "downscaled": false
         }
       ],
@@ -566,8 +566,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-accent-shapes.png",
-      "msMed": 151.8,
-      "wallMed": 194.5,
+      "msMed": 153.1,
+      "wallMed": 193.9,
       "type": "flat-vector",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -578,36 +578,36 @@
       "preset": "detailed",
       "w": 1152,
       "h": 864,
-      "psnrDb": 13.31,
-      "mse": 3034.98,
-      "colorPsnrDb": 36.83,
-      "iou": 0.986,
+      "psnrDb": 13.72,
+      "mse": 2759.521,
+      "colorPsnrDb": 36.93,
+      "iou": 0.9289,
       "refPx": 195125,
       "refOpaquePx": 109597,
-      "fpPx": 1415,
-      "missPx": 138,
-      "pathCount": 58,
-      "bytes": 19417,
+      "fpPx": 8389,
+      "missPx": 0,
+      "pathCount": 68,
+      "bytes": 23927,
       "runs": [
         {
-          "ms": 106.4,
-          "wall": 131.5,
-          "pathCount": 58,
-          "bytes": 19417,
+          "ms": 120.5,
+          "wall": 147,
+          "pathCount": 68,
+          "bytes": 23927,
           "downscaled": false
         },
         {
-          "ms": 118.5,
-          "wall": 149.2,
-          "pathCount": 58,
-          "bytes": 19417,
+          "ms": 116.5,
+          "wall": 152,
+          "pathCount": 68,
+          "bytes": 23927,
           "downscaled": false
         },
         {
-          "ms": 122.2,
-          "wall": 150,
-          "pathCount": 58,
-          "bytes": 19417,
+          "ms": 115.5,
+          "wall": 142.5,
+          "pathCount": 68,
+          "bytes": 23927,
           "downscaled": false
         }
       ],
@@ -631,8 +631,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-accent-shapes.png",
-      "msMed": 118.5,
-      "wallMed": 149.2,
+      "msMed": 116.5,
+      "wallMed": 147,
       "type": "flat-vector",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -643,36 +643,36 @@
       "preset": "photo",
       "w": 1152,
       "h": 864,
-      "psnrDb": 13.26,
-      "mse": 3071.636,
-      "colorPsnrDb": 36.42,
-      "iou": 0.9858,
+      "psnrDb": 13.7,
+      "mse": 2776.542,
+      "colorPsnrDb": 36.48,
+      "iou": 0.9316,
       "refPx": 195125,
       "refOpaquePx": 109597,
-      "fpPx": 1279,
-      "missPx": 295,
-      "pathCount": 4,
-      "bytes": 1523,
+      "fpPx": 8030,
+      "missPx": 21,
+      "pathCount": 7,
+      "bytes": 1917,
       "runs": [
         {
-          "ms": 132.2,
-          "wall": 162.6,
-          "pathCount": 4,
-          "bytes": 1523,
+          "ms": 107.7,
+          "wall": 132.4,
+          "pathCount": 7,
+          "bytes": 1917,
           "downscaled": false
         },
         {
-          "ms": 116.4,
-          "wall": 151.9,
-          "pathCount": 4,
-          "bytes": 1523,
+          "ms": 112.5,
+          "wall": 137.3,
+          "pathCount": 7,
+          "bytes": 1917,
           "downscaled": false
         },
         {
-          "ms": 104.7,
-          "wall": 140.2,
-          "pathCount": 4,
-          "bytes": 1523,
+          "ms": 121.6,
+          "wall": 147.4,
+          "pathCount": 7,
+          "bytes": 1917,
           "downscaled": false
         }
       ],
@@ -696,8 +696,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-accent-shapes.png",
-      "msMed": 116.4,
-      "wallMed": 151.9,
+      "msMed": 112.5,
+      "wallMed": 137.3,
       "type": "flat-vector",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -708,36 +708,36 @@
       "preset": "logo",
       "w": 1152,
       "h": 864,
-      "psnrDb": 16.4,
-      "mse": 1491.048,
-      "colorPsnrDb": 38.12,
-      "iou": 0.9672,
+      "psnrDb": 16.36,
+      "mse": 1505.12,
+      "colorPsnrDb": 38.13,
+      "iou": 0.911,
       "refPx": 101250,
       "refOpaquePx": 22250,
-      "fpPx": 743,
-      "missPx": 11,
+      "fpPx": 2175,
+      "missPx": 0,
       "pathCount": 1,
-      "bytes": 977,
+      "bytes": 1168,
       "runs": [
         {
-          "ms": 67.5,
-          "wall": 93,
+          "ms": 88.9,
+          "wall": 112.1,
           "pathCount": 1,
-          "bytes": 977,
+          "bytes": 1168,
           "downscaled": false
         },
         {
-          "ms": 66.4,
-          "wall": 93.9,
+          "ms": 65.3,
+          "wall": 95.4,
           "pathCount": 1,
-          "bytes": 977,
+          "bytes": 1168,
           "downscaled": false
         },
         {
-          "ms": 66.3,
-          "wall": 94.1,
+          "ms": 65.2,
+          "wall": 92.7,
           "pathCount": 1,
-          "bytes": 977,
+          "bytes": 1168,
           "downscaled": false
         }
       ],
@@ -748,71 +748,6 @@
         "filter_speckle": 4,
         "color_precision": 6,
         "layer_difference": 16,
-        "corner_threshold": 60,
-        "length_threshold": 4,
-        "max_iterations": 10,
-        "splice_threshold": 45,
-        "simplify": 0,
-        "path_precision": 2,
-        "source_w": 1152,
-        "source_h": 864,
-        "traced_w": 1152,
-        "traced_h": 864,
-        "downscaled": false
-      },
-      "layerFile": "layers/03-contact-shadow.png",
-      "msMed": 66.4,
-      "wallMed": 93.9,
-      "type": "photo-gradient",
-      "demoTitle": "Product ad: wireless headphones"
-    },
-    {
-      "demo": "product-ad",
-      "layer": "Contact shadow",
-      "index": 2,
-      "preset": "flat",
-      "w": 1152,
-      "h": 864,
-      "psnrDb": 16.41,
-      "mse": 1485.269,
-      "colorPsnrDb": 38.12,
-      "iou": 0.9766,
-      "refPx": 101250,
-      "refOpaquePx": 22250,
-      "fpPx": 530,
-      "missPx": 2,
-      "pathCount": 1,
-      "bytes": 262,
-      "runs": [
-        {
-          "ms": 65.3,
-          "wall": 94,
-          "pathCount": 1,
-          "bytes": 262,
-          "downscaled": false
-        },
-        {
-          "ms": 65.3,
-          "wall": 92.6,
-          "pathCount": 1,
-          "bytes": 262,
-          "downscaled": false
-        },
-        {
-          "ms": 65.4,
-          "wall": 93.1,
-          "pathCount": 1,
-          "bytes": 262,
-          "downscaled": false
-        }
-      ],
-      "params": {
-        "colormode": "color",
-        "hierarchical": "stacked",
-        "mode": "polygon",
-        "filter_speckle": 8,
-        "color_precision": 5,
-        "layer_difference": 24,
         "corner_threshold": 60,
         "length_threshold": 4,
         "max_iterations": 10,
@@ -827,7 +762,72 @@
       },
       "layerFile": "layers/03-contact-shadow.png",
       "msMed": 65.3,
-      "wallMed": 93.1,
+      "wallMed": 95.4,
+      "type": "photo-gradient",
+      "demoTitle": "Product ad: wireless headphones"
+    },
+    {
+      "demo": "product-ad",
+      "layer": "Contact shadow",
+      "index": 2,
+      "preset": "flat",
+      "w": 1152,
+      "h": 864,
+      "psnrDb": 16.35,
+      "mse": 1505.633,
+      "colorPsnrDb": 38.13,
+      "iou": 0.9141,
+      "refPx": 101250,
+      "refOpaquePx": 22250,
+      "fpPx": 2091,
+      "missPx": 0,
+      "pathCount": 1,
+      "bytes": 289,
+      "runs": [
+        {
+          "ms": 73.6,
+          "wall": 98.7,
+          "pathCount": 1,
+          "bytes": 289,
+          "downscaled": false
+        },
+        {
+          "ms": 73.6,
+          "wall": 101.3,
+          "pathCount": 1,
+          "bytes": 289,
+          "downscaled": false
+        },
+        {
+          "ms": 68.4,
+          "wall": 94.2,
+          "pathCount": 1,
+          "bytes": 289,
+          "downscaled": false
+        }
+      ],
+      "params": {
+        "colormode": "color",
+        "hierarchical": "stacked",
+        "mode": "polygon",
+        "filter_speckle": 8,
+        "color_precision": 5,
+        "layer_difference": 24,
+        "corner_threshold": 60,
+        "length_threshold": 4,
+        "max_iterations": 10,
+        "splice_threshold": 45,
+        "simplify": 0,
+        "path_precision": 2,
+        "source_w": 1152,
+        "source_h": 864,
+        "traced_w": 1152,
+        "traced_h": 864,
+        "downscaled": false
+      },
+      "layerFile": "layers/03-contact-shadow.png",
+      "msMed": 73.6,
+      "wallMed": 98.7,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -838,36 +838,36 @@
       "preset": "pixel",
       "w": 1152,
       "h": 864,
-      "psnrDb": 16.31,
-      "mse": 1520.007,
-      "colorPsnrDb": 41.83,
-      "iou": 1,
+      "psnrDb": 16.29,
+      "mse": 1526.251,
+      "colorPsnrDb": 41.72,
+      "iou": 0.929,
       "refPx": 101250,
       "refOpaquePx": 22250,
-      "fpPx": 0,
+      "fpPx": 1701,
       "missPx": 0,
-      "pathCount": 535,
-      "bytes": 40511,
+      "pathCount": 548,
+      "bytes": 46331,
       "runs": [
         {
-          "ms": 84.7,
-          "wall": 117.7,
-          "pathCount": 535,
-          "bytes": 40511,
+          "ms": 92,
+          "wall": 124.7,
+          "pathCount": 548,
+          "bytes": 46331,
           "downscaled": false
         },
         {
-          "ms": 85.4,
-          "wall": 115,
-          "pathCount": 535,
-          "bytes": 40511,
+          "ms": 93.6,
+          "wall": 120.6,
+          "pathCount": 548,
+          "bytes": 46331,
           "downscaled": false
         },
         {
-          "ms": 86.2,
-          "wall": 119.1,
-          "pathCount": 535,
-          "bytes": 40511,
+          "ms": 92.2,
+          "wall": 121.9,
+          "pathCount": 548,
+          "bytes": 46331,
           "downscaled": false
         }
       ],
@@ -891,8 +891,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-contact-shadow.png",
-      "msMed": 85.4,
-      "wallMed": 117.7,
+      "msMed": 92.2,
+      "wallMed": 121.9,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -903,36 +903,36 @@
       "preset": "detailed",
       "w": 1152,
       "h": 864,
-      "psnrDb": 16.41,
-      "mse": 1487.426,
-      "colorPsnrDb": 38.59,
-      "iou": 0.9717,
+      "psnrDb": 16.33,
+      "mse": 1513.81,
+      "colorPsnrDb": 40.7,
+      "iou": 0.903,
       "refPx": 101250,
       "refOpaquePx": 22250,
-      "fpPx": 635,
-      "missPx": 12,
-      "pathCount": 10,
-      "bytes": 4933,
+      "fpPx": 2391,
+      "missPx": 0,
+      "pathCount": 9,
+      "bytes": 8417,
       "runs": [
         {
-          "ms": 75.5,
-          "wall": 102.9,
-          "pathCount": 10,
-          "bytes": 4933,
+          "ms": 81,
+          "wall": 110.7,
+          "pathCount": 9,
+          "bytes": 8417,
           "downscaled": false
         },
         {
-          "ms": 83.6,
-          "wall": 115.8,
-          "pathCount": 10,
-          "bytes": 4933,
+          "ms": 79.2,
+          "wall": 108.5,
+          "pathCount": 9,
+          "bytes": 8417,
           "downscaled": false
         },
         {
-          "ms": 76.5,
-          "wall": 109.9,
-          "pathCount": 10,
-          "bytes": 4933,
+          "ms": 80.3,
+          "wall": 105.5,
+          "pathCount": 9,
+          "bytes": 8417,
           "downscaled": false
         }
       ],
@@ -956,8 +956,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-contact-shadow.png",
-      "msMed": 76.5,
-      "wallMed": 109.9,
+      "msMed": 80.3,
+      "wallMed": 108.5,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -968,36 +968,36 @@
       "preset": "photo",
       "w": 1152,
       "h": 864,
-      "psnrDb": 16.38,
-      "mse": 1495.592,
+      "psnrDb": 16.35,
+      "mse": 1508.367,
       "colorPsnrDb": 38.13,
-      "iou": 0.9601,
+      "iou": 0.9084,
       "refPx": 101250,
       "refOpaquePx": 22250,
-      "fpPx": 889,
-      "missPx": 35,
+      "fpPx": 2244,
+      "missPx": 0,
       "pathCount": 1,
-      "bytes": 491,
+      "bytes": 542,
       "runs": [
         {
-          "ms": 80.2,
-          "wall": 109.5,
+          "ms": 76.1,
+          "wall": 105.1,
           "pathCount": 1,
-          "bytes": 491,
+          "bytes": 542,
           "downscaled": false
         },
         {
-          "ms": 79.8,
-          "wall": 141.2,
+          "ms": 76.2,
+          "wall": 100.7,
           "pathCount": 1,
-          "bytes": 491,
+          "bytes": 542,
           "downscaled": false
         },
         {
-          "ms": 83.7,
-          "wall": 109.8,
+          "ms": 76.8,
+          "wall": 101,
           "pathCount": 1,
-          "bytes": 491,
+          "bytes": 542,
           "downscaled": false
         }
       ],
@@ -1021,8 +1021,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-contact-shadow.png",
-      "msMed": 80.2,
-      "wallMed": 109.8,
+      "msMed": 76.2,
+      "wallMed": 101,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1045,22 +1045,22 @@
       "bytes": 197657,
       "runs": [
         {
-          "ms": 226.9,
-          "wall": 263.7,
+          "ms": 247.6,
+          "wall": 282.4,
           "pathCount": 476,
           "bytes": 197657,
           "downscaled": false
         },
         {
-          "ms": 231,
-          "wall": 264.1,
+          "ms": 224,
+          "wall": 256.3,
           "pathCount": 476,
           "bytes": 197657,
           "downscaled": false
         },
         {
-          "ms": 231.7,
-          "wall": 264.3,
+          "ms": 224.2,
+          "wall": 263,
           "pathCount": 476,
           "bytes": 197657,
           "downscaled": false
@@ -1086,8 +1086,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-product.png",
-      "msMed": 231,
-      "wallMed": 264.1,
+      "msMed": 224.2,
+      "wallMed": 263,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1110,22 +1110,22 @@
       "bytes": 9464,
       "runs": [
         {
-          "ms": 135.4,
-          "wall": 165.1,
+          "ms": 131.7,
+          "wall": 160.1,
           "pathCount": 68,
           "bytes": 9464,
           "downscaled": false
         },
         {
-          "ms": 136.2,
+          "ms": 132.9,
+          "wall": 159,
+          "pathCount": 68,
+          "bytes": 9464,
+          "downscaled": false
+        },
+        {
+          "ms": 137.6,
           "wall": 162.3,
-          "pathCount": 68,
-          "bytes": 9464,
-          "downscaled": false
-        },
-        {
-          "ms": 130.3,
-          "wall": 157.3,
           "pathCount": 68,
           "bytes": 9464,
           "downscaled": false
@@ -1151,8 +1151,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-product.png",
-      "msMed": 135.4,
-      "wallMed": 162.3,
+      "msMed": 132.9,
+      "wallMed": 160.1,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1175,22 +1175,22 @@
       "bytes": 2305223,
       "runs": [
         {
-          "ms": 873.2,
-          "wall": 1103.9,
+          "ms": 886.8,
+          "wall": 1098.9,
           "pathCount": 35479,
           "bytes": 2305223,
           "downscaled": false
         },
         {
-          "ms": 940.9,
-          "wall": 1170.5,
+          "ms": 841.6,
+          "wall": 1035.4,
           "pathCount": 35479,
           "bytes": 2305223,
           "downscaled": false
         },
         {
-          "ms": 977.3,
-          "wall": 1198.6,
+          "ms": 896.2,
+          "wall": 1117.9,
           "pathCount": 35479,
           "bytes": 2305223,
           "downscaled": false
@@ -1216,8 +1216,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-product.png",
-      "msMed": 940.9,
-      "wallMed": 1170.5,
+      "msMed": 886.8,
+      "wallMed": 1098.9,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1240,22 +1240,22 @@
       "bytes": 549801,
       "runs": [
         {
-          "ms": 533.8,
-          "wall": 589.7,
+          "ms": 482.6,
+          "wall": 529.2,
           "pathCount": 1778,
           "bytes": 549801,
           "downscaled": false
         },
         {
-          "ms": 488.3,
-          "wall": 532.5,
+          "ms": 489.9,
+          "wall": 541.2,
           "pathCount": 1778,
           "bytes": 549801,
           "downscaled": false
         },
         {
-          "ms": 510,
-          "wall": 556.3,
+          "ms": 482.9,
+          "wall": 538.7,
           "pathCount": 1778,
           "bytes": 549801,
           "downscaled": false
@@ -1281,8 +1281,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-product.png",
-      "msMed": 510,
-      "wallMed": 556.3,
+      "msMed": 482.9,
+      "wallMed": 538.7,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1305,22 +1305,22 @@
       "bytes": 55513,
       "runs": [
         {
-          "ms": 415,
-          "wall": 445.6,
+          "ms": 357.1,
+          "wall": 391.5,
           "pathCount": 100,
           "bytes": 55513,
           "downscaled": false
         },
         {
-          "ms": 367.8,
-          "wall": 395.3,
+          "ms": 356.5,
+          "wall": 389.9,
           "pathCount": 100,
           "bytes": 55513,
           "downscaled": false
         },
         {
-          "ms": 372.3,
-          "wall": 399.8,
+          "ms": 348.6,
+          "wall": 376.1,
           "pathCount": 100,
           "bytes": 55513,
           "downscaled": false
@@ -1346,8 +1346,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-product.png",
-      "msMed": 372.3,
-      "wallMed": 399.8,
+      "msMed": 356.5,
+      "wallMed": 389.9,
       "type": "photo-gradient",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1370,22 +1370,22 @@
       "bytes": 11650,
       "runs": [
         {
-          "ms": 75.2,
-          "wall": 102.1,
-          "pathCount": 15,
-          "bytes": 11650,
-          "downscaled": false
-        },
-        {
-          "ms": 87,
-          "wall": 113.3,
-          "pathCount": 15,
-          "bytes": 11650,
-          "downscaled": false
-        },
-        {
-          "ms": 81,
+          "ms": 78.9,
           "wall": 111,
+          "pathCount": 15,
+          "bytes": 11650,
+          "downscaled": false
+        },
+        {
+          "ms": 76.6,
+          "wall": 106.6,
+          "pathCount": 15,
+          "bytes": 11650,
+          "downscaled": false
+        },
+        {
+          "ms": 83.4,
+          "wall": 117.7,
           "pathCount": 15,
           "bytes": 11650,
           "downscaled": false
@@ -1411,7 +1411,7 @@
         "downscaled": false
       },
       "layerFile": "layers/05-headline-text.png",
-      "msMed": 81,
+      "msMed": 78.9,
       "wallMed": 111,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
@@ -1435,22 +1435,22 @@
       "bytes": 2015,
       "runs": [
         {
-          "ms": 70.1,
-          "wall": 97.7,
+          "ms": 78.5,
+          "wall": 112.7,
           "pathCount": 15,
           "bytes": 2015,
           "downscaled": false
         },
         {
-          "ms": 70.3,
-          "wall": 97.1,
+          "ms": 77.7,
+          "wall": 107.6,
           "pathCount": 15,
           "bytes": 2015,
           "downscaled": false
         },
         {
-          "ms": 76,
-          "wall": 102.4,
+          "ms": 77,
+          "wall": 109.3,
           "pathCount": 15,
           "bytes": 2015,
           "downscaled": false
@@ -1476,8 +1476,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-headline-text.png",
-      "msMed": 70.3,
-      "wallMed": 97.7,
+      "msMed": 77.7,
+      "wallMed": 109.3,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1500,22 +1500,22 @@
       "bytes": 32483,
       "runs": [
         {
-          "ms": 93.8,
-          "wall": 132.7,
+          "ms": 91,
+          "wall": 123,
           "pathCount": 477,
           "bytes": 32483,
           "downscaled": false
         },
         {
-          "ms": 93.1,
-          "wall": 145.5,
+          "ms": 88.7,
+          "wall": 120.4,
           "pathCount": 477,
           "bytes": 32483,
           "downscaled": false
         },
         {
-          "ms": 94.7,
-          "wall": 125.5,
+          "ms": 88.7,
+          "wall": 116.1,
           "pathCount": 477,
           "bytes": 32483,
           "downscaled": false
@@ -1541,8 +1541,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-headline-text.png",
-      "msMed": 93.8,
-      "wallMed": 132.7,
+      "msMed": 88.7,
+      "wallMed": 120.4,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1565,22 +1565,22 @@
       "bytes": 13370,
       "runs": [
         {
-          "ms": 86.1,
-          "wall": 111.8,
+          "ms": 87.1,
+          "wall": 110.1,
           "pathCount": 16,
           "bytes": 13370,
           "downscaled": false
         },
         {
-          "ms": 86.3,
-          "wall": 114.9,
+          "ms": 86.6,
+          "wall": 112.7,
           "pathCount": 16,
           "bytes": 13370,
           "downscaled": false
         },
         {
-          "ms": 117.5,
-          "wall": 143.5,
+          "ms": 90.4,
+          "wall": 114.7,
           "pathCount": 16,
           "bytes": 13370,
           "downscaled": false
@@ -1606,8 +1606,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-headline-text.png",
-      "msMed": 86.3,
-      "wallMed": 114.9,
+      "msMed": 87.1,
+      "wallMed": 112.7,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1630,22 +1630,22 @@
       "bytes": 5854,
       "runs": [
         {
-          "ms": 110.4,
-          "wall": 184,
+          "ms": 87.2,
+          "wall": 112.2,
           "pathCount": 16,
           "bytes": 5854,
           "downscaled": false
         },
         {
-          "ms": 92.4,
-          "wall": 149.1,
+          "ms": 86.8,
+          "wall": 111.3,
           "pathCount": 16,
           "bytes": 5854,
           "downscaled": false
         },
         {
-          "ms": 87.7,
-          "wall": 126.6,
+          "ms": 97.9,
+          "wall": 124,
           "pathCount": 16,
           "bytes": 5854,
           "downscaled": false
@@ -1671,8 +1671,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-headline-text.png",
-      "msMed": 92.4,
-      "wallMed": 149.1,
+      "msMed": 87.2,
+      "wallMed": 112.2,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1683,36 +1683,36 @@
       "preset": "logo",
       "w": 1152,
       "h": 864,
-      "psnrDb": 14.07,
-      "mse": 2548.61,
-      "colorPsnrDb": 21.31,
-      "iou": 0.8115,
+      "psnrDb": 14.14,
+      "mse": 2506.457,
+      "colorPsnrDb": 21.55,
+      "iou": 0.8025,
       "refPx": 81623,
       "refOpaquePx": 2285,
-      "fpPx": 437,
-      "missPx": 76,
-      "pathCount": 58,
-      "bytes": 13347,
+      "fpPx": 500,
+      "missPx": 50,
+      "pathCount": 59,
+      "bytes": 13637,
       "runs": [
         {
-          "ms": 75.9,
-          "wall": 109.9,
-          "pathCount": 58,
-          "bytes": 13347,
+          "ms": 89.6,
+          "wall": 113.5,
+          "pathCount": 59,
+          "bytes": 13637,
           "downscaled": false
         },
         {
-          "ms": 72.4,
-          "wall": 115,
-          "pathCount": 58,
-          "bytes": 13347,
+          "ms": 70.8,
+          "wall": 98.4,
+          "pathCount": 59,
+          "bytes": 13637,
           "downscaled": false
         },
         {
-          "ms": 74.4,
-          "wall": 118.3,
-          "pathCount": 58,
-          "bytes": 13347,
+          "ms": 70.9,
+          "wall": 99.2,
+          "pathCount": 59,
+          "bytes": 13637,
           "downscaled": false
         }
       ],
@@ -1736,8 +1736,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-subline-text.png",
-      "msMed": 74.4,
-      "wallMed": 115,
+      "msMed": 70.9,
+      "wallMed": 99.2,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1748,36 +1748,36 @@
       "preset": "flat",
       "w": 1152,
       "h": 864,
-      "psnrDb": 13.14,
-      "mse": 3153.034,
-      "colorPsnrDb": 14.22,
-      "iou": 0.6042,
+      "psnrDb": 13.17,
+      "mse": 3136.584,
+      "colorPsnrDb": 14.51,
+      "iou": 0.5988,
       "refPx": 81623,
       "refOpaquePx": 2285,
-      "fpPx": 254,
-      "missPx": 751,
+      "fpPx": 290,
+      "missPx": 743,
       "pathCount": 19,
-      "bytes": 1849,
+      "bytes": 1851,
       "runs": [
         {
-          "ms": 76.1,
-          "wall": 125.3,
+          "ms": 73.5,
+          "wall": 99.2,
           "pathCount": 19,
-          "bytes": 1849,
+          "bytes": 1851,
           "downscaled": false
         },
         {
-          "ms": 79,
-          "wall": 129.5,
+          "ms": 67.7,
+          "wall": 93,
           "pathCount": 19,
-          "bytes": 1849,
+          "bytes": 1851,
           "downscaled": false
         },
         {
-          "ms": 66.7,
-          "wall": 115.4,
+          "ms": 71.3,
+          "wall": 99.1,
           "pathCount": 19,
-          "bytes": 1849,
+          "bytes": 1851,
           "downscaled": false
         }
       ],
@@ -1801,8 +1801,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-subline-text.png",
-      "msMed": 76.1,
-      "wallMed": 125.3,
+      "msMed": 71.3,
+      "wallMed": 99.1,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1813,36 +1813,36 @@
       "preset": "pixel",
       "w": 1152,
       "h": 864,
-      "psnrDb": 13.45,
-      "mse": 2937.778,
-      "colorPsnrDb": 49.5,
-      "iou": 1,
+      "psnrDb": 13.49,
+      "mse": 2913.505,
+      "colorPsnrDb": 49.66,
+      "iou": 0.9757,
       "refPx": 81623,
       "refOpaquePx": 2285,
-      "fpPx": 0,
+      "fpPx": 57,
       "missPx": 0,
-      "pathCount": 1495,
-      "bytes": 83566,
+      "pathCount": 1538,
+      "bytes": 86015,
       "runs": [
         {
-          "ms": 84.2,
-          "wall": 132.8,
-          "pathCount": 1495,
-          "bytes": 83566,
+          "ms": 85,
+          "wall": 136.1,
+          "pathCount": 1538,
+          "bytes": 86015,
           "downscaled": false
         },
         {
-          "ms": 93.4,
-          "wall": 132.4,
-          "pathCount": 1495,
-          "bytes": 83566,
+          "ms": 95,
+          "wall": 125.3,
+          "pathCount": 1538,
+          "bytes": 86015,
           "downscaled": false
         },
         {
           "ms": 81.7,
-          "wall": 113.2,
-          "pathCount": 1495,
-          "bytes": 83566,
+          "wall": 112.5,
+          "pathCount": 1538,
+          "bytes": 86015,
           "downscaled": false
         }
       ],
@@ -1866,8 +1866,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-subline-text.png",
-      "msMed": 84.2,
-      "wallMed": 132.4,
+      "msMed": 85,
+      "wallMed": 125.3,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1878,36 +1878,36 @@
       "preset": "detailed",
       "w": 1152,
       "h": 864,
-      "psnrDb": 14.08,
-      "mse": 2542.214,
-      "colorPsnrDb": 32.99,
-      "iou": 0.8073,
+      "psnrDb": 14.15,
+      "mse": 2502.826,
+      "colorPsnrDb": 32.78,
+      "iou": 0.8044,
       "refPx": 81623,
       "refOpaquePx": 2285,
-      "fpPx": 465,
-      "missPx": 65,
-      "pathCount": 89,
-      "bytes": 16909,
+      "fpPx": 517,
+      "missPx": 31,
+      "pathCount": 93,
+      "bytes": 17665,
       "runs": [
         {
-          "ms": 82.9,
-          "wall": 112.2,
-          "pathCount": 89,
-          "bytes": 16909,
+          "ms": 71.3,
+          "wall": 97.1,
+          "pathCount": 93,
+          "bytes": 17665,
           "downscaled": false
         },
         {
-          "ms": 88.2,
-          "wall": 120.3,
-          "pathCount": 89,
-          "bytes": 16909,
+          "ms": 70.9,
+          "wall": 97.3,
+          "pathCount": 93,
+          "bytes": 17665,
           "downscaled": false
         },
         {
-          "ms": 76.6,
-          "wall": 109.2,
-          "pathCount": 89,
-          "bytes": 16909,
+          "ms": 73.5,
+          "wall": 98.1,
+          "pathCount": 93,
+          "bytes": 17665,
           "downscaled": false
         }
       ],
@@ -1931,8 +1931,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-subline-text.png",
-      "msMed": 82.9,
-      "wallMed": 112.2,
+      "msMed": 71.3,
+      "wallMed": 97.3,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -1943,36 +1943,36 @@
       "preset": "photo",
       "w": 1152,
       "h": 864,
-      "psnrDb": 12.31,
-      "mse": 3816.449,
-      "colorPsnrDb": 11.12,
-      "iou": 0.231,
+      "psnrDb": 12.32,
+      "mse": 3808.822,
+      "colorPsnrDb": 11.41,
+      "iou": 0.2318,
       "refPx": 81623,
       "refOpaquePx": 2285,
-      "fpPx": 126,
-      "missPx": 1728,
+      "fpPx": 144,
+      "missPx": 1722,
       "pathCount": 6,
-      "bytes": 1088,
+      "bytes": 1174,
       "runs": [
         {
-          "ms": 65.8,
-          "wall": 93.5,
+          "ms": 71.1,
+          "wall": 95.4,
           "pathCount": 6,
-          "bytes": 1088,
+          "bytes": 1174,
           "downscaled": false
         },
         {
-          "ms": 70.7,
-          "wall": 98.5,
+          "ms": 70.3,
+          "wall": 95.8,
           "pathCount": 6,
-          "bytes": 1088,
+          "bytes": 1174,
           "downscaled": false
         },
         {
-          "ms": 74.2,
-          "wall": 128.4,
+          "ms": 82,
+          "wall": 106.8,
           "pathCount": 6,
-          "bytes": 1088,
+          "bytes": 1174,
           "downscaled": false
         }
       ],
@@ -1996,8 +1996,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-subline-text.png",
-      "msMed": 70.7,
-      "wallMed": 98.5,
+      "msMed": 71.1,
+      "wallMed": 95.8,
       "type": "text",
       "demoTitle": "Product ad: wireless headphones"
     },
@@ -2020,22 +2020,22 @@
       "bytes": 115,
       "runs": [
         {
-          "ms": 28.6,
-          "wall": 41.5,
+          "ms": 31.5,
+          "wall": 42.1,
           "pathCount": 1,
           "bytes": 115,
           "downscaled": false
         },
         {
-          "ms": 29.9,
-          "wall": 40.7,
+          "ms": 28.4,
+          "wall": 37.9,
           "pathCount": 1,
           "bytes": 115,
           "downscaled": false
         },
         {
-          "ms": 26.6,
-          "wall": 38.9,
+          "ms": 29.3,
+          "wall": 38.8,
           "pathCount": 1,
           "bytes": 115,
           "downscaled": false
@@ -2061,8 +2061,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 28.6,
-      "wallMed": 40.7,
+      "msMed": 29.3,
+      "wallMed": 38.8,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2085,22 +2085,22 @@
       "bytes": 50,
       "runs": [
         {
-          "ms": 27.2,
-          "wall": 36.7,
+          "ms": 29.5,
+          "wall": 39.8,
           "pathCount": 1,
           "bytes": 50,
           "downscaled": false
         },
         {
-          "ms": 41.5,
-          "wall": 56.3,
+          "ms": 28.8,
+          "wall": 39.8,
           "pathCount": 1,
           "bytes": 50,
           "downscaled": false
         },
         {
-          "ms": 40,
-          "wall": 53,
+          "ms": 30.1,
+          "wall": 39.6,
           "pathCount": 1,
           "bytes": 50,
           "downscaled": false
@@ -2126,8 +2126,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 40,
-      "wallMed": 53,
+      "msMed": 29.5,
+      "wallMed": 39.8,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2150,22 +2150,22 @@
       "bytes": 61006,
       "runs": [
         {
-          "ms": 69.9,
-          "wall": 94.5,
+          "ms": 58.5,
+          "wall": 73.2,
           "pathCount": 1188,
           "bytes": 61006,
           "downscaled": false
         },
         {
-          "ms": 56.5,
-          "wall": 76.6,
+          "ms": 54.8,
+          "wall": 69.5,
           "pathCount": 1188,
           "bytes": 61006,
           "downscaled": false
         },
         {
-          "ms": 60.2,
-          "wall": 78.8,
+          "ms": 54.1,
+          "wall": 68.4,
           "pathCount": 1188,
           "bytes": 61006,
           "downscaled": false
@@ -2191,8 +2191,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 60.2,
-      "wallMed": 78.8,
+      "msMed": 54.8,
+      "wallMed": 69.5,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2215,22 +2215,22 @@
       "bytes": 115,
       "runs": [
         {
-          "ms": 43.9,
-          "wall": 63.8,
+          "ms": 43.4,
+          "wall": 52.2,
           "pathCount": 1,
           "bytes": 115,
           "downscaled": false
         },
         {
-          "ms": 44.2,
-          "wall": 54,
+          "ms": 48.6,
+          "wall": 58,
           "pathCount": 1,
           "bytes": 115,
           "downscaled": false
         },
         {
-          "ms": 47.3,
-          "wall": 63,
+          "ms": 47.5,
+          "wall": 57.2,
           "pathCount": 1,
           "bytes": 115,
           "downscaled": false
@@ -2256,8 +2256,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 44.2,
-      "wallMed": 63,
+      "msMed": 47.5,
+      "wallMed": 57.2,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2280,22 +2280,22 @@
       "bytes": 339,
       "runs": [
         {
-          "ms": 45.2,
-          "wall": 72.9,
+          "ms": 47.8,
+          "wall": 71.3,
           "pathCount": 1,
           "bytes": 339,
           "downscaled": false
         },
         {
-          "ms": 45.3,
-          "wall": 56.2,
+          "ms": 44.8,
+          "wall": 54.7,
           "pathCount": 1,
           "bytes": 339,
           "downscaled": false
         },
         {
-          "ms": 44.6,
-          "wall": 55.2,
+          "ms": 45.6,
+          "wall": 54.6,
           "pathCount": 1,
           "bytes": 339,
           "downscaled": false
@@ -2321,8 +2321,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 45.2,
-      "wallMed": 56.2,
+      "msMed": 45.6,
+      "wallMed": 54.7,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2345,22 +2345,22 @@
       "bytes": 5574,
       "runs": [
         {
+          "ms": 23.1,
+          "wall": 30.6,
+          "pathCount": 9,
+          "bytes": 5574,
+          "downscaled": false
+        },
+        {
           "ms": 23.8,
-          "wall": 37.3,
+          "wall": 31.8,
           "pathCount": 9,
           "bytes": 5574,
           "downscaled": false
         },
         {
-          "ms": 24.6,
-          "wall": 40.7,
-          "pathCount": 9,
-          "bytes": 5574,
-          "downscaled": false
-        },
-        {
-          "ms": 26.8,
-          "wall": 36.9,
+          "ms": 23.5,
+          "wall": 31.6,
           "pathCount": 9,
           "bytes": 5574,
           "downscaled": false
@@ -2386,8 +2386,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-legs-and-footwear-both.png",
-      "msMed": 24.6,
-      "wallMed": 37.3,
+      "msMed": 23.5,
+      "wallMed": 31.6,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2410,22 +2410,22 @@
       "bytes": 685,
       "runs": [
         {
-          "ms": 22.3,
-          "wall": 32,
+          "ms": 22.2,
+          "wall": 29.4,
           "pathCount": 4,
           "bytes": 685,
           "downscaled": false
         },
         {
-          "ms": 26,
-          "wall": 37.3,
+          "ms": 22.1,
+          "wall": 30.4,
           "pathCount": 4,
           "bytes": 685,
           "downscaled": false
         },
         {
-          "ms": 22.3,
-          "wall": 37.3,
+          "ms": 21.8,
+          "wall": 30.1,
           "pathCount": 4,
           "bytes": 685,
           "downscaled": false
@@ -2451,8 +2451,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-legs-and-footwear-both.png",
-      "msMed": 22.3,
-      "wallMed": 37.3,
+      "msMed": 22.1,
+      "wallMed": 30.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2475,22 +2475,22 @@
       "bytes": 79356,
       "runs": [
         {
-          "ms": 45.2,
-          "wall": 59.1,
+          "ms": 43.1,
+          "wall": 56.9,
           "pathCount": 1365,
           "bytes": 79356,
           "downscaled": false
         },
         {
-          "ms": 44.4,
-          "wall": 60.1,
+          "ms": 42.9,
+          "wall": 57.6,
           "pathCount": 1365,
           "bytes": 79356,
           "downscaled": false
         },
         {
-          "ms": 56.4,
-          "wall": 76.1,
+          "ms": 42.3,
+          "wall": 55.4,
           "pathCount": 1365,
           "bytes": 79356,
           "downscaled": false
@@ -2516,8 +2516,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-legs-and-footwear-both.png",
-      "msMed": 45.2,
-      "wallMed": 60.1,
+      "msMed": 42.9,
+      "wallMed": 56.9,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2540,22 +2540,22 @@
       "bytes": 15329,
       "runs": [
         {
-          "ms": 40.9,
-          "wall": 52,
+          "ms": 29.4,
+          "wall": 37.8,
           "pathCount": 33,
           "bytes": 15329,
           "downscaled": false
         },
         {
-          "ms": 33,
-          "wall": 42.8,
+          "ms": 29.7,
+          "wall": 38.2,
           "pathCount": 33,
           "bytes": 15329,
           "downscaled": false
         },
         {
-          "ms": 44.7,
-          "wall": 59,
+          "ms": 29.9,
+          "wall": 38.2,
           "pathCount": 33,
           "bytes": 15329,
           "downscaled": false
@@ -2581,8 +2581,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-legs-and-footwear-both.png",
-      "msMed": 40.9,
-      "wallMed": 52,
+      "msMed": 29.7,
+      "wallMed": 38.2,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2605,22 +2605,22 @@
       "bytes": 1667,
       "runs": [
         {
-          "ms": 27.6,
-          "wall": 37,
+          "ms": 29.2,
+          "wall": 37.2,
+          "pathCount": 4,
+          "bytes": 1667,
+          "downscaled": false
+        },
+        {
+          "ms": 28.2,
+          "wall": 36.5,
           "pathCount": 4,
           "bytes": 1667,
           "downscaled": false
         },
         {
           "ms": 26.8,
-          "wall": 36.3,
-          "pathCount": 4,
-          "bytes": 1667,
-          "downscaled": false
-        },
-        {
-          "ms": 46.2,
-          "wall": 55.7,
+          "wall": 34.6,
           "pathCount": 4,
           "bytes": 1667,
           "downscaled": false
@@ -2646,8 +2646,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-legs-and-footwear-both.png",
-      "msMed": 27.6,
-      "wallMed": 37,
+      "msMed": 28.2,
+      "wallMed": 36.5,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2670,22 +2670,22 @@
       "bytes": 3692,
       "runs": [
         {
-          "ms": 20.4,
-          "wall": 28.6,
+          "ms": 20.3,
+          "wall": 27.3,
           "pathCount": 9,
           "bytes": 3692,
           "downscaled": false
         },
         {
-          "ms": 20.7,
-          "wall": 29.5,
+          "ms": 19.8,
+          "wall": 27.5,
           "pathCount": 9,
           "bytes": 3692,
           "downscaled": false
         },
         {
-          "ms": 21.8,
-          "wall": 31.9,
+          "ms": 20.1,
+          "wall": 28.9,
           "pathCount": 9,
           "bytes": 3692,
           "downscaled": false
@@ -2711,8 +2711,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-bottomwear.png",
-      "msMed": 20.7,
-      "wallMed": 29.5,
+      "msMed": 20.1,
+      "wallMed": 27.5,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2735,22 +2735,22 @@
       "bytes": 531,
       "runs": [
         {
+          "ms": 19.3,
+          "wall": 26.5,
+          "pathCount": 5,
+          "bytes": 531,
+          "downscaled": false
+        },
+        {
           "ms": 19.1,
-          "wall": 27.6,
+          "wall": 26.7,
           "pathCount": 5,
           "bytes": 531,
           "downscaled": false
         },
         {
-          "ms": 19.2,
-          "wall": 27.3,
-          "pathCount": 5,
-          "bytes": 531,
-          "downscaled": false
-        },
-        {
-          "ms": 18.9,
-          "wall": 27.4,
+          "ms": 19.4,
+          "wall": 27,
           "pathCount": 5,
           "bytes": 531,
           "downscaled": false
@@ -2776,8 +2776,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-bottomwear.png",
-      "msMed": 19.1,
-      "wallMed": 27.4,
+      "msMed": 19.3,
+      "wallMed": 26.7,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2800,22 +2800,22 @@
       "bytes": 30023,
       "runs": [
         {
-          "ms": 25.8,
-          "wall": 43.1,
+          "ms": 25.4,
+          "wall": 34.8,
           "pathCount": 529,
           "bytes": 30023,
           "downscaled": false
         },
         {
           "ms": 25.6,
-          "wall": 37.7,
+          "wall": 35.1,
           "pathCount": 529,
           "bytes": 30023,
           "downscaled": false
         },
         {
           "ms": 26,
-          "wall": 42.2,
+          "wall": 35.7,
           "pathCount": 529,
           "bytes": 30023,
           "downscaled": false
@@ -2841,8 +2841,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-bottomwear.png",
-      "msMed": 25.8,
-      "wallMed": 42.2,
+      "msMed": 25.6,
+      "wallMed": 35.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2865,22 +2865,22 @@
       "bytes": 6773,
       "runs": [
         {
-          "ms": 21.7,
-          "wall": 32.9,
+          "ms": 22,
+          "wall": 30,
           "pathCount": 23,
           "bytes": 6773,
           "downscaled": false
         },
         {
-          "ms": 21.8,
-          "wall": 30.4,
+          "ms": 21.6,
+          "wall": 30.1,
           "pathCount": 23,
           "bytes": 6773,
           "downscaled": false
         },
         {
-          "ms": 33.1,
-          "wall": 45.6,
+          "ms": 27,
+          "wall": 35.5,
           "pathCount": 23,
           "bytes": 6773,
           "downscaled": false
@@ -2906,8 +2906,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-bottomwear.png",
-      "msMed": 21.8,
-      "wallMed": 32.9,
+      "msMed": 22,
+      "wallMed": 30.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2930,22 +2930,22 @@
       "bytes": 1215,
       "runs": [
         {
+          "ms": 22.5,
+          "wall": 30.7,
+          "pathCount": 5,
+          "bytes": 1215,
+          "downscaled": false
+        },
+        {
           "ms": 22.4,
-          "wall": 36,
+          "wall": 36.8,
           "pathCount": 5,
           "bytes": 1215,
           "downscaled": false
         },
         {
-          "ms": 23.9,
-          "wall": 34.1,
-          "pathCount": 5,
-          "bytes": 1215,
-          "downscaled": false
-        },
-        {
-          "ms": 21.9,
-          "wall": 31.1,
+          "ms": 20.6,
+          "wall": 31.2,
           "pathCount": 5,
           "bytes": 1215,
           "downscaled": false
@@ -2972,7 +2972,7 @@
       },
       "layerFile": "layers/03-bottomwear.png",
       "msMed": 22.4,
-      "wallMed": 34.1,
+      "wallMed": 31.2,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -2995,22 +2995,22 @@
       "bytes": 17882,
       "runs": [
         {
-          "ms": 26.4,
-          "wall": 37.1,
+          "ms": 27,
+          "wall": 35.6,
           "pathCount": 43,
           "bytes": 17882,
           "downscaled": false
         },
         {
-          "ms": 28,
-          "wall": 37.3,
+          "ms": 27.2,
+          "wall": 36.7,
           "pathCount": 43,
           "bytes": 17882,
           "downscaled": false
         },
         {
-          "ms": 26.8,
-          "wall": 39.1,
+          "ms": 31.5,
+          "wall": 40,
           "pathCount": 43,
           "bytes": 17882,
           "downscaled": false
@@ -3036,8 +3036,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-arms-and-hands.png",
-      "msMed": 26.8,
-      "wallMed": 37.3,
+      "msMed": 27.2,
+      "wallMed": 36.7,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3060,22 +3060,22 @@
       "bytes": 2041,
       "runs": [
         {
-          "ms": 22.4,
-          "wall": 35.9,
+          "ms": 22.2,
+          "wall": 29.8,
           "pathCount": 19,
           "bytes": 2041,
           "downscaled": false
         },
         {
-          "ms": 23.2,
-          "wall": 32.1,
+          "ms": 22,
+          "wall": 29.8,
           "pathCount": 19,
           "bytes": 2041,
           "downscaled": false
         },
         {
-          "ms": 22.3,
-          "wall": 32,
+          "ms": 23.3,
+          "wall": 31,
           "pathCount": 19,
           "bytes": 2041,
           "downscaled": false
@@ -3101,8 +3101,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-arms-and-hands.png",
-      "msMed": 22.4,
-      "wallMed": 32.1,
+      "msMed": 22.2,
+      "wallMed": 29.8,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3125,22 +3125,22 @@
       "bytes": 175020,
       "runs": [
         {
-          "ms": 56.2,
-          "wall": 76.2,
+          "ms": 57.6,
+          "wall": 78.8,
           "pathCount": 3112,
           "bytes": 175020,
           "downscaled": false
         },
         {
-          "ms": 56.5,
-          "wall": 80,
+          "ms": 58,
+          "wall": 78.9,
           "pathCount": 3112,
           "bytes": 175020,
           "downscaled": false
         },
         {
-          "ms": 57.3,
-          "wall": 79.1,
+          "ms": 56.7,
+          "wall": 78.2,
           "pathCount": 3112,
           "bytes": 175020,
           "downscaled": false
@@ -3166,8 +3166,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-arms-and-hands.png",
-      "msMed": 56.5,
-      "wallMed": 79.1,
+      "msMed": 57.6,
+      "wallMed": 78.8,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3190,22 +3190,22 @@
       "bytes": 28303,
       "runs": [
         {
-          "ms": 33.1,
-          "wall": 42.2,
+          "ms": 59.5,
+          "wall": 71.5,
           "pathCount": 116,
           "bytes": 28303,
           "downscaled": false
         },
         {
-          "ms": 30.8,
-          "wall": 39.8,
+          "ms": 36.1,
+          "wall": 51.1,
           "pathCount": 116,
           "bytes": 28303,
           "downscaled": false
         },
         {
-          "ms": 31.4,
-          "wall": 42.5,
+          "ms": 31.2,
+          "wall": 44,
           "pathCount": 116,
           "bytes": 28303,
           "downscaled": false
@@ -3231,8 +3231,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-arms-and-hands.png",
-      "msMed": 31.4,
-      "wallMed": 42.2,
+      "msMed": 36.1,
+      "wallMed": 51.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3255,22 +3255,22 @@
       "bytes": 4591,
       "runs": [
         {
-          "ms": 26.7,
-          "wall": 34.8,
+          "ms": 34.1,
+          "wall": 42.4,
           "pathCount": 19,
           "bytes": 4591,
           "downscaled": false
         },
         {
-          "ms": 26.8,
-          "wall": 35.9,
+          "ms": 30,
+          "wall": 48.4,
           "pathCount": 19,
           "bytes": 4591,
           "downscaled": false
         },
         {
-          "ms": 26.5,
-          "wall": 34.9,
+          "ms": 27.5,
+          "wall": 37.7,
           "pathCount": 19,
           "bytes": 4591,
           "downscaled": false
@@ -3296,8 +3296,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-arms-and-hands.png",
-      "msMed": 26.7,
-      "wallMed": 34.9,
+      "msMed": 30,
+      "wallMed": 42.4,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3320,22 +3320,22 @@
       "bytes": 5084,
       "runs": [
         {
-          "ms": 21.7,
-          "wall": 29.5,
+          "ms": 23,
+          "wall": 32.8,
           "pathCount": 15,
           "bytes": 5084,
           "downscaled": false
         },
         {
-          "ms": 22.9,
-          "wall": 36.2,
+          "ms": 21.3,
+          "wall": 30.6,
           "pathCount": 15,
           "bytes": 5084,
           "downscaled": false
         },
         {
-          "ms": 26,
-          "wall": 49.1,
+          "ms": 21.4,
+          "wall": 31.4,
           "pathCount": 15,
           "bytes": 5084,
           "downscaled": false
@@ -3361,8 +3361,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-held-parcel-box.png",
-      "msMed": 22.9,
-      "wallMed": 36.2,
+      "msMed": 21.4,
+      "wallMed": 31.4,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3385,22 +3385,22 @@
       "bytes": 1275,
       "runs": [
         {
-          "ms": 30.4,
-          "wall": 39.7,
+          "ms": 20.9,
+          "wall": 34,
           "pathCount": 11,
           "bytes": 1275,
           "downscaled": false
         },
         {
-          "ms": 22.1,
-          "wall": 32.2,
+          "ms": 20.5,
+          "wall": 31.6,
           "pathCount": 11,
           "bytes": 1275,
           "downscaled": false
         },
         {
-          "ms": 33.6,
-          "wall": 48.4,
+          "ms": 24.6,
+          "wall": 33.4,
           "pathCount": 11,
           "bytes": 1275,
           "downscaled": false
@@ -3426,8 +3426,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-held-parcel-box.png",
-      "msMed": 30.4,
-      "wallMed": 39.7,
+      "msMed": 20.9,
+      "wallMed": 33.4,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3450,22 +3450,22 @@
       "bytes": 66272,
       "runs": [
         {
-          "ms": 35,
-          "wall": 48.5,
+          "ms": 34.8,
+          "wall": 55.6,
           "pathCount": 1191,
           "bytes": 66272,
           "downscaled": false
         },
         {
-          "ms": 48.1,
-          "wall": 63.6,
+          "ms": 37.8,
+          "wall": 59.2,
           "pathCount": 1191,
           "bytes": 66272,
           "downscaled": false
         },
         {
-          "ms": 53,
-          "wall": 69.1,
+          "ms": 41.8,
+          "wall": 58.5,
           "pathCount": 1191,
           "bytes": 66272,
           "downscaled": false
@@ -3491,8 +3491,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-held-parcel-box.png",
-      "msMed": 48.1,
-      "wallMed": 63.6,
+      "msMed": 37.8,
+      "wallMed": 58.5,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3515,22 +3515,22 @@
       "bytes": 10929,
       "runs": [
         {
+          "ms": 27.7,
+          "wall": 49.2,
+          "pathCount": 43,
+          "bytes": 10929,
+          "downscaled": false
+        },
+        {
+          "ms": 25.6,
+          "wall": 38,
+          "pathCount": 43,
+          "bytes": 10929,
+          "downscaled": false
+        },
+        {
           "ms": 24.7,
-          "wall": 35.1,
-          "pathCount": 43,
-          "bytes": 10929,
-          "downscaled": false
-        },
-        {
-          "ms": 23.7,
-          "wall": 33.2,
-          "pathCount": 43,
-          "bytes": 10929,
-          "downscaled": false
-        },
-        {
-          "ms": 24.5,
-          "wall": 34.8,
+          "wall": 37,
           "pathCount": 43,
           "bytes": 10929,
           "downscaled": false
@@ -3556,8 +3556,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-held-parcel-box.png",
-      "msMed": 24.5,
-      "wallMed": 34.8,
+      "msMed": 25.6,
+      "wallMed": 38,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3580,22 +3580,22 @@
       "bytes": 3159,
       "runs": [
         {
-          "ms": 22.7,
-          "wall": 30.9,
+          "ms": 25.1,
+          "wall": 38.1,
           "pathCount": 9,
           "bytes": 3159,
           "downscaled": false
         },
         {
-          "ms": 23.1,
-          "wall": 32.8,
+          "ms": 27.7,
+          "wall": 39.2,
           "pathCount": 9,
           "bytes": 3159,
           "downscaled": false
         },
         {
-          "ms": 25.4,
-          "wall": 33.9,
+          "ms": 34.5,
+          "wall": 52.3,
           "pathCount": 9,
           "bytes": 3159,
           "downscaled": false
@@ -3621,8 +3621,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-held-parcel-box.png",
-      "msMed": 23.1,
-      "wallMed": 32.8,
+      "msMed": 27.7,
+      "wallMed": 39.2,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3645,22 +3645,22 @@
       "bytes": 7364,
       "runs": [
         {
+          "ms": 31.4,
+          "wall": 43.1,
+          "pathCount": 14,
+          "bytes": 7364,
+          "downscaled": false
+        },
+        {
+          "ms": 27.6,
+          "wall": 38.9,
+          "pathCount": 14,
+          "bytes": 7364,
+          "downscaled": false
+        },
+        {
           "ms": 24.7,
-          "wall": 32,
-          "pathCount": 14,
-          "bytes": 7364,
-          "downscaled": false
-        },
-        {
-          "ms": 24.5,
-          "wall": 32.5,
-          "pathCount": 14,
-          "bytes": 7364,
-          "downscaled": false
-        },
-        {
-          "ms": 22.9,
-          "wall": 31.4,
+          "wall": 36.5,
           "pathCount": 14,
           "bytes": 7364,
           "downscaled": false
@@ -3686,8 +3686,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-topwear.png",
-      "msMed": 24.5,
-      "wallMed": 32,
+      "msMed": 27.6,
+      "wallMed": 38.9,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3710,22 +3710,22 @@
       "bytes": 1155,
       "runs": [
         {
-          "ms": 21.4,
-          "wall": 28.9,
+          "ms": 23.1,
+          "wall": 31.4,
           "pathCount": 10,
           "bytes": 1155,
           "downscaled": false
         },
         {
-          "ms": 21.4,
-          "wall": 29.4,
+          "ms": 27.5,
+          "wall": 37.6,
           "pathCount": 10,
           "bytes": 1155,
           "downscaled": false
         },
         {
-          "ms": 21.8,
-          "wall": 30.1,
+          "ms": 24,
+          "wall": 37.7,
           "pathCount": 10,
           "bytes": 1155,
           "downscaled": false
@@ -3751,8 +3751,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-topwear.png",
-      "msMed": 21.4,
-      "wallMed": 29.4,
+      "msMed": 24,
+      "wallMed": 37.6,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3775,22 +3775,22 @@
       "bytes": 97283,
       "runs": [
         {
-          "ms": 42.7,
-          "wall": 56.6,
+          "ms": 44.1,
+          "wall": 69.6,
           "pathCount": 1727,
           "bytes": 97283,
           "downscaled": false
         },
         {
-          "ms": 41.7,
-          "wall": 57.2,
+          "ms": 42.1,
+          "wall": 57.5,
           "pathCount": 1727,
           "bytes": 97283,
           "downscaled": false
         },
         {
-          "ms": 42.4,
-          "wall": 57.3,
+          "ms": 43.2,
+          "wall": 58.5,
           "pathCount": 1727,
           "bytes": 97283,
           "downscaled": false
@@ -3816,8 +3816,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-topwear.png",
-      "msMed": 42.4,
-      "wallMed": 57.2,
+      "msMed": 43.2,
+      "wallMed": 58.5,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3840,22 +3840,22 @@
       "bytes": 17452,
       "runs": [
         {
-          "ms": 28.4,
-          "wall": 36.7,
+          "ms": 28.9,
+          "wall": 38.9,
           "pathCount": 56,
           "bytes": 17452,
           "downscaled": false
         },
         {
-          "ms": 28.8,
-          "wall": 37.5,
+          "ms": 34.8,
+          "wall": 46,
           "pathCount": 56,
           "bytes": 17452,
           "downscaled": false
         },
         {
-          "ms": 28.7,
-          "wall": 37.4,
+          "ms": 28.2,
+          "wall": 40.3,
           "pathCount": 56,
           "bytes": 17452,
           "downscaled": false
@@ -3881,8 +3881,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-topwear.png",
-      "msMed": 28.7,
-      "wallMed": 37.4,
+      "msMed": 28.9,
+      "wallMed": 40.3,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3905,22 +3905,22 @@
       "bytes": 2609,
       "runs": [
         {
-          "ms": 28,
-          "wall": 36.2,
+          "ms": 24.9,
+          "wall": 41.1,
           "pathCount": 10,
           "bytes": 2609,
           "downscaled": false
         },
         {
-          "ms": 27.3,
-          "wall": 36.3,
+          "ms": 25.1,
+          "wall": 33.5,
           "pathCount": 10,
           "bytes": 2609,
           "downscaled": false
         },
         {
-          "ms": 26,
-          "wall": 35,
+          "ms": 25.4,
+          "wall": 33.6,
           "pathCount": 10,
           "bytes": 2609,
           "downscaled": false
@@ -3946,8 +3946,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-topwear.png",
-      "msMed": 27.3,
-      "wallMed": 36.2,
+      "msMed": 25.1,
+      "wallMed": 33.6,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -3970,22 +3970,22 @@
       "bytes": 12296,
       "runs": [
         {
-          "ms": 26.1,
-          "wall": 35.7,
+          "ms": 31.8,
+          "wall": 40.5,
           "pathCount": 27,
           "bytes": 12296,
           "downscaled": false
         },
         {
-          "ms": 26.2,
-          "wall": 34.8,
+          "ms": 33.8,
+          "wall": 43.1,
           "pathCount": 27,
           "bytes": 12296,
           "downscaled": false
         },
         {
-          "ms": 26.3,
-          "wall": 35.3,
+          "ms": 25.4,
+          "wall": 35.1,
           "pathCount": 27,
           "bytes": 12296,
           "downscaled": false
@@ -4011,8 +4011,8 @@
         "downscaled": false
       },
       "layerFile": "layers/07-satchel-strap.png",
-      "msMed": 26.2,
-      "wallMed": 35.3,
+      "msMed": 31.8,
+      "wallMed": 40.5,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4035,22 +4035,22 @@
       "bytes": 1467,
       "runs": [
         {
-          "ms": 26.9,
-          "wall": 35.2,
+          "ms": 21.3,
+          "wall": 29.1,
           "pathCount": 15,
           "bytes": 1467,
           "downscaled": false
         },
         {
-          "ms": 22.4,
-          "wall": 30.7,
+          "ms": 21.8,
+          "wall": 31.1,
           "pathCount": 15,
           "bytes": 1467,
           "downscaled": false
         },
         {
-          "ms": 35.4,
-          "wall": 53.3,
+          "ms": 21.4,
+          "wall": 29.9,
           "pathCount": 15,
           "bytes": 1467,
           "downscaled": false
@@ -4076,8 +4076,8 @@
         "downscaled": false
       },
       "layerFile": "layers/07-satchel-strap.png",
-      "msMed": 26.9,
-      "wallMed": 35.2,
+      "msMed": 21.4,
+      "wallMed": 29.9,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4100,22 +4100,22 @@
       "bytes": 120407,
       "runs": [
         {
-          "ms": 46.8,
-          "wall": 68.2,
+          "ms": 50.3,
+          "wall": 66.3,
           "pathCount": 2050,
           "bytes": 120407,
           "downscaled": false
         },
         {
-          "ms": 45.7,
-          "wall": 62.3,
+          "ms": 48,
+          "wall": 64,
           "pathCount": 2050,
           "bytes": 120407,
           "downscaled": false
         },
         {
           "ms": 46,
-          "wall": 64.2,
+          "wall": 65.1,
           "pathCount": 2050,
           "bytes": 120407,
           "downscaled": false
@@ -4141,8 +4141,8 @@
         "downscaled": false
       },
       "layerFile": "layers/07-satchel-strap.png",
-      "msMed": 46,
-      "wallMed": 64.2,
+      "msMed": 48,
+      "wallMed": 65.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4165,22 +4165,22 @@
       "bytes": 19248,
       "runs": [
         {
-          "ms": 29.2,
-          "wall": 37.2,
+          "ms": 28.1,
+          "wall": 43.8,
+          "pathCount": 76,
+          "bytes": 19248,
+          "downscaled": false
+        },
+        {
+          "ms": 28.5,
+          "wall": 38.3,
           "pathCount": 76,
           "bytes": 19248,
           "downscaled": false
         },
         {
           "ms": 28.4,
-          "wall": 37.2,
-          "pathCount": 76,
-          "bytes": 19248,
-          "downscaled": false
-        },
-        {
-          "ms": 28.9,
-          "wall": 38.3,
+          "wall": 38,
           "pathCount": 76,
           "bytes": 19248,
           "downscaled": false
@@ -4206,8 +4206,8 @@
         "downscaled": false
       },
       "layerFile": "layers/07-satchel-strap.png",
-      "msMed": 28.9,
-      "wallMed": 37.2,
+      "msMed": 28.4,
+      "wallMed": 38.3,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4230,22 +4230,22 @@
       "bytes": 2561,
       "runs": [
         {
-          "ms": 26,
-          "wall": 34.5,
+          "ms": 25.8,
+          "wall": 34,
+          "pathCount": 11,
+          "bytes": 2561,
+          "downscaled": false
+        },
+        {
+          "ms": 25.8,
+          "wall": 37.3,
           "pathCount": 11,
           "bytes": 2561,
           "downscaled": false
         },
         {
           "ms": 26.4,
-          "wall": 35.7,
-          "pathCount": 11,
-          "bytes": 2561,
-          "downscaled": false
-        },
-        {
-          "ms": 28.6,
-          "wall": 40,
+          "wall": 37.9,
           "pathCount": 11,
           "bytes": 2561,
           "downscaled": false
@@ -4271,8 +4271,8 @@
         "downscaled": false
       },
       "layerFile": "layers/07-satchel-strap.png",
-      "msMed": 26.4,
-      "wallMed": 35.7,
+      "msMed": 25.8,
+      "wallMed": 37.3,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4295,22 +4295,22 @@
       "bytes": 5030,
       "runs": [
         {
-          "ms": 22.8,
-          "wall": 32.6,
+          "ms": 24,
+          "wall": 34.3,
           "pathCount": 11,
           "bytes": 5030,
           "downscaled": false
         },
         {
-          "ms": 26.9,
-          "wall": 36.4,
+          "ms": 24.4,
+          "wall": 33.6,
           "pathCount": 11,
           "bytes": 5030,
           "downscaled": false
         },
         {
-          "ms": 23.7,
-          "wall": 32.9,
+          "ms": 24.2,
+          "wall": 35.9,
           "pathCount": 11,
           "bytes": 5030,
           "downscaled": false
@@ -4336,8 +4336,8 @@
         "downscaled": false
       },
       "layerFile": "layers/08-head-source-base.png",
-      "msMed": 23.7,
-      "wallMed": 32.9,
+      "msMed": 24.2,
+      "wallMed": 34.3,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4360,22 +4360,22 @@
       "bytes": 745,
       "runs": [
         {
-          "ms": 25.7,
-          "wall": 39.9,
+          "ms": 21.9,
+          "wall": 31.2,
           "pathCount": 7,
           "bytes": 745,
           "downscaled": false
         },
         {
-          "ms": 21.8,
-          "wall": 29.8,
+          "ms": 22.9,
+          "wall": 36.5,
           "pathCount": 7,
           "bytes": 745,
           "downscaled": false
         },
         {
-          "ms": 27.4,
-          "wall": 36.3,
+          "ms": 22.2,
+          "wall": 32.3,
           "pathCount": 7,
           "bytes": 745,
           "downscaled": false
@@ -4401,8 +4401,8 @@
         "downscaled": false
       },
       "layerFile": "layers/08-head-source-base.png",
-      "msMed": 25.7,
-      "wallMed": 36.3,
+      "msMed": 22.2,
+      "wallMed": 32.3,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4426,21 +4426,21 @@
       "runs": [
         {
           "ms": 40.4,
-          "wall": 58.1,
+          "wall": 55.2,
           "pathCount": 1743,
           "bytes": 96302,
           "downscaled": false
         },
         {
-          "ms": 41.9,
-          "wall": 58,
+          "ms": 43.3,
+          "wall": 59,
           "pathCount": 1743,
           "bytes": 96302,
           "downscaled": false
         },
         {
-          "ms": 41.5,
-          "wall": 58.2,
+          "ms": 39.9,
+          "wall": 54.3,
           "pathCount": 1743,
           "bytes": 96302,
           "downscaled": false
@@ -4466,8 +4466,8 @@
         "downscaled": false
       },
       "layerFile": "layers/08-head-source-base.png",
-      "msMed": 41.5,
-      "wallMed": 58.1,
+      "msMed": 40.4,
+      "wallMed": 55.2,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4490,22 +4490,22 @@
       "bytes": 11142,
       "runs": [
         {
-          "ms": 26.8,
-          "wall": 34.7,
+          "ms": 25.3,
+          "wall": 33,
           "pathCount": 40,
           "bytes": 11142,
           "downscaled": false
         },
         {
-          "ms": 27.4,
-          "wall": 35.9,
+          "ms": 25.2,
+          "wall": 33.4,
           "pathCount": 40,
           "bytes": 11142,
           "downscaled": false
         },
         {
-          "ms": 26.6,
-          "wall": 34.9,
+          "ms": 25.4,
+          "wall": 33.8,
           "pathCount": 40,
           "bytes": 11142,
           "downscaled": false
@@ -4531,8 +4531,8 @@
         "downscaled": false
       },
       "layerFile": "layers/08-head-source-base.png",
-      "msMed": 26.8,
-      "wallMed": 34.9,
+      "msMed": 25.3,
+      "wallMed": 33.4,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4555,22 +4555,22 @@
       "bytes": 1818,
       "runs": [
         {
-          "ms": 24.9,
-          "wall": 32.6,
+          "ms": 26.6,
+          "wall": 33.9,
           "pathCount": 8,
           "bytes": 1818,
           "downscaled": false
         },
         {
-          "ms": 24.2,
-          "wall": 32.7,
+          "ms": 24.4,
+          "wall": 32.4,
           "pathCount": 8,
           "bytes": 1818,
           "downscaled": false
         },
         {
-          "ms": 25.3,
-          "wall": 34.2,
+          "ms": 25.4,
+          "wall": 32.9,
           "pathCount": 8,
           "bytes": 1818,
           "downscaled": false
@@ -4596,8 +4596,8 @@
         "downscaled": false
       },
       "layerFile": "layers/08-head-source-base.png",
-      "msMed": 24.9,
-      "wallMed": 32.7,
+      "msMed": 25.4,
+      "wallMed": 32.9,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4620,22 +4620,22 @@
       "bytes": 865,
       "runs": [
         {
-          "ms": 18.2,
-          "wall": 25.8,
+          "ms": 17.9,
+          "wall": 24.8,
           "pathCount": 4,
           "bytes": 865,
           "downscaled": false
         },
         {
-          "ms": 18.1,
-          "wall": 25.8,
+          "ms": 18,
+          "wall": 26,
           "pathCount": 4,
           "bytes": 865,
           "downscaled": false
         },
         {
           "ms": 17.8,
-          "wall": 25.5,
+          "wall": 25.1,
           "pathCount": 4,
           "bytes": 865,
           "downscaled": false
@@ -4661,8 +4661,8 @@
         "downscaled": false
       },
       "layerFile": "layers/09-antenna.png",
-      "msMed": 18.1,
-      "wallMed": 25.8,
+      "msMed": 17.9,
+      "wallMed": 25.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4685,22 +4685,22 @@
       "bytes": 230,
       "runs": [
         {
-          "ms": 18,
-          "wall": 25.5,
+          "ms": 18.1,
+          "wall": 32.7,
           "pathCount": 3,
           "bytes": 230,
           "downscaled": false
         },
         {
-          "ms": 17.1,
-          "wall": 25.9,
+          "ms": 17.2,
+          "wall": 24.8,
           "pathCount": 3,
           "bytes": 230,
           "downscaled": false
         },
         {
-          "ms": 18.2,
-          "wall": 26.2,
+          "ms": 17.3,
+          "wall": 24.8,
           "pathCount": 3,
           "bytes": 230,
           "downscaled": false
@@ -4726,8 +4726,8 @@
         "downscaled": false
       },
       "layerFile": "layers/09-antenna.png",
-      "msMed": 18,
-      "wallMed": 25.9,
+      "msMed": 17.3,
+      "wallMed": 24.8,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4750,22 +4750,22 @@
       "bytes": 22748,
       "runs": [
         {
-          "ms": 26.3,
-          "wall": 36.5,
+          "ms": 22.3,
+          "wall": 31.1,
           "pathCount": 423,
           "bytes": 22748,
           "downscaled": false
         },
         {
-          "ms": 22.2,
-          "wall": 32.3,
+          "ms": 22.3,
+          "wall": 31.5,
           "pathCount": 423,
           "bytes": 22748,
           "downscaled": false
         },
         {
-          "ms": 22.8,
-          "wall": 33.6,
+          "ms": 21.7,
+          "wall": 31.4,
           "pathCount": 423,
           "bytes": 22748,
           "downscaled": false
@@ -4791,8 +4791,8 @@
         "downscaled": false
       },
       "layerFile": "layers/09-antenna.png",
-      "msMed": 22.8,
-      "wallMed": 33.6,
+      "msMed": 22.3,
+      "wallMed": 31.4,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4815,22 +4815,22 @@
       "bytes": 2522,
       "runs": [
         {
-          "ms": 21.4,
-          "wall": 30.5,
+          "ms": 18.6,
+          "wall": 27.5,
           "pathCount": 14,
           "bytes": 2522,
           "downscaled": false
         },
         {
-          "ms": 19.3,
-          "wall": 29.1,
+          "ms": 20.2,
+          "wall": 27.7,
           "pathCount": 14,
           "bytes": 2522,
           "downscaled": false
         },
         {
-          "ms": 20.1,
-          "wall": 29.3,
+          "ms": 18.9,
+          "wall": 27.3,
           "pathCount": 14,
           "bytes": 2522,
           "downscaled": false
@@ -4856,8 +4856,8 @@
         "downscaled": false
       },
       "layerFile": "layers/09-antenna.png",
-      "msMed": 20.1,
-      "wallMed": 29.3,
+      "msMed": 18.9,
+      "wallMed": 27.5,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4880,22 +4880,22 @@
       "bytes": 267,
       "runs": [
         {
-          "ms": 19.4,
-          "wall": 27.3,
+          "ms": 18.4,
+          "wall": 26.2,
           "pathCount": 2,
           "bytes": 267,
           "downscaled": false
         },
         {
-          "ms": 19.9,
-          "wall": 28.8,
+          "ms": 17.7,
+          "wall": 25.4,
           "pathCount": 2,
           "bytes": 267,
           "downscaled": false
         },
         {
-          "ms": 19.6,
-          "wall": 28.7,
+          "ms": 18.6,
+          "wall": 26.4,
           "pathCount": 2,
           "bytes": 267,
           "downscaled": false
@@ -4921,8 +4921,8 @@
         "downscaled": false
       },
       "layerFile": "layers/09-antenna.png",
-      "msMed": 19.6,
-      "wallMed": 28.7,
+      "msMed": 18.4,
+      "wallMed": 26.2,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -4945,22 +4945,22 @@
       "bytes": 4030,
       "runs": [
         {
-          "ms": 23.8,
-          "wall": 34.8,
+          "ms": 22.2,
+          "wall": 30.1,
           "pathCount": 6,
           "bytes": 4030,
           "downscaled": false
         },
         {
-          "ms": 24,
-          "wall": 33,
+          "ms": 21.4,
+          "wall": 29.6,
           "pathCount": 6,
           "bytes": 4030,
           "downscaled": false
         },
         {
-          "ms": 23.1,
-          "wall": 33.1,
+          "ms": 27.6,
+          "wall": 36.5,
           "pathCount": 6,
           "bytes": 4030,
           "downscaled": false
@@ -4986,8 +4986,8 @@
         "downscaled": false
       },
       "layerFile": "layers/10-eyewear-visor-band.png",
-      "msMed": 23.8,
-      "wallMed": 33.1,
+      "msMed": 22.2,
+      "wallMed": 30.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5010,22 +5010,22 @@
       "bytes": 662,
       "runs": [
         {
-          "ms": 22.7,
-          "wall": 31.2,
+          "ms": 21,
+          "wall": 32.6,
           "pathCount": 5,
           "bytes": 662,
           "downscaled": false
         },
         {
-          "ms": 22.5,
-          "wall": 31.9,
+          "ms": 21.1,
+          "wall": 29.1,
           "pathCount": 5,
           "bytes": 662,
           "downscaled": false
         },
         {
-          "ms": 20.9,
-          "wall": 31.1,
+          "ms": 21,
+          "wall": 28.7,
           "pathCount": 5,
           "bytes": 662,
           "downscaled": false
@@ -5051,8 +5051,8 @@
         "downscaled": false
       },
       "layerFile": "layers/10-eyewear-visor-band.png",
-      "msMed": 22.5,
-      "wallMed": 31.2,
+      "msMed": 21,
+      "wallMed": 29.1,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5075,22 +5075,22 @@
       "bytes": 56338,
       "runs": [
         {
-          "ms": 32.7,
-          "wall": 47.5,
+          "ms": 33,
+          "wall": 43.8,
           "pathCount": 978,
           "bytes": 56338,
           "downscaled": false
         },
         {
-          "ms": 34.9,
-          "wall": 49.9,
+          "ms": 35.9,
+          "wall": 48.4,
           "pathCount": 978,
           "bytes": 56338,
           "downscaled": false
         },
         {
-          "ms": 33.9,
-          "wall": 50.6,
+          "ms": 45.9,
+          "wall": 59.1,
           "pathCount": 978,
           "bytes": 56338,
           "downscaled": false
@@ -5116,8 +5116,8 @@
         "downscaled": false
       },
       "layerFile": "layers/10-eyewear-visor-band.png",
-      "msMed": 33.9,
-      "wallMed": 49.9,
+      "msMed": 35.9,
+      "wallMed": 48.4,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5140,22 +5140,22 @@
       "bytes": 11541,
       "runs": [
         {
-          "ms": 25.6,
-          "wall": 36,
+          "ms": 25.3,
+          "wall": 34.2,
           "pathCount": 38,
           "bytes": 11541,
           "downscaled": false
         },
         {
-          "ms": 24.5,
-          "wall": 34.7,
+          "ms": 27.5,
+          "wall": 37.2,
           "pathCount": 38,
           "bytes": 11541,
           "downscaled": false
         },
         {
-          "ms": 28.7,
-          "wall": 39.5,
+          "ms": 24.4,
+          "wall": 35.2,
           "pathCount": 38,
           "bytes": 11541,
           "downscaled": false
@@ -5181,8 +5181,8 @@
         "downscaled": false
       },
       "layerFile": "layers/10-eyewear-visor-band.png",
-      "msMed": 25.6,
-      "wallMed": 36,
+      "msMed": 25.3,
+      "wallMed": 35.2,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5205,22 +5205,22 @@
       "bytes": 1024,
       "runs": [
         {
-          "ms": 24.1,
-          "wall": 33.9,
+          "ms": 25.9,
+          "wall": 39.4,
           "pathCount": 3,
           "bytes": 1024,
           "downscaled": false
         },
         {
-          "ms": 23,
-          "wall": 33.5,
+          "ms": 25.8,
+          "wall": 33.8,
           "pathCount": 3,
           "bytes": 1024,
           "downscaled": false
         },
         {
           "ms": 22.9,
-          "wall": 32.1,
+          "wall": 32.4,
           "pathCount": 3,
           "bytes": 1024,
           "downscaled": false
@@ -5246,8 +5246,8 @@
         "downscaled": false
       },
       "layerFile": "layers/10-eyewear-visor-band.png",
-      "msMed": 23,
-      "wallMed": 33.5,
+      "msMed": 25.8,
+      "wallMed": 33.8,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5270,22 +5270,22 @@
       "bytes": 487,
       "runs": [
         {
-          "ms": 17.7,
-          "wall": 26.2,
+          "ms": 23.7,
+          "wall": 32.4,
           "pathCount": 2,
           "bytes": 487,
           "downscaled": false
         },
         {
-          "ms": 18.9,
-          "wall": 27.3,
+          "ms": 25.6,
+          "wall": 36.6,
           "pathCount": 2,
           "bytes": 487,
           "downscaled": false
         },
         {
-          "ms": 19,
-          "wall": 28,
+          "ms": 17.6,
+          "wall": 28.4,
           "pathCount": 2,
           "bytes": 487,
           "downscaled": false
@@ -5311,8 +5311,8 @@
         "downscaled": false
       },
       "layerFile": "layers/11-eyes.png",
-      "msMed": 18.9,
-      "wallMed": 27.3,
+      "msMed": 23.7,
+      "wallMed": 32.4,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5335,22 +5335,22 @@
       "bytes": 182,
       "runs": [
         {
-          "ms": 18.8,
-          "wall": 32.3,
+          "ms": 19.6,
+          "wall": 28,
+          "pathCount": 2,
+          "bytes": 182,
+          "downscaled": false
+        },
+        {
+          "ms": 17.5,
+          "wall": 25.7,
           "pathCount": 2,
           "bytes": 182,
           "downscaled": false
         },
         {
           "ms": 19.5,
-          "wall": 27.3,
-          "pathCount": 2,
-          "bytes": 182,
-          "downscaled": false
-        },
-        {
-          "ms": 18.7,
-          "wall": 26.5,
+          "wall": 30,
           "pathCount": 2,
           "bytes": 182,
           "downscaled": false
@@ -5376,8 +5376,8 @@
         "downscaled": false
       },
       "layerFile": "layers/11-eyes.png",
-      "msMed": 18.8,
-      "wallMed": 27.3,
+      "msMed": 19.5,
+      "wallMed": 28,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5400,22 +5400,22 @@
       "bytes": 15586,
       "runs": [
         {
-          "ms": 22.5,
-          "wall": 32,
+          "ms": 22.9,
+          "wall": 38.7,
           "pathCount": 249,
           "bytes": 15586,
           "downscaled": false
         },
         {
-          "ms": 21.6,
-          "wall": 31.6,
+          "ms": 22.8,
+          "wall": 31.8,
           "pathCount": 249,
           "bytes": 15586,
           "downscaled": false
         },
         {
-          "ms": 21.4,
-          "wall": 30.8,
+          "ms": 23.2,
+          "wall": 32.6,
           "pathCount": 249,
           "bytes": 15586,
           "downscaled": false
@@ -5441,8 +5441,8 @@
         "downscaled": false
       },
       "layerFile": "layers/11-eyes.png",
-      "msMed": 21.6,
-      "wallMed": 31.6,
+      "msMed": 22.9,
+      "wallMed": 32.6,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5465,22 +5465,22 @@
       "bytes": 2005,
       "runs": [
         {
-          "ms": 18.6,
-          "wall": 26.7,
+          "ms": 20.4,
+          "wall": 28.2,
           "pathCount": 8,
           "bytes": 2005,
           "downscaled": false
         },
         {
-          "ms": 18.8,
-          "wall": 27.4,
+          "ms": 20.4,
+          "wall": 28.9,
           "pathCount": 8,
           "bytes": 2005,
           "downscaled": false
         },
         {
-          "ms": 19,
-          "wall": 27.7,
+          "ms": 19.8,
+          "wall": 30.1,
           "pathCount": 8,
           "bytes": 2005,
           "downscaled": false
@@ -5506,8 +5506,8 @@
         "downscaled": false
       },
       "layerFile": "layers/11-eyes.png",
-      "msMed": 18.8,
-      "wallMed": 27.4,
+      "msMed": 20.4,
+      "wallMed": 28.9,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5530,22 +5530,22 @@
       "bytes": 213,
       "runs": [
         {
-          "ms": 18.4,
-          "wall": 33.4,
-          "pathCount": 2,
-          "bytes": 213,
-          "downscaled": false
-        },
-        {
-          "ms": 18.2,
-          "wall": 26.4,
+          "ms": 18.5,
+          "wall": 26.6,
           "pathCount": 2,
           "bytes": 213,
           "downscaled": false
         },
         {
           "ms": 18.1,
-          "wall": 26.8,
+          "wall": 26,
+          "pathCount": 2,
+          "bytes": 213,
+          "downscaled": false
+        },
+        {
+          "ms": 17.9,
+          "wall": 27,
           "pathCount": 2,
           "bytes": 213,
           "downscaled": false
@@ -5571,8 +5571,8 @@
         "downscaled": false
       },
       "layerFile": "layers/11-eyes.png",
-      "msMed": 18.2,
-      "wallMed": 26.8,
+      "msMed": 18.1,
+      "wallMed": 26.6,
       "type": "flat-vector",
       "demoTitle": "Robot courier (character rig)"
     },
@@ -5595,22 +5595,22 @@
       "bytes": 1715,
       "runs": [
         {
-          "ms": 138.7,
-          "wall": 161.1,
+          "ms": 128.3,
+          "wall": 156.7,
           "pathCount": 4,
           "bytes": 1715,
           "downscaled": false
         },
         {
-          "ms": 130.1,
-          "wall": 154.5,
+          "ms": 128.2,
+          "wall": 150.6,
           "pathCount": 4,
           "bytes": 1715,
           "downscaled": false
         },
         {
-          "ms": 129.9,
-          "wall": 153,
+          "ms": 128.3,
+          "wall": 152.8,
           "pathCount": 4,
           "bytes": 1715,
           "downscaled": false
@@ -5636,8 +5636,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 130.1,
-      "wallMed": 154.5,
+      "msMed": 128.3,
+      "wallMed": 152.8,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -5660,22 +5660,22 @@
       "bytes": 418,
       "runs": [
         {
-          "ms": 134.8,
-          "wall": 161.9,
+          "ms": 128.6,
+          "wall": 154.6,
           "pathCount": 3,
           "bytes": 418,
           "downscaled": false
         },
         {
-          "ms": 131.3,
-          "wall": 153.4,
+          "ms": 129.1,
+          "wall": 151,
           "pathCount": 3,
           "bytes": 418,
           "downscaled": false
         },
         {
-          "ms": 156.2,
-          "wall": 179.7,
+          "ms": 129.1,
+          "wall": 151.5,
           "pathCount": 3,
           "bytes": 418,
           "downscaled": false
@@ -5701,8 +5701,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 134.8,
-      "wallMed": 161.9,
+      "msMed": 129.1,
+      "wallMed": 151.5,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -5725,22 +5725,22 @@
       "bytes": 51840,
       "runs": [
         {
-          "ms": 147.9,
-          "wall": 173.6,
+          "ms": 152,
+          "wall": 187.3,
           "pathCount": 872,
           "bytes": 51840,
           "downscaled": false
         },
         {
-          "ms": 147.2,
-          "wall": 174,
+          "ms": 146.7,
+          "wall": 175,
           "pathCount": 872,
           "bytes": 51840,
           "downscaled": false
         },
         {
-          "ms": 145.9,
-          "wall": 171.6,
+          "ms": 147.6,
+          "wall": 175.6,
           "pathCount": 872,
           "bytes": 51840,
           "downscaled": false
@@ -5766,8 +5766,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 147.2,
-      "wallMed": 173.6,
+      "msMed": 147.6,
+      "wallMed": 175.6,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -5790,22 +5790,22 @@
       "bytes": 13314,
       "runs": [
         {
-          "ms": 144,
-          "wall": 167.3,
+          "ms": 144.5,
+          "wall": 170.6,
           "pathCount": 38,
           "bytes": 13314,
           "downscaled": false
         },
         {
-          "ms": 149.7,
-          "wall": 172.8,
+          "ms": 145.7,
+          "wall": 170.3,
           "pathCount": 38,
           "bytes": 13314,
           "downscaled": false
         },
         {
-          "ms": 155.1,
-          "wall": 178.2,
+          "ms": 147.1,
+          "wall": 170.5,
           "pathCount": 38,
           "bytes": 13314,
           "downscaled": false
@@ -5831,8 +5831,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 149.7,
-      "wallMed": 172.8,
+      "msMed": 145.7,
+      "wallMed": 170.5,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -5855,22 +5855,22 @@
       "bytes": 2248,
       "runs": [
         {
-          "ms": 160.3,
-          "wall": 188.3,
+          "ms": 147.7,
+          "wall": 172,
           "pathCount": 3,
           "bytes": 2248,
           "downscaled": false
         },
         {
-          "ms": 162.3,
-          "wall": 184.8,
+          "ms": 150.8,
+          "wall": 174,
           "pathCount": 3,
           "bytes": 2248,
           "downscaled": false
         },
         {
-          "ms": 152.7,
-          "wall": 187.3,
+          "ms": 148.2,
+          "wall": 172.9,
           "pathCount": 3,
           "bytes": 2248,
           "downscaled": false
@@ -5896,8 +5896,8 @@
         "downscaled": false
       },
       "layerFile": "layers/01-background.png",
-      "msMed": 160.3,
-      "wallMed": 187.3,
+      "msMed": 148.2,
+      "wallMed": 172.9,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -5920,22 +5920,22 @@
       "bytes": 17300,
       "runs": [
         {
-          "ms": 104.1,
-          "wall": 133.3,
+          "ms": 101.2,
+          "wall": 131,
           "pathCount": 16,
           "bytes": 17300,
           "downscaled": false
         },
         {
-          "ms": 104,
-          "wall": 134.9,
+          "ms": 101.7,
+          "wall": 126.3,
           "pathCount": 16,
           "bytes": 17300,
           "downscaled": false
         },
         {
-          "ms": 103.4,
-          "wall": 136.5,
+          "ms": 101.3,
+          "wall": 127.2,
           "pathCount": 16,
           "bytes": 17300,
           "downscaled": false
@@ -5961,8 +5961,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-far.png",
-      "msMed": 104,
-      "wallMed": 134.9,
+      "msMed": 101.3,
+      "wallMed": 127.2,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -5985,22 +5985,22 @@
       "bytes": 2744,
       "runs": [
         {
-          "ms": 118,
-          "wall": 167.3,
+          "ms": 99,
+          "wall": 127.3,
           "pathCount": 9,
           "bytes": 2744,
           "downscaled": false
         },
         {
           "ms": 96.5,
-          "wall": 122.8,
+          "wall": 124.2,
           "pathCount": 9,
           "bytes": 2744,
           "downscaled": false
         },
         {
-          "ms": 95.1,
-          "wall": 120.7,
+          "ms": 99.9,
+          "wall": 125.5,
           "pathCount": 9,
           "bytes": 2744,
           "downscaled": false
@@ -6026,8 +6026,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-far.png",
-      "msMed": 96.5,
-      "wallMed": 122.8,
+      "msMed": 99,
+      "wallMed": 125.5,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6050,22 +6050,22 @@
       "bytes": 398276,
       "runs": [
         {
-          "ms": 237.1,
-          "wall": 296.4,
+          "ms": 232.6,
+          "wall": 292.4,
           "pathCount": 5813,
           "bytes": 398276,
           "downscaled": false
         },
         {
-          "ms": 233.2,
-          "wall": 287.5,
+          "ms": 236,
+          "wall": 289.7,
           "pathCount": 5813,
           "bytes": 398276,
           "downscaled": false
         },
         {
-          "ms": 234.3,
-          "wall": 289.6,
+          "ms": 230.8,
+          "wall": 282.5,
           "pathCount": 5813,
           "bytes": 398276,
           "downscaled": false
@@ -6091,8 +6091,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-far.png",
-      "msMed": 234.3,
-      "wallMed": 289.6,
+      "msMed": 232.6,
+      "wallMed": 289.7,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6115,22 +6115,22 @@
       "bytes": 130837,
       "runs": [
         {
-          "ms": 192.2,
-          "wall": 227.3,
+          "ms": 195.2,
+          "wall": 225.5,
           "pathCount": 398,
           "bytes": 130837,
           "downscaled": false
         },
         {
-          "ms": 174.8,
-          "wall": 207.8,
+          "ms": 184.7,
+          "wall": 213.2,
           "pathCount": 398,
           "bytes": 130837,
           "downscaled": false
         },
         {
-          "ms": 176.3,
-          "wall": 210.3,
+          "ms": 177.5,
+          "wall": 208.7,
           "pathCount": 398,
           "bytes": 130837,
           "downscaled": false
@@ -6156,8 +6156,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-far.png",
-      "msMed": 176.3,
-      "wallMed": 210.3,
+      "msMed": 184.7,
+      "wallMed": 213.2,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6180,22 +6180,22 @@
       "bytes": 9655,
       "runs": [
         {
-          "ms": 144.8,
-          "wall": 170.6,
+          "ms": 141.8,
+          "wall": 166.7,
           "pathCount": 10,
           "bytes": 9655,
           "downscaled": false
         },
         {
-          "ms": 141.3,
-          "wall": 165,
+          "ms": 152.5,
+          "wall": 177.2,
           "pathCount": 10,
           "bytes": 9655,
           "downscaled": false
         },
         {
-          "ms": 143.8,
-          "wall": 169.5,
+          "ms": 140.1,
+          "wall": 166.3,
           "pathCount": 10,
           "bytes": 9655,
           "downscaled": false
@@ -6221,8 +6221,8 @@
         "downscaled": false
       },
       "layerFile": "layers/02-far.png",
-      "msMed": 143.8,
-      "wallMed": 169.5,
+      "msMed": 141.8,
+      "wallMed": 166.7,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6245,22 +6245,22 @@
       "bytes": 178946,
       "runs": [
         {
-          "ms": 282.2,
-          "wall": 320.6,
+          "ms": 283.2,
+          "wall": 319.5,
           "pathCount": 544,
           "bytes": 178946,
           "downscaled": false
         },
         {
-          "ms": 284.4,
-          "wall": 316.1,
+          "ms": 279.9,
+          "wall": 312.1,
           "pathCount": 544,
           "bytes": 178946,
           "downscaled": false
         },
         {
-          "ms": 277.6,
-          "wall": 309.7,
+          "ms": 281.5,
+          "wall": 316,
           "pathCount": 544,
           "bytes": 178946,
           "downscaled": false
@@ -6286,8 +6286,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-midground.png",
-      "msMed": 282.2,
-      "wallMed": 316.1,
+      "msMed": 281.5,
+      "wallMed": 316,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6310,22 +6310,22 @@
       "bytes": 11596,
       "runs": [
         {
-          "ms": 163.5,
-          "wall": 189,
+          "ms": 155.2,
+          "wall": 180.8,
           "pathCount": 95,
           "bytes": 11596,
           "downscaled": false
         },
         {
-          "ms": 160.2,
-          "wall": 188.8,
+          "ms": 154.2,
+          "wall": 179.2,
           "pathCount": 95,
           "bytes": 11596,
           "downscaled": false
         },
         {
-          "ms": 157.2,
-          "wall": 183.3,
+          "ms": 153.5,
+          "wall": 180.8,
           "pathCount": 95,
           "bytes": 11596,
           "downscaled": false
@@ -6351,8 +6351,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-midground.png",
-      "msMed": 160.2,
-      "wallMed": 188.8,
+      "msMed": 154.2,
+      "wallMed": 180.8,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6375,22 +6375,22 @@
       "bytes": 1989271,
       "runs": [
         {
-          "ms": 1051.7,
-          "wall": 1245.8,
+          "ms": 1025.9,
+          "wall": 1218,
           "pathCount": 33748,
           "bytes": 1989271,
           "downscaled": false
         },
         {
-          "ms": 1194,
-          "wall": 1401.7,
+          "ms": 1013.7,
+          "wall": 1199.4,
           "pathCount": 33748,
           "bytes": 1989271,
           "downscaled": false
         },
         {
-          "ms": 1135.3,
-          "wall": 1334.5,
+          "ms": 965,
+          "wall": 1150.7,
           "pathCount": 33748,
           "bytes": 1989271,
           "downscaled": false
@@ -6416,8 +6416,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-midground.png",
-      "msMed": 1135.3,
-      "wallMed": 1334.5,
+      "msMed": 1013.7,
+      "wallMed": 1199.4,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6440,22 +6440,22 @@
       "bytes": 675502,
       "runs": [
         {
-          "ms": 858.3,
-          "wall": 925.9,
+          "ms": 810.4,
+          "wall": 866.4,
           "pathCount": 2582,
           "bytes": 675502,
           "downscaled": false
         },
         {
-          "ms": 804.5,
-          "wall": 861.3,
+          "ms": 812,
+          "wall": 864.4,
           "pathCount": 2582,
           "bytes": 675502,
           "downscaled": false
         },
         {
-          "ms": 894.2,
-          "wall": 958.2,
+          "ms": 765.8,
+          "wall": 818.9,
           "pathCount": 2582,
           "bytes": 675502,
           "downscaled": false
@@ -6481,8 +6481,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-midground.png",
-      "msMed": 858.3,
-      "wallMed": 925.9,
+      "msMed": 810.4,
+      "wallMed": 864.4,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6505,22 +6505,22 @@
       "bytes": 88139,
       "runs": [
         {
-          "ms": 634.4,
-          "wall": 665.4,
+          "ms": 640.9,
+          "wall": 672.5,
           "pathCount": 177,
           "bytes": 88139,
           "downscaled": false
         },
         {
-          "ms": 637.4,
-          "wall": 670.1,
+          "ms": 711,
+          "wall": 743.1,
           "pathCount": 177,
           "bytes": 88139,
           "downscaled": false
         },
         {
-          "ms": 591.6,
-          "wall": 617.4,
+          "ms": 607,
+          "wall": 636.2,
           "pathCount": 177,
           "bytes": 88139,
           "downscaled": false
@@ -6546,8 +6546,8 @@
         "downscaled": false
       },
       "layerFile": "layers/03-midground.png",
-      "msMed": 634.4,
-      "wallMed": 665.4,
+      "msMed": 640.9,
+      "wallMed": 672.5,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6570,22 +6570,22 @@
       "bytes": 164439,
       "runs": [
         {
-          "ms": 192.1,
-          "wall": 221.4,
+          "ms": 220.2,
+          "wall": 250.2,
           "pathCount": 425,
           "bytes": 164439,
           "downscaled": false
         },
         {
-          "ms": 203.8,
-          "wall": 232.9,
+          "ms": 202.5,
+          "wall": 238.8,
           "pathCount": 425,
           "bytes": 164439,
           "downscaled": false
         },
         {
-          "ms": 219.1,
-          "wall": 256.9,
+          "ms": 195.7,
+          "wall": 227.1,
           "pathCount": 425,
           "bytes": 164439,
           "downscaled": false
@@ -6611,8 +6611,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-terrain.png",
-      "msMed": 203.8,
-      "wallMed": 232.9,
+      "msMed": 202.5,
+      "wallMed": 238.8,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6635,22 +6635,22 @@
       "bytes": 7388,
       "runs": [
         {
-          "ms": 110.6,
-          "wall": 134.7,
+          "ms": 121,
+          "wall": 145.8,
           "pathCount": 51,
           "bytes": 7388,
           "downscaled": false
         },
         {
-          "ms": 105,
-          "wall": 131.8,
+          "ms": 117.8,
+          "wall": 143.4,
           "pathCount": 51,
           "bytes": 7388,
           "downscaled": false
         },
         {
-          "ms": 105.7,
-          "wall": 131.7,
+          "ms": 113.3,
+          "wall": 138,
           "pathCount": 51,
           "bytes": 7388,
           "downscaled": false
@@ -6676,8 +6676,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-terrain.png",
-      "msMed": 105.7,
-      "wallMed": 131.8,
+      "msMed": 117.8,
+      "wallMed": 143.4,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6700,22 +6700,22 @@
       "bytes": 1408637,
       "runs": [
         {
-          "ms": 682.1,
-          "wall": 816.5,
+          "ms": 626.3,
+          "wall": 755.9,
           "pathCount": 23145,
           "bytes": 1408637,
           "downscaled": false
         },
         {
-          "ms": 635.9,
-          "wall": 773.9,
+          "ms": 660.8,
+          "wall": 806.8,
           "pathCount": 23145,
           "bytes": 1408637,
           "downscaled": false
         },
         {
-          "ms": 628,
-          "wall": 789.2,
+          "ms": 662,
+          "wall": 790.1,
           "pathCount": 23145,
           "bytes": 1408637,
           "downscaled": false
@@ -6741,8 +6741,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-terrain.png",
-      "msMed": 635.9,
-      "wallMed": 789.2,
+      "msMed": 660.8,
+      "wallMed": 790.1,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6765,22 +6765,22 @@
       "bytes": 520184,
       "runs": [
         {
-          "ms": 472.4,
-          "wall": 520.7,
+          "ms": 488.4,
+          "wall": 532.9,
           "pathCount": 1674,
           "bytes": 520184,
           "downscaled": false
         },
         {
-          "ms": 470.2,
-          "wall": 519.8,
+          "ms": 497.4,
+          "wall": 545.2,
           "pathCount": 1674,
           "bytes": 520184,
           "downscaled": false
         },
         {
-          "ms": 496.9,
-          "wall": 542.6,
+          "ms": 493.4,
+          "wall": 539.2,
           "pathCount": 1674,
           "bytes": 520184,
           "downscaled": false
@@ -6806,8 +6806,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-terrain.png",
-      "msMed": 472.4,
-      "wallMed": 520.7,
+      "msMed": 493.4,
+      "wallMed": 539.2,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6830,22 +6830,22 @@
       "bytes": 61575,
       "runs": [
         {
-          "ms": 357.6,
-          "wall": 385.1,
+          "ms": 382,
+          "wall": 406.8,
           "pathCount": 34,
           "bytes": 61575,
           "downscaled": false
         },
         {
-          "ms": 348.2,
-          "wall": 378.6,
+          "ms": 387.8,
+          "wall": 412.7,
           "pathCount": 34,
           "bytes": 61575,
           "downscaled": false
         },
         {
-          "ms": 354.8,
-          "wall": 381.5,
+          "ms": 382.7,
+          "wall": 408.9,
           "pathCount": 34,
           "bytes": 61575,
           "downscaled": false
@@ -6871,8 +6871,8 @@
         "downscaled": false
       },
       "layerFile": "layers/04-terrain.png",
-      "msMed": 354.8,
-      "wallMed": 381.5,
+      "msMed": 382.7,
+      "wallMed": 408.9,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6895,22 +6895,22 @@
       "bytes": 38003,
       "runs": [
         {
-          "ms": 77.1,
-          "wall": 104,
+          "ms": 79.7,
+          "wall": 108.1,
           "pathCount": 120,
           "bytes": 38003,
           "downscaled": false
         },
         {
-          "ms": 81.2,
-          "wall": 121,
+          "ms": 101,
+          "wall": 125.8,
           "pathCount": 120,
           "bytes": 38003,
           "downscaled": false
         },
         {
-          "ms": 76.9,
-          "wall": 105.6,
+          "ms": 101.4,
+          "wall": 127.4,
           "pathCount": 120,
           "bytes": 38003,
           "downscaled": false
@@ -6936,8 +6936,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-actors.png",
-      "msMed": 77.1,
-      "wallMed": 105.6,
+      "msMed": 101,
+      "wallMed": 125.8,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -6960,22 +6960,22 @@
       "bytes": 5177,
       "runs": [
         {
-          "ms": 79.8,
-          "wall": 112.2,
+          "ms": 68.7,
+          "wall": 92.5,
           "pathCount": 34,
           "bytes": 5177,
           "downscaled": false
         },
         {
-          "ms": 84.3,
-          "wall": 131.4,
+          "ms": 67.2,
+          "wall": 92.2,
           "pathCount": 34,
           "bytes": 5177,
           "downscaled": false
         },
         {
-          "ms": 72.4,
-          "wall": 104.4,
+          "ms": 71,
+          "wall": 95,
           "pathCount": 34,
           "bytes": 5177,
           "downscaled": false
@@ -7001,8 +7001,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-actors.png",
-      "msMed": 79.8,
-      "wallMed": 112.2,
+      "msMed": 68.7,
+      "wallMed": 92.5,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7025,22 +7025,22 @@
       "bytes": 269849,
       "runs": [
         {
-          "ms": 160.5,
-          "wall": 221.8,
+          "ms": 122.2,
+          "wall": 164.7,
           "pathCount": 4928,
           "bytes": 269849,
           "downscaled": false
         },
         {
-          "ms": 135.4,
-          "wall": 206.2,
+          "ms": 124.1,
+          "wall": 169.8,
           "pathCount": 4928,
           "bytes": 269849,
           "downscaled": false
         },
         {
-          "ms": 121,
-          "wall": 176.1,
+          "ms": 138,
+          "wall": 183.8,
           "pathCount": 4928,
           "bytes": 269849,
           "downscaled": false
@@ -7066,8 +7066,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-actors.png",
-      "msMed": 135.4,
-      "wallMed": 206.2,
+      "msMed": 124.1,
+      "wallMed": 169.8,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7090,22 +7090,22 @@
       "bytes": 60712,
       "runs": [
         {
-          "ms": 97.3,
-          "wall": 136.8,
+          "ms": 88.5,
+          "wall": 122.5,
           "pathCount": 257,
           "bytes": 60712,
           "downscaled": false
         },
         {
-          "ms": 91.3,
-          "wall": 125.5,
+          "ms": 85.7,
+          "wall": 110.7,
           "pathCount": 257,
           "bytes": 60712,
           "downscaled": false
         },
         {
-          "ms": 90.3,
-          "wall": 122.8,
+          "ms": 104,
+          "wall": 128.2,
           "pathCount": 257,
           "bytes": 60712,
           "downscaled": false
@@ -7131,8 +7131,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-actors.png",
-      "msMed": 91.3,
-      "wallMed": 125.5,
+      "msMed": 88.5,
+      "wallMed": 122.5,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7155,22 +7155,22 @@
       "bytes": 12008,
       "runs": [
         {
-          "ms": 85.8,
-          "wall": 111.5,
+          "ms": 86.5,
+          "wall": 109.5,
           "pathCount": 23,
           "bytes": 12008,
           "downscaled": false
         },
         {
-          "ms": 79.3,
-          "wall": 108.5,
+          "ms": 78.2,
+          "wall": 101.7,
           "pathCount": 23,
           "bytes": 12008,
           "downscaled": false
         },
         {
-          "ms": 76.6,
-          "wall": 100.2,
+          "ms": 77.7,
+          "wall": 101.7,
           "pathCount": 23,
           "bytes": 12008,
           "downscaled": false
@@ -7196,8 +7196,8 @@
         "downscaled": false
       },
       "layerFile": "layers/05-actors.png",
-      "msMed": 79.3,
-      "wallMed": 108.5,
+      "msMed": 78.2,
+      "wallMed": 101.7,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7209,35 +7209,35 @@
       "w": 1280,
       "h": 720,
       "psnrDb": 19.37,
-      "mse": 751.386,
+      "mse": 751.107,
       "colorPsnrDb": 43.53,
       "iou": 0.9859,
       "refPx": 111450,
       "refOpaquePx": 49859,
-      "fpPx": 573,
-      "missPx": 138,
+      "fpPx": 576,
+      "missPx": 137,
       "pathCount": 11,
-      "bytes": 13041,
+      "bytes": 13056,
       "runs": [
         {
-          "ms": 69.8,
-          "wall": 99.1,
+          "ms": 72.6,
+          "wall": 97.4,
           "pathCount": 11,
-          "bytes": 13041,
+          "bytes": 13056,
           "downscaled": false
         },
         {
-          "ms": 69.1,
-          "wall": 95.6,
+          "ms": 82.2,
+          "wall": 106.8,
           "pathCount": 11,
-          "bytes": 13041,
+          "bytes": 13056,
           "downscaled": false
         },
         {
-          "ms": 69,
-          "wall": 93.8,
+          "ms": 79.3,
+          "wall": 104.7,
           "pathCount": 11,
-          "bytes": 13041,
+          "bytes": 13056,
           "downscaled": false
         }
       ],
@@ -7261,8 +7261,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-foreground.png",
-      "msMed": 69.1,
-      "wallMed": 95.6,
+      "msMed": 79.3,
+      "wallMed": 104.7,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7273,36 +7273,36 @@
       "preset": "flat",
       "w": 1280,
       "h": 720,
-      "psnrDb": 19.28,
-      "mse": 766.748,
+      "psnrDb": 19.29,
+      "mse": 766.504,
       "colorPsnrDb": 43.38,
-      "iou": 0.9819,
+      "iou": 0.9818,
       "refPx": 111450,
       "refOpaquePx": 49859,
-      "fpPx": 612,
-      "missPx": 304,
+      "fpPx": 615,
+      "missPx": 302,
       "pathCount": 1,
-      "bytes": 2142,
+      "bytes": 2146,
       "runs": [
         {
-          "ms": 65.9,
-          "wall": 89.2,
+          "ms": 75.2,
+          "wall": 98.2,
           "pathCount": 1,
-          "bytes": 2142,
+          "bytes": 2146,
           "downscaled": false
         },
         {
-          "ms": 65.7,
-          "wall": 93.3,
+          "ms": 70.6,
+          "wall": 93.6,
           "pathCount": 1,
-          "bytes": 2142,
+          "bytes": 2146,
           "downscaled": false
         },
         {
-          "ms": 67.8,
-          "wall": 91.5,
+          "ms": 68,
+          "wall": 91.3,
           "pathCount": 1,
-          "bytes": 2142,
+          "bytes": 2146,
           "downscaled": false
         }
       ],
@@ -7326,8 +7326,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-foreground.png",
-      "msMed": 65.9,
-      "wallMed": 91.5,
+      "msMed": 70.6,
+      "wallMed": 93.6,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7339,35 +7339,35 @@
       "w": 1280,
       "h": 720,
       "psnrDb": 19.36,
-      "mse": 753.689,
+      "mse": 753.611,
       "colorPsnrDb": 45.95,
-      "iou": 1,
+      "iou": 0.9998,
       "refPx": 111450,
       "refOpaquePx": 49859,
-      "fpPx": 0,
+      "fpPx": 12,
       "missPx": 0,
-      "pathCount": 1799,
-      "bytes": 103404,
+      "pathCount": 1808,
+      "bytes": 103928,
       "runs": [
         {
-          "ms": 91.5,
-          "wall": 123.6,
-          "pathCount": 1799,
-          "bytes": 103404,
+          "ms": 90.6,
+          "wall": 119.8,
+          "pathCount": 1808,
+          "bytes": 103928,
           "downscaled": false
         },
         {
-          "ms": 89,
-          "wall": 120.2,
-          "pathCount": 1799,
-          "bytes": 103404,
+          "ms": 92.2,
+          "wall": 128.5,
+          "pathCount": 1808,
+          "bytes": 103928,
           "downscaled": false
         },
         {
-          "ms": 122.8,
-          "wall": 156.3,
-          "pathCount": 1799,
-          "bytes": 103404,
+          "ms": 142.8,
+          "wall": 179.9,
+          "pathCount": 1808,
+          "bytes": 103928,
           "downscaled": false
         }
       ],
@@ -7391,8 +7391,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-foreground.png",
-      "msMed": 91.5,
-      "wallMed": 123.6,
+      "msMed": 92.2,
+      "wallMed": 128.5,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7404,35 +7404,35 @@
       "w": 1280,
       "h": 720,
       "psnrDb": 19.37,
-      "mse": 751.937,
+      "mse": 751.433,
       "colorPsnrDb": 43.89,
-      "iou": 0.9861,
+      "iou": 0.986,
       "refPx": 111450,
       "refOpaquePx": 49859,
-      "fpPx": 593,
-      "missPx": 110,
-      "pathCount": 47,
-      "bytes": 18204,
+      "fpPx": 601,
+      "missPx": 104,
+      "pathCount": 48,
+      "bytes": 18355,
       "runs": [
         {
-          "ms": 79.1,
-          "wall": 108.2,
-          "pathCount": 47,
-          "bytes": 18204,
+          "ms": 77.7,
+          "wall": 103.2,
+          "pathCount": 48,
+          "bytes": 18355,
           "downscaled": false
         },
         {
-          "ms": 75.8,
-          "wall": 104.6,
-          "pathCount": 47,
-          "bytes": 18204,
+          "ms": 81.5,
+          "wall": 105.6,
+          "pathCount": 48,
+          "bytes": 18355,
           "downscaled": false
         },
         {
-          "ms": 79,
-          "wall": 106.1,
-          "pathCount": 47,
-          "bytes": 18204,
+          "ms": 78,
+          "wall": 102.1,
+          "pathCount": 48,
+          "bytes": 18355,
           "downscaled": false
         }
       ],
@@ -7456,8 +7456,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-foreground.png",
-      "msMed": 79,
-      "wallMed": 106.1,
+      "msMed": 78,
+      "wallMed": 103.2,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     },
@@ -7469,35 +7469,35 @@
       "w": 1280,
       "h": 720,
       "psnrDb": 19.25,
-      "mse": 771.997,
-      "colorPsnrDb": 43.43,
+      "mse": 772.013,
+      "colorPsnrDb": 43.39,
       "iou": 0.9726,
       "refPx": 111450,
       "refOpaquePx": 49859,
-      "fpPx": 857,
-      "missPx": 531,
+      "fpPx": 876,
+      "missPx": 514,
       "pathCount": 1,
-      "bytes": 8561,
+      "bytes": 8414,
       "runs": [
         {
-          "ms": 78.2,
-          "wall": 116.9,
+          "ms": 83.5,
+          "wall": 107,
           "pathCount": 1,
-          "bytes": 8561,
+          "bytes": 8414,
           "downscaled": false
         },
         {
-          "ms": 82,
-          "wall": 107.3,
+          "ms": 84.7,
+          "wall": 109.3,
           "pathCount": 1,
-          "bytes": 8561,
+          "bytes": 8414,
           "downscaled": false
         },
         {
-          "ms": 80.7,
-          "wall": 105.9,
+          "ms": 79.9,
+          "wall": 103,
           "pathCount": 1,
-          "bytes": 8561,
+          "bytes": 8414,
           "downscaled": false
         }
       ],
@@ -7521,8 +7521,8 @@
         "downscaled": false
       },
       "layerFile": "layers/06-foreground.png",
-      "msMed": 80.7,
-      "wallMed": 107.3,
+      "msMed": 83.5,
+      "wallMed": 107,
       "type": "pixel-art",
       "demoTitle": "Retro pixel-art side-scroller"
     }
@@ -7532,14 +7532,14 @@
       "preset": "logo",
       "layers": 23,
       "ms": {
-        "median": 66.4,
-        "min": 18.1,
-        "max": 282.2
+        "median": 65.3,
+        "min": 17.9,
+        "max": 281.5
       },
       "wallMs": {
-        "median": 93.9,
-        "min": 25.8,
-        "max": 316.1
+        "median": 95.4,
+        "min": 25.1,
+        "max": 316
       },
       "pathCount": {
         "median": 11,
@@ -7562,26 +7562,26 @@
         "max": 48.5
       },
       "iou": {
-        "median": 0.9816,
-        "min": 0.8115,
+        "median": 0.9812,
+        "min": 0.8025,
         "max": 1
       },
-      "totalBytes": 702919,
-      "totalPaths": 1817,
-      "totalMsMedian": 1764.4
+      "totalBytes": 704628,
+      "totalPaths": 1823,
+      "totalMsMedian": 1789
     },
     {
       "preset": "flat",
       "layers": 23,
       "ms": {
-        "median": 65.3,
-        "min": 18,
-        "max": 160.2
+        "median": 68.7,
+        "min": 17.3,
+        "max": 154.2
       },
       "wallMs": {
-        "median": 91.5,
-        "min": 25.9,
-        "max": 188.8
+        "median": 92.5,
+        "min": 24.8,
+        "max": 180.8
       },
       "pathCount": {
         "median": 7,
@@ -7589,7 +7589,7 @@
         "max": 95
       },
       "bytes": {
-        "median": 1155,
+        "median": 1275,
         "min": 50,
         "max": 11596
       },
@@ -7600,30 +7600,30 @@
       },
       "colorPsnrDb": {
         "median": 26.76,
-        "min": 14.22,
+        "min": 14.51,
         "max": 48.5
       },
       "iou": {
-        "median": 0.9829,
-        "min": 0.6042,
+        "median": 0.9826,
+        "min": 0.5988,
         "max": 1
       },
-      "totalBytes": 53153,
-      "totalPaths": 382,
-      "totalMsMedian": 1448.5
+      "totalBytes": 53445,
+      "totalPaths": 385,
+      "totalMsMedian": 1422.1
     },
     {
       "preset": "pixel",
       "layers": 23,
       "ms": {
-        "median": 84.2,
-        "min": 21.6,
-        "max": 1135.3
+        "median": 85,
+        "min": 22.3,
+        "max": 1013.7
       },
       "wallMs": {
-        "median": 117.7,
-        "min": 31.6,
-        "max": 1334.5
+        "median": 120.4,
+        "min": 31.4,
+        "max": 1199.4
       },
       "pathCount": {
         "median": 1727,
@@ -7647,33 +7647,33 @@
       },
       "iou": {
         "median": 1,
-        "min": 1,
+        "min": 0.929,
         "max": 1
       },
-      "totalBytes": 8187255,
-      "totalPaths": 131439,
-      "totalMsMedian": 4605.2
+      "totalBytes": 8223774,
+      "totalPaths": 131895,
+      "totalMsMedian": 4422.9
     },
     {
       "preset": "detailed",
       "layers": 23,
       "ms": {
-        "median": 76.5,
-        "min": 18.8,
-        "max": 858.3
+        "median": 71.3,
+        "min": 18.9,
+        "max": 810.4
       },
       "wallMs": {
-        "median": 106.1,
-        "min": 27.4,
-        "max": 925.9
+        "median": 97.3,
+        "min": 27.5,
+        "max": 864.4
       },
       "pathCount": {
-        "median": 47,
+        "median": 48,
         "min": 1,
         "max": 2582
       },
       "bytes": {
-        "median": 16909,
+        "median": 17452,
         "min": 115,
         "max": 675502
       },
@@ -7688,26 +7688,26 @@
         "max": 48.5
       },
       "iou": {
-        "median": 0.981,
-        "min": 0.8073,
+        "median": 0.9808,
+        "min": 0.8044,
         "max": 1
       },
-      "totalBytes": 2357047,
-      "totalPaths": 7716,
-      "totalMsMedian": 3341.7
+      "totalBytes": 2365948,
+      "totalPaths": 7730,
+      "totalMsMedian": 3293.6
     },
     {
       "preset": "photo",
       "layers": 23,
       "ms": {
-        "median": 70.7,
-        "min": 18.2,
-        "max": 634.4
+        "median": 71.1,
+        "min": 18.1,
+        "max": 640.9
       },
       "wallMs": {
-        "median": 98.5,
-        "min": 26.8,
-        "max": 665.4
+        "median": 95.8,
+        "min": 26.2,
+        "max": 672.5
       },
       "pathCount": {
         "median": 8,
@@ -7726,17 +7726,17 @@
       },
       "colorPsnrDb": {
         "median": 25.95,
-        "min": 11.12,
+        "min": 11.41,
         "max": 48.5
       },
       "iou": {
-        "median": 0.9726,
-        "min": 0.231,
+        "median": 0.9713,
+        "min": 0.2318,
         "max": 1
       },
-      "totalBytes": 287367,
-      "totalPaths": 466,
-      "totalMsMedian": 2753.8
+      "totalBytes": 287751,
+      "totalPaths": 469,
+      "totalMsMedian": 2741.5
     }
   ],
   "perDemo": [
@@ -7744,62 +7744,62 @@
       "demo": "product-ad",
       "preset": "logo",
       "layers": 6,
-      "totalMsMedian": 639.3,
-      "totalBytes": 227056,
-      "totalPaths": 556,
-      "medianPsnrDb": 15.24,
-      "medianColorPsnrDb": 28.55,
-      "medianIou": 0.9797
+      "totalMsMedian": 626.2,
+      "totalBytes": 228750,
+      "totalPaths": 562,
+      "medianPsnrDb": 15.25,
+      "medianColorPsnrDb": 28.7,
+      "medianIou": 0.9534
     },
     {
       "demo": "product-ad",
       "preset": "flat",
       "layers": 6,
-      "totalMsMedian": 538.1,
-      "totalBytes": 14665,
-      "totalPaths": 107,
-      "medianPsnrDb": 14.85,
-      "medianColorPsnrDb": 26,
-      "medianIou": 0.9827
+      "totalMsMedian": 543.3,
+      "totalBytes": 14953,
+      "totalPaths": 110,
+      "medianPsnrDb": 15.03,
+      "medianColorPsnrDb": 26.03,
+      "medianIou": 0.9544
     },
     {
       "demo": "product-ad",
       "preset": "pixel",
       "layers": 6,
-      "totalMsMedian": 1781.6,
-      "totalBytes": 3145637,
-      "totalPaths": 46579,
-      "medianPsnrDb": 14.88,
-      "medianColorPsnrDb": 40.38,
-      "medianIou": 1
+      "totalMsMedian": 1720.5,
+      "totalBytes": 3181632,
+      "totalPaths": 47026,
+      "medianPsnrDb": 14.89,
+      "medianColorPsnrDb": 40.32,
+      "medianIou": 0.9879
     },
     {
       "demo": "product-ad",
       "preset": "detailed",
       "layers": 6,
-      "totalMsMedian": 1203,
-      "totalBytes": 812935,
-      "totalPaths": 2272,
-      "medianPsnrDb": 15.25,
-      "medianColorPsnrDb": 34.91,
-      "medianIou": 0.9767
+      "totalMsMedian": 1184.8,
+      "totalBytes": 821685,
+      "totalPaths": 2285,
+      "medianPsnrDb": 15.24,
+      "medianColorPsnrDb": 34.86,
+      "medianIou": 0.9504
     },
     {
       "demo": "product-ad",
       "preset": "photo",
       "layers": 6,
-      "totalMsMedian": 1016.1,
-      "totalBytes": 85718,
-      "totalPaths": 144,
-      "medianPsnrDb": 14.82,
-      "medianColorPsnrDb": 29.93,
-      "medianIou": 0.9706
+      "totalMsMedian": 973.7,
+      "totalBytes": 86249,
+      "totalPaths": 147,
+      "medianPsnrDb": 15.03,
+      "medianColorPsnrDb": 29.96,
+      "medianIou": 0.92
     },
     {
       "demo": "character",
       "preset": "logo",
       "layers": 11,
-      "totalMsMedian": 258.8,
+      "totalMsMedian": 268.9,
       "totalBytes": 62419,
       "totalPaths": 141,
       "medianPsnrDb": 19.17,
@@ -7810,7 +7810,7 @@
       "demo": "character",
       "preset": "flat",
       "layers": 11,
-      "totalMsMedian": 267.5,
+      "totalMsMedian": 239.4,
       "totalBytes": 9023,
       "totalPaths": 82,
       "medianPsnrDb": 19.52,
@@ -7821,7 +7821,7 @@
       "demo": "character",
       "preset": "pixel",
       "layers": 11,
-      "totalMsMedian": 444,
+      "totalMsMedian": 431.4,
       "totalBytes": 820341,
       "totalPaths": 14555,
       "medianPsnrDb": 19.86,
@@ -7832,7 +7832,7 @@
       "demo": "character",
       "preset": "detailed",
       "layers": 11,
-      "totalMsMedian": 311.7,
+      "totalMsMedian": 308.1,
       "totalBytes": 125359,
       "totalPaths": 448,
       "medianPsnrDb": 19.33,
@@ -7843,7 +7843,7 @@
       "demo": "character",
       "preset": "photo",
       "layers": 11,
-      "totalMsMedian": 284.4,
+      "totalMsMedian": 292.5,
       "totalBytes": 19463,
       "totalPaths": 74,
       "medianPsnrDb": 18.8,
@@ -7854,8 +7854,8 @@
       "demo": "retro-scene",
       "preset": "logo",
       "layers": 6,
-      "totalMsMedian": 866.3,
-      "totalBytes": 413444,
+      "totalMsMedian": 893.9,
+      "totalBytes": 413459,
       "totalPaths": 1120,
       "medianPsnrDb": 21.57,
       "medianColorPsnrDb": 29.8,
@@ -7865,8 +7865,8 @@
       "demo": "retro-scene",
       "preset": "flat",
       "layers": 6,
-      "totalMsMedian": 642.9,
-      "totalBytes": 29465,
+      "totalMsMedian": 639.4,
+      "totalBytes": 29469,
       "totalPaths": 193,
       "medianPsnrDb": 19.7,
       "medianColorPsnrDb": 26.19,
@@ -7876,9 +7876,9 @@
       "demo": "retro-scene",
       "preset": "pixel",
       "layers": 6,
-      "totalMsMedian": 2379.6,
-      "totalBytes": 4221277,
-      "totalPaths": 70305,
+      "totalMsMedian": 2271,
+      "totalBytes": 4221801,
+      "totalPaths": 70314,
       "medianPsnrDb": 21.13,
       "medianColorPsnrDb": 43.97,
       "medianIou": 1
@@ -7887,9 +7887,9 @@
       "demo": "retro-scene",
       "preset": "detailed",
       "layers": 6,
-      "totalMsMedian": 1827,
-      "totalBytes": 1418753,
-      "totalPaths": 4996,
+      "totalMsMedian": 1800.7,
+      "totalBytes": 1418904,
+      "totalPaths": 4997,
       "medianPsnrDb": 21.76,
       "medianColorPsnrDb": 34.21,
       "medianIou": 0.992
@@ -7898,8 +7898,8 @@
       "demo": "retro-scene",
       "preset": "photo",
       "layers": 6,
-      "totalMsMedian": 1453.3,
-      "totalBytes": 182186,
+      "totalMsMedian": 1475.3,
+      "totalBytes": 182039,
       "totalPaths": 248,
       "medianPsnrDb": 21.24,
       "medianColorPsnrDb": 27.01,
@@ -7918,9 +7918,9 @@
         {
           "preset": "logo",
           "layers": 3,
-          "medianBytes": 977,
+          "medianBytes": 1168,
           "medianPaths": 1,
-          "medianMs": 104.9,
+          "medianMs": 102.1,
           "medianPsnrDb": 16.87,
           "medianColorPsnrDb": 18.93,
           "medianIou": 0.986
@@ -7928,9 +7928,9 @@
         {
           "preset": "flat",
           "layers": 3,
-          "medianBytes": 262,
+          "medianBytes": 289,
           "medianPaths": 1,
-          "medianMs": 105.8,
+          "medianMs": 103,
           "medianPsnrDb": 16.87,
           "medianColorPsnrDb": 16.21,
           "medianIou": 0.9888
@@ -7940,7 +7940,7 @@
           "layers": 3,
           "medianBytes": 491189,
           "medianPaths": 5521,
-          "medianMs": 425.5,
+          "medianMs": 414.7,
           "medianPsnrDb": 19.6,
           "medianColorPsnrDb": 31.51,
           "medianIou": 1
@@ -7950,7 +7950,7 @@
           "layers": 3,
           "medianBytes": 208505,
           "medianPaths": 321,
-          "medianMs": 328.8,
+          "medianMs": 346.7,
           "medianPsnrDb": 19.6,
           "medianColorPsnrDb": 27.62,
           "medianIou": 0.9814
@@ -7960,7 +7960,7 @@
           "layers": 3,
           "medianBytes": 21249,
           "medianPaths": 17,
-          "medianMs": 284.1,
+          "medianMs": 270.2,
           "medianPsnrDb": 19.51,
           "medianColorPsnrDb": 23.44,
           "medianIou": 0.9811
@@ -7987,29 +7987,29 @@
         {
           "preset": "logo",
           "layers": 12,
-          "medianBytes": 4530,
-          "medianPaths": 9,
-          "medianMs": 24.2,
+          "medianBytes": 4747,
+          "medianPaths": 9.5,
+          "medianMs": 24,
           "medianPsnrDb": 18.8,
           "medianColorPsnrDb": 26.06,
-          "medianIou": 0.9791
+          "medianIou": 0.9742
         },
         {
           "preset": "flat",
           "layers": 12,
           "medianBytes": 715,
-          "medianPaths": 5,
-          "medianMs": 22.5,
+          "medianPaths": 5.5,
+          "medianMs": 21.8,
           "medianPsnrDb": 18.94,
           "medianColorPsnrDb": 27.48,
-          "medianIou": 0.9797
+          "medianIou": 0.9762
         },
         {
           "preset": "pixel",
           "layers": 12,
           "medianBytes": 72814,
           "medianPaths": 1278,
-          "medianMs": 43.8,
+          "medianMs": 41.7,
           "medianPsnrDb": 19.43,
           "medianColorPsnrDb": 45.58,
           "medianIou": 1
@@ -8019,20 +8019,20 @@
           "layers": 12,
           "medianBytes": 11341.5,
           "medianPaths": 39,
-          "medianMs": 27.8,
+          "medianMs": 27,
           "medianPsnrDb": 18.84,
           "medianColorPsnrDb": 28.27,
-          "medianIou": 0.9787
+          "medianIou": 0.9661
         },
         {
           "preset": "photo",
           "layers": 12,
-          "medianBytes": 1595,
-          "medianPaths": 4.5,
-          "medianMs": 25.7,
+          "medianBytes": 1742.5,
+          "medianPaths": 6,
+          "medianMs": 25.8,
           "medianPsnrDb": 18.24,
           "medianColorPsnrDb": 23.78,
-          "medianIou": 0.9603
+          "medianIou": 0.9529
         }
       ]
     },
@@ -8046,52 +8046,52 @@
         {
           "preset": "logo",
           "layers": 2,
-          "medianBytes": 12498.5,
-          "medianPaths": 36.5,
-          "medianMs": 77.7,
-          "medianPsnrDb": 13.26,
-          "medianColorPsnrDb": 34.59,
-          "medianIou": 0.8925
+          "medianBytes": 12643.5,
+          "medianPaths": 37,
+          "medianMs": 74.9,
+          "medianPsnrDb": 13.3,
+          "medianColorPsnrDb": 34.71,
+          "medianIou": 0.888
         },
         {
           "preset": "flat",
           "layers": 2,
-          "medianBytes": 1932,
+          "medianBytes": 1933,
           "medianPaths": 17,
-          "medianMs": 73.2,
-          "medianPsnrDb": 12.58,
-          "medianColorPsnrDb": 31.05,
-          "medianIou": 0.7893
+          "medianMs": 74.5,
+          "medianPsnrDb": 12.6,
+          "medianColorPsnrDb": 31.19,
+          "medianIou": 0.7866
         },
         {
           "preset": "pixel",
           "layers": 2,
-          "medianBytes": 58024.5,
-          "medianPaths": 986,
-          "medianMs": 89,
-          "medianPsnrDb": 12.21,
-          "medianColorPsnrDb": 49.06,
-          "medianIou": 1
+          "medianBytes": 59249,
+          "medianPaths": 1007.5,
+          "medianMs": 86.9,
+          "medianPsnrDb": 12.23,
+          "medianColorPsnrDb": 49.14,
+          "medianIou": 0.9879
         },
         {
           "preset": "detailed",
           "layers": 2,
-          "medianBytes": 15139.5,
-          "medianPaths": 52.5,
-          "medianMs": 84.6,
-          "medianPsnrDb": 13.28,
-          "medianColorPsnrDb": 40.42,
-          "medianIou": 0.8896
+          "medianBytes": 15517.5,
+          "medianPaths": 54.5,
+          "medianMs": 79.2,
+          "medianPsnrDb": 13.31,
+          "medianColorPsnrDb": 40.32,
+          "medianIou": 0.8882
         },
         {
           "preset": "photo",
           "layers": 2,
-          "medianBytes": 3471,
+          "medianBytes": 3514,
           "medianPaths": 11,
-          "medianMs": 81.6,
-          "medianPsnrDb": 12.1,
-          "medianColorPsnrDb": 29.53,
-          "medianIou": 0.551
+          "medianMs": 79.2,
+          "medianPsnrDb": 12.11,
+          "medianColorPsnrDb": 29.67,
+          "medianIou": 0.5514
         }
       ]
     },
@@ -8111,7 +8111,7 @@
           "layers": 6,
           "medianBytes": 27651.5,
           "medianPaths": 68,
-          "medianMs": 117.1,
+          "medianMs": 114.8,
           "medianPsnrDb": 21.57,
           "medianColorPsnrDb": 29.8,
           "medianIou": 0.994
@@ -8121,7 +8121,7 @@
           "layers": 6,
           "medianBytes": 3960.5,
           "medianPaths": 21.5,
-          "medianMs": 101.1,
+          "medianMs": 108.4,
           "medianPsnrDb": 19.7,
           "medianColorPsnrDb": 26.19,
           "medianIou": 0.9945
@@ -8131,7 +8131,7 @@
           "layers": 6,
           "medianBytes": 334062.5,
           "medianPaths": 5370.5,
-          "medianMs": 190.8,
+          "medianMs": 190.1,
           "medianPsnrDb": 21.13,
           "medianColorPsnrDb": 43.97,
           "medianIou": 1
@@ -8141,7 +8141,7 @@
           "layers": 6,
           "medianBytes": 95774.5,
           "medianPaths": 327.5,
-          "medianMs": 163,
+          "medianMs": 165.2,
           "medianPsnrDb": 21.76,
           "medianColorPsnrDb": 34.21,
           "medianIou": 0.992
@@ -8151,7 +8151,7 @@
           "layers": 6,
           "medianBytes": 10831.5,
           "medianPaths": 16.5,
-          "medianMs": 152.1,
+          "medianMs": 145,
           "medianPsnrDb": 21.24,
           "medianColorPsnrDb": 27.01,
           "medianIou": 0.9883
@@ -8166,11 +8166,11 @@
       "pick": "logo",
       "pickMedianColorPsnrDb": 18.93,
       "pickMedianIou": 0.986,
-      "pickMedianBytes": 977,
+      "pickMedianBytes": 1168,
       "pickMedianPsnrDb": 16.87,
       "specPsnrPick": "flat",
       "specPsnrPickMedianPsnrDb": 16.87,
-      "specPsnrPickMedianBytes": 262,
+      "specPsnrPickMedianBytes": 289,
       "qualityOnly": "pixel",
       "qualityOnlyMedianBytes": 491189,
       "qualityOnlyColorPsnrDb": 31.51,
@@ -8185,7 +8185,7 @@
       "budgetBytes": 20000,
       "pick": "detailed",
       "pickMedianColorPsnrDb": 28.27,
-      "pickMedianIou": 0.9787,
+      "pickMedianIou": 0.9661,
       "pickMedianBytes": 11341.5,
       "pickMedianPsnrDb": 18.84,
       "specPsnrPick": "flat",
@@ -8213,16 +8213,16 @@
       "type": "text",
       "budgetBytes": 20000,
       "pick": "detailed",
-      "pickMedianColorPsnrDb": 40.42,
-      "pickMedianIou": 0.8896,
-      "pickMedianBytes": 15139.5,
-      "pickMedianPsnrDb": 13.28,
+      "pickMedianColorPsnrDb": 40.32,
+      "pickMedianIou": 0.8882,
+      "pickMedianBytes": 15517.5,
+      "pickMedianPsnrDb": 13.31,
       "specPsnrPick": "detailed",
-      "specPsnrPickMedianPsnrDb": 13.28,
-      "specPsnrPickMedianBytes": 15139.5,
+      "specPsnrPickMedianPsnrDb": 13.31,
+      "specPsnrPickMedianBytes": 15517.5,
       "qualityOnly": "pixel",
-      "qualityOnlyMedianBytes": 58024.5,
-      "qualityOnlyColorPsnrDb": 49.06,
+      "qualityOnlyMedianBytes": 59249,
+      "qualityOnlyColorPsnrDb": 49.14,
       "layers": [
         "product-ad/Headline text",
         "product-ad/Subline text"
@@ -8263,8 +8263,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 104.9,
-          "wallMedian": 129.9,
+          "msMedian": 102.1,
+          "wallMedian": 136.3,
           "pathCount": 1,
           "bytes": 174,
           "psnrDb": 16.87,
@@ -8275,8 +8275,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 105.8,
-          "wallMedian": 133.2,
+          "msMedian": 103,
+          "wallMedian": 137.1,
           "pathCount": 1,
           "bytes": 51,
           "psnrDb": 16.87,
@@ -8287,8 +8287,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 425.5,
-          "wallMedian": 501.6,
+          "msMedian": 414.7,
+          "wallMedian": 481.1,
           "pathCount": 5521,
           "bytes": 491189,
           "psnrDb": 19.6,
@@ -8299,8 +8299,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 328.8,
-          "wallMedian": 369.8,
+          "msMedian": 346.7,
+          "wallMedian": 381.4,
           "pathCount": 321,
           "bytes": 208505,
           "psnrDb": 19.6,
@@ -8311,8 +8311,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 284.1,
-          "wallMedian": 320.1,
+          "msMedian": 270.2,
+          "wallMedian": 303.2,
           "pathCount": 17,
           "bytes": 21249,
           "psnrDb": 19.51,
@@ -8333,63 +8333,63 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 81.6,
-          "wallMedian": 107.1,
-          "pathCount": 5,
-          "bytes": 3251,
-          "psnrDb": 13.31,
-          "colorPsnrDb": 35.78,
-          "iou": 0.9889,
-          "fpPx": 1086,
-          "missPx": 148
+          "msMedian": 84.8,
+          "wallMedian": 115.2,
+          "pathCount": 10,
+          "bytes": 4464,
+          "psnrDb": 13.71,
+          "colorPsnrDb": 35.85,
+          "iou": 0.9334,
+          "fpPx": 7794,
+          "missPx": 24
         },
         {
           "preset": "flat",
-          "msMedian": 85.2,
-          "wallMedian": 112.3,
-          "pathCount": 3,
-          "bytes": 1024,
-          "psnrDb": 13.29,
-          "colorPsnrDb": 35.78,
-          "iou": 0.9897,
-          "fpPx": 956,
-          "missPx": 184
+          "msMedian": 84.8,
+          "wallMedian": 113.9,
+          "pathCount": 6,
+          "bytes": 1283,
+          "psnrDb": 13.71,
+          "colorPsnrDb": 35.85,
+          "iou": 0.9344,
+          "fpPx": 7700,
+          "missPx": 0
         },
         {
           "preset": "pixel",
-          "msMedian": 151.8,
-          "wallMedian": 194.5,
-          "pathCount": 3072,
-          "bytes": 192665,
-          "psnrDb": 12.91,
-          "colorPsnrDb": 38.93,
-          "iou": 1,
-          "fpPx": 0,
+          "msMedian": 153.1,
+          "wallMedian": 193.9,
+          "pathCount": 3463,
+          "bytes": 220391,
+          "psnrDb": 13.35,
+          "colorPsnrDb": 38.91,
+          "iou": 0.9444,
+          "fpPx": 6447,
           "missPx": 0
         },
         {
           "preset": "detailed",
-          "msMedian": 118.5,
-          "wallMedian": 149.2,
-          "pathCount": 58,
-          "bytes": 19417,
-          "psnrDb": 13.31,
-          "colorPsnrDb": 36.83,
-          "iou": 0.986,
-          "fpPx": 1415,
-          "missPx": 138
+          "msMedian": 116.5,
+          "wallMedian": 147,
+          "pathCount": 68,
+          "bytes": 23927,
+          "psnrDb": 13.72,
+          "colorPsnrDb": 36.93,
+          "iou": 0.9289,
+          "fpPx": 8389,
+          "missPx": 0
         },
         {
           "preset": "photo",
-          "msMedian": 116.4,
-          "wallMedian": 151.9,
-          "pathCount": 4,
-          "bytes": 1523,
-          "psnrDb": 13.26,
-          "colorPsnrDb": 36.42,
-          "iou": 0.9858,
-          "fpPx": 1279,
-          "missPx": 295
+          "msMedian": 112.5,
+          "wallMedian": 137.3,
+          "pathCount": 7,
+          "bytes": 1917,
+          "psnrDb": 13.7,
+          "colorPsnrDb": 36.48,
+          "iou": 0.9316,
+          "fpPx": 8030,
+          "missPx": 21
         }
       ]
     },
@@ -8403,63 +8403,63 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 66.4,
-          "wallMedian": 93.9,
+          "msMedian": 65.3,
+          "wallMedian": 95.4,
           "pathCount": 1,
-          "bytes": 977,
-          "psnrDb": 16.4,
-          "colorPsnrDb": 38.12,
-          "iou": 0.9672,
-          "fpPx": 743,
-          "missPx": 11
+          "bytes": 1168,
+          "psnrDb": 16.36,
+          "colorPsnrDb": 38.13,
+          "iou": 0.911,
+          "fpPx": 2175,
+          "missPx": 0
         },
         {
           "preset": "flat",
-          "msMedian": 65.3,
-          "wallMedian": 93.1,
+          "msMedian": 73.6,
+          "wallMedian": 98.7,
           "pathCount": 1,
-          "bytes": 262,
-          "psnrDb": 16.41,
-          "colorPsnrDb": 38.12,
-          "iou": 0.9766,
-          "fpPx": 530,
-          "missPx": 2
+          "bytes": 289,
+          "psnrDb": 16.35,
+          "colorPsnrDb": 38.13,
+          "iou": 0.9141,
+          "fpPx": 2091,
+          "missPx": 0
         },
         {
           "preset": "pixel",
-          "msMedian": 85.4,
-          "wallMedian": 117.7,
-          "pathCount": 535,
-          "bytes": 40511,
-          "psnrDb": 16.31,
-          "colorPsnrDb": 41.83,
-          "iou": 1,
-          "fpPx": 0,
+          "msMedian": 92.2,
+          "wallMedian": 121.9,
+          "pathCount": 548,
+          "bytes": 46331,
+          "psnrDb": 16.29,
+          "colorPsnrDb": 41.72,
+          "iou": 0.929,
+          "fpPx": 1701,
           "missPx": 0
         },
         {
           "preset": "detailed",
-          "msMedian": 76.5,
-          "wallMedian": 109.9,
-          "pathCount": 10,
-          "bytes": 4933,
-          "psnrDb": 16.41,
-          "colorPsnrDb": 38.59,
-          "iou": 0.9717,
-          "fpPx": 635,
-          "missPx": 12
+          "msMedian": 80.3,
+          "wallMedian": 108.5,
+          "pathCount": 9,
+          "bytes": 8417,
+          "psnrDb": 16.33,
+          "colorPsnrDb": 40.7,
+          "iou": 0.903,
+          "fpPx": 2391,
+          "missPx": 0
         },
         {
           "preset": "photo",
-          "msMedian": 80.2,
-          "wallMedian": 109.8,
+          "msMedian": 76.2,
+          "wallMedian": 101,
           "pathCount": 1,
-          "bytes": 491,
-          "psnrDb": 16.38,
+          "bytes": 542,
+          "psnrDb": 16.35,
           "colorPsnrDb": 38.13,
-          "iou": 0.9601,
-          "fpPx": 889,
-          "missPx": 35
+          "iou": 0.9084,
+          "fpPx": 2244,
+          "missPx": 0
         }
       ]
     },
@@ -8473,8 +8473,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 231,
-          "wallMedian": 264.1,
+          "msMedian": 224.2,
+          "wallMedian": 263,
           "pathCount": 476,
           "bytes": 197657,
           "psnrDb": 18.96,
@@ -8485,8 +8485,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 135.4,
-          "wallMedian": 162.3,
+          "msMedian": 132.9,
+          "wallMedian": 160.1,
           "pathCount": 68,
           "bytes": 9464,
           "psnrDb": 17.08,
@@ -8497,8 +8497,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 940.9,
-          "wallMedian": 1170.5,
+          "msMedian": 886.8,
+          "wallMedian": 1098.9,
           "pathCount": 35479,
           "bytes": 2305223,
           "psnrDb": 21.72,
@@ -8509,8 +8509,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 510,
-          "wallMedian": 556.3,
+          "msMedian": 482.9,
+          "wallMedian": 538.7,
           "pathCount": 1778,
           "bytes": 549801,
           "psnrDb": 21.87,
@@ -8521,8 +8521,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 372.3,
-          "wallMedian": 399.8,
+          "msMedian": 356.5,
+          "wallMedian": 389.9,
           "pathCount": 100,
           "bytes": 55513,
           "psnrDb": 20.86,
@@ -8543,7 +8543,7 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 81,
+          "msMedian": 78.9,
           "wallMedian": 111,
           "pathCount": 15,
           "bytes": 11650,
@@ -8555,8 +8555,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 70.3,
-          "wallMedian": 97.7,
+          "msMedian": 77.7,
+          "wallMedian": 109.3,
           "pathCount": 15,
           "bytes": 2015,
           "psnrDb": 12.02,
@@ -8567,8 +8567,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 93.8,
-          "wallMedian": 132.7,
+          "msMedian": 88.7,
+          "wallMedian": 120.4,
           "pathCount": 477,
           "bytes": 32483,
           "psnrDb": 10.97,
@@ -8579,8 +8579,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 86.3,
-          "wallMedian": 114.9,
+          "msMedian": 87.1,
+          "wallMedian": 112.7,
           "pathCount": 16,
           "bytes": 13370,
           "psnrDb": 12.47,
@@ -8591,8 +8591,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 92.4,
-          "wallMedian": 149.1,
+          "msMedian": 87.2,
+          "wallMedian": 112.2,
           "pathCount": 16,
           "bytes": 5854,
           "psnrDb": 11.89,
@@ -8613,63 +8613,63 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 74.4,
-          "wallMedian": 115,
-          "pathCount": 58,
-          "bytes": 13347,
-          "psnrDb": 14.07,
-          "colorPsnrDb": 21.31,
-          "iou": 0.8115,
-          "fpPx": 437,
-          "missPx": 76
+          "msMedian": 70.9,
+          "wallMedian": 99.2,
+          "pathCount": 59,
+          "bytes": 13637,
+          "psnrDb": 14.14,
+          "colorPsnrDb": 21.55,
+          "iou": 0.8025,
+          "fpPx": 500,
+          "missPx": 50
         },
         {
           "preset": "flat",
-          "msMedian": 76.1,
-          "wallMedian": 125.3,
+          "msMedian": 71.3,
+          "wallMedian": 99.1,
           "pathCount": 19,
-          "bytes": 1849,
-          "psnrDb": 13.14,
-          "colorPsnrDb": 14.22,
-          "iou": 0.6042,
-          "fpPx": 254,
-          "missPx": 751
+          "bytes": 1851,
+          "psnrDb": 13.17,
+          "colorPsnrDb": 14.51,
+          "iou": 0.5988,
+          "fpPx": 290,
+          "missPx": 743
         },
         {
           "preset": "pixel",
-          "msMedian": 84.2,
-          "wallMedian": 132.4,
-          "pathCount": 1495,
-          "bytes": 83566,
-          "psnrDb": 13.45,
-          "colorPsnrDb": 49.5,
-          "iou": 1,
-          "fpPx": 0,
+          "msMedian": 85,
+          "wallMedian": 125.3,
+          "pathCount": 1538,
+          "bytes": 86015,
+          "psnrDb": 13.49,
+          "colorPsnrDb": 49.66,
+          "iou": 0.9757,
+          "fpPx": 57,
           "missPx": 0
         },
         {
           "preset": "detailed",
-          "msMedian": 82.9,
-          "wallMedian": 112.2,
-          "pathCount": 89,
-          "bytes": 16909,
-          "psnrDb": 14.08,
-          "colorPsnrDb": 32.99,
-          "iou": 0.8073,
-          "fpPx": 465,
-          "missPx": 65
+          "msMedian": 71.3,
+          "wallMedian": 97.3,
+          "pathCount": 93,
+          "bytes": 17665,
+          "psnrDb": 14.15,
+          "colorPsnrDb": 32.78,
+          "iou": 0.8044,
+          "fpPx": 517,
+          "missPx": 31
         },
         {
           "preset": "photo",
-          "msMedian": 70.7,
-          "wallMedian": 98.5,
+          "msMedian": 71.1,
+          "wallMedian": 95.8,
           "pathCount": 6,
-          "bytes": 1088,
-          "psnrDb": 12.31,
-          "colorPsnrDb": 11.12,
-          "iou": 0.231,
-          "fpPx": 126,
-          "missPx": 1728
+          "bytes": 1174,
+          "psnrDb": 12.32,
+          "colorPsnrDb": 11.41,
+          "iou": 0.2318,
+          "fpPx": 144,
+          "missPx": 1722
         }
       ]
     },
@@ -8683,8 +8683,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 28.6,
-          "wallMedian": 40.7,
+          "msMedian": 29.3,
+          "wallMedian": 38.8,
           "pathCount": 1,
           "bytes": 115,
           "psnrDb": 46.39,
@@ -8695,8 +8695,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 40,
-          "wallMedian": 53,
+          "msMedian": 29.5,
+          "wallMedian": 39.8,
           "pathCount": 1,
           "bytes": 50,
           "psnrDb": 46.39,
@@ -8707,8 +8707,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 60.2,
-          "wallMedian": 78.8,
+          "msMedian": 54.8,
+          "wallMedian": 69.5,
           "pathCount": 1188,
           "bytes": 61006,
           "psnrDb": 46.45,
@@ -8719,8 +8719,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 44.2,
-          "wallMedian": 63,
+          "msMedian": 47.5,
+          "wallMedian": 57.2,
           "pathCount": 1,
           "bytes": 115,
           "psnrDb": 46.39,
@@ -8731,8 +8731,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 45.2,
-          "wallMedian": 56.2,
+          "msMedian": 45.6,
+          "wallMedian": 54.7,
           "pathCount": 1,
           "bytes": 339,
           "psnrDb": 42.79,
@@ -8753,8 +8753,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 24.6,
-          "wallMedian": 37.3,
+          "msMedian": 23.5,
+          "wallMedian": 31.6,
           "pathCount": 9,
           "bytes": 5574,
           "psnrDb": 21.52,
@@ -8765,8 +8765,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 22.3,
-          "wallMedian": 37.3,
+          "msMedian": 22.1,
+          "wallMedian": 30.1,
           "pathCount": 4,
           "bytes": 685,
           "psnrDb": 21.57,
@@ -8777,8 +8777,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 45.2,
-          "wallMedian": 60.1,
+          "msMedian": 42.9,
+          "wallMedian": 56.9,
           "pathCount": 1365,
           "bytes": 79356,
           "psnrDb": 21.67,
@@ -8789,8 +8789,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 40.9,
-          "wallMedian": 52,
+          "msMedian": 29.7,
+          "wallMedian": 38.2,
           "pathCount": 33,
           "bytes": 15329,
           "psnrDb": 21.31,
@@ -8801,8 +8801,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 27.6,
-          "wallMedian": 37,
+          "msMedian": 28.2,
+          "wallMedian": 36.5,
           "pathCount": 4,
           "bytes": 1667,
           "psnrDb": 20.97,
@@ -8823,8 +8823,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 20.7,
-          "wallMedian": 29.5,
+          "msMedian": 20.1,
+          "wallMedian": 27.5,
           "pathCount": 9,
           "bytes": 3692,
           "psnrDb": 18.22,
@@ -8835,8 +8835,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 19.1,
-          "wallMedian": 27.4,
+          "msMedian": 19.3,
+          "wallMedian": 26.7,
           "pathCount": 5,
           "bytes": 531,
           "psnrDb": 18.35,
@@ -8847,8 +8847,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 25.8,
-          "wallMedian": 42.2,
+          "msMedian": 25.6,
+          "wallMedian": 35.1,
           "pathCount": 529,
           "bytes": 30023,
           "psnrDb": 18.38,
@@ -8859,8 +8859,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 21.8,
-          "wallMedian": 32.9,
+          "msMedian": 22,
+          "wallMedian": 30.1,
           "pathCount": 23,
           "bytes": 6773,
           "psnrDb": 18.34,
@@ -8872,7 +8872,7 @@
         {
           "preset": "photo",
           "msMedian": 22.4,
-          "wallMedian": 34.1,
+          "wallMedian": 31.2,
           "pathCount": 5,
           "bytes": 1215,
           "psnrDb": 17.68,
@@ -8893,8 +8893,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 26.8,
-          "wallMedian": 37.3,
+          "msMedian": 27.2,
+          "wallMedian": 36.7,
           "pathCount": 43,
           "bytes": 17882,
           "psnrDb": 17.88,
@@ -8905,8 +8905,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 22.4,
-          "wallMedian": 32.1,
+          "msMedian": 22.2,
+          "wallMedian": 29.8,
           "pathCount": 19,
           "bytes": 2041,
           "psnrDb": 17.92,
@@ -8917,8 +8917,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 56.5,
-          "wallMedian": 79.1,
+          "msMedian": 57.6,
+          "wallMedian": 78.8,
           "pathCount": 3112,
           "bytes": 175020,
           "psnrDb": 19,
@@ -8929,8 +8929,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 31.4,
-          "wallMedian": 42.2,
+          "msMedian": 36.1,
+          "wallMedian": 51.1,
           "pathCount": 116,
           "bytes": 28303,
           "psnrDb": 17.71,
@@ -8941,8 +8941,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 26.7,
-          "wallMedian": 34.9,
+          "msMedian": 30,
+          "wallMedian": 42.4,
           "pathCount": 19,
           "bytes": 4591,
           "psnrDb": 16.79,
@@ -8963,8 +8963,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 22.9,
-          "wallMedian": 36.2,
+          "msMedian": 21.4,
+          "wallMedian": 31.4,
           "pathCount": 15,
           "bytes": 5084,
           "psnrDb": 18.43,
@@ -8975,8 +8975,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 30.4,
-          "wallMedian": 39.7,
+          "msMedian": 20.9,
+          "wallMedian": 33.4,
           "pathCount": 11,
           "bytes": 1275,
           "psnrDb": 18.34,
@@ -8987,8 +8987,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 48.1,
-          "wallMedian": 63.6,
+          "msMedian": 37.8,
+          "wallMedian": 58.5,
           "pathCount": 1191,
           "bytes": 66272,
           "psnrDb": 18.88,
@@ -8999,8 +8999,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 24.5,
-          "wallMedian": 34.8,
+          "msMedian": 25.6,
+          "wallMedian": 38,
           "pathCount": 43,
           "bytes": 10929,
           "psnrDb": 17.5,
@@ -9011,8 +9011,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 23.1,
-          "wallMedian": 32.8,
+          "msMedian": 27.7,
+          "wallMedian": 39.2,
           "pathCount": 9,
           "bytes": 3159,
           "psnrDb": 17,
@@ -9033,8 +9033,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 24.5,
-          "wallMedian": 32,
+          "msMedian": 27.6,
+          "wallMedian": 38.9,
           "pathCount": 14,
           "bytes": 7364,
           "psnrDb": 20.56,
@@ -9045,8 +9045,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 21.4,
-          "wallMedian": 29.4,
+          "msMedian": 24,
+          "wallMedian": 37.6,
           "pathCount": 10,
           "bytes": 1155,
           "psnrDb": 20.96,
@@ -9057,8 +9057,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 42.4,
-          "wallMedian": 57.2,
+          "msMedian": 43.2,
+          "wallMedian": 58.5,
           "pathCount": 1727,
           "bytes": 97283,
           "psnrDb": 21.66,
@@ -9069,8 +9069,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 28.7,
-          "wallMedian": 37.4,
+          "msMedian": 28.9,
+          "wallMedian": 40.3,
           "pathCount": 56,
           "bytes": 17452,
           "psnrDb": 20.75,
@@ -9081,8 +9081,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 27.3,
-          "wallMedian": 36.2,
+          "msMedian": 25.1,
+          "wallMedian": 33.6,
           "pathCount": 10,
           "bytes": 2609,
           "psnrDb": 20.05,
@@ -9103,8 +9103,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 26.2,
-          "wallMedian": 35.3,
+          "msMedian": 31.8,
+          "wallMedian": 40.5,
           "pathCount": 27,
           "bytes": 12296,
           "psnrDb": 19.17,
@@ -9115,8 +9115,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 26.9,
-          "wallMedian": 35.2,
+          "msMedian": 21.4,
+          "wallMedian": 29.9,
           "pathCount": 15,
           "bytes": 1467,
           "psnrDb": 19.52,
@@ -9127,8 +9127,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 46,
-          "wallMedian": 64.2,
+          "msMedian": 48,
+          "wallMedian": 65.1,
           "pathCount": 2050,
           "bytes": 120407,
           "psnrDb": 19.86,
@@ -9139,8 +9139,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 28.9,
-          "wallMedian": 37.2,
+          "msMedian": 28.4,
+          "wallMedian": 38.3,
           "pathCount": 76,
           "bytes": 19248,
           "psnrDb": 19.33,
@@ -9151,8 +9151,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 26.4,
-          "wallMedian": 35.7,
+          "msMedian": 25.8,
+          "wallMedian": 37.3,
           "pathCount": 11,
           "bytes": 2561,
           "psnrDb": 18.8,
@@ -9173,8 +9173,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 23.7,
-          "wallMedian": 32.9,
+          "msMedian": 24.2,
+          "wallMedian": 34.3,
           "pathCount": 11,
           "bytes": 5030,
           "psnrDb": 20.27,
@@ -9185,8 +9185,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 25.7,
-          "wallMedian": 36.3,
+          "msMedian": 22.2,
+          "wallMedian": 32.3,
           "pathCount": 7,
           "bytes": 745,
           "psnrDb": 19.77,
@@ -9197,8 +9197,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 41.5,
-          "wallMedian": 58.1,
+          "msMedian": 40.4,
+          "wallMedian": 55.2,
           "pathCount": 1743,
           "bytes": 96302,
           "psnrDb": 23.71,
@@ -9209,8 +9209,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 26.8,
-          "wallMedian": 34.9,
+          "msMedian": 25.3,
+          "wallMedian": 33.4,
           "pathCount": 40,
           "bytes": 11142,
           "psnrDb": 20.14,
@@ -9221,8 +9221,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 24.9,
-          "wallMedian": 32.7,
+          "msMedian": 25.4,
+          "wallMedian": 32.9,
           "pathCount": 8,
           "bytes": 1818,
           "psnrDb": 19.85,
@@ -9243,8 +9243,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 18.1,
-          "wallMedian": 25.8,
+          "msMedian": 17.9,
+          "wallMedian": 25.1,
           "pathCount": 4,
           "bytes": 865,
           "psnrDb": 16.43,
@@ -9255,8 +9255,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 18,
-          "wallMedian": 25.9,
+          "msMedian": 17.3,
+          "wallMedian": 24.8,
           "pathCount": 3,
           "bytes": 230,
           "psnrDb": 16.41,
@@ -9267,8 +9267,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 22.8,
-          "wallMedian": 33.6,
+          "msMedian": 22.3,
+          "wallMedian": 31.4,
           "pathCount": 423,
           "bytes": 22748,
           "psnrDb": 17.08,
@@ -9279,8 +9279,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 20.1,
-          "wallMedian": 29.3,
+          "msMedian": 18.9,
+          "wallMedian": 27.5,
           "pathCount": 14,
           "bytes": 2522,
           "psnrDb": 16.48,
@@ -9291,8 +9291,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 19.6,
-          "wallMedian": 28.7,
+          "msMedian": 18.4,
+          "wallMedian": 26.2,
           "pathCount": 2,
           "bytes": 267,
           "psnrDb": 16.07,
@@ -9313,8 +9313,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 23.8,
-          "wallMedian": 33.1,
+          "msMedian": 22.2,
+          "wallMedian": 30.1,
           "pathCount": 6,
           "bytes": 4030,
           "psnrDb": 21.07,
@@ -9325,8 +9325,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 22.5,
-          "wallMedian": 31.2,
+          "msMedian": 21,
+          "wallMedian": 29.1,
           "pathCount": 5,
           "bytes": 662,
           "psnrDb": 21.19,
@@ -9337,8 +9337,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 33.9,
-          "wallMedian": 49.9,
+          "msMedian": 35.9,
+          "wallMedian": 48.4,
           "pathCount": 978,
           "bytes": 56338,
           "psnrDb": 21.49,
@@ -9349,8 +9349,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 25.6,
-          "wallMedian": 36,
+          "msMedian": 25.3,
+          "wallMedian": 35.2,
           "pathCount": 38,
           "bytes": 11541,
           "psnrDb": 21.07,
@@ -9361,8 +9361,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 23,
-          "wallMedian": 33.5,
+          "msMedian": 25.8,
+          "wallMedian": 33.8,
           "pathCount": 3,
           "bytes": 1024,
           "psnrDb": 20.43,
@@ -9383,8 +9383,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 18.9,
-          "wallMedian": 27.3,
+          "msMedian": 23.7,
+          "wallMedian": 32.4,
           "pathCount": 2,
           "bytes": 487,
           "psnrDb": 15.74,
@@ -9395,8 +9395,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 18.8,
-          "wallMedian": 27.3,
+          "msMedian": 19.5,
+          "wallMedian": 28,
           "pathCount": 2,
           "bytes": 182,
           "psnrDb": 15.6,
@@ -9407,8 +9407,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 21.6,
-          "wallMedian": 31.6,
+          "msMedian": 22.9,
+          "wallMedian": 32.6,
           "pathCount": 249,
           "bytes": 15586,
           "psnrDb": 15.03,
@@ -9419,8 +9419,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 18.8,
-          "wallMedian": 27.4,
+          "msMedian": 20.4,
+          "wallMedian": 28.9,
           "pathCount": 8,
           "bytes": 2005,
           "psnrDb": 15.71,
@@ -9431,8 +9431,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 18.2,
-          "wallMedian": 26.8,
+          "msMedian": 18.1,
+          "wallMedian": 26.6,
           "pathCount": 2,
           "bytes": 213,
           "psnrDb": 15.65,
@@ -9453,8 +9453,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 130.1,
-          "wallMedian": 154.5,
+          "msMedian": 128.3,
+          "wallMedian": 152.8,
           "pathCount": 4,
           "bytes": 1715,
           "psnrDb": 47.89,
@@ -9465,8 +9465,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 134.8,
-          "wallMedian": 161.9,
+          "msMedian": 129.1,
+          "wallMedian": 151.5,
           "pathCount": 3,
           "bytes": 418,
           "psnrDb": 47.91,
@@ -9477,8 +9477,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 147.2,
-          "wallMedian": 173.6,
+          "msMedian": 147.6,
+          "wallMedian": 175.6,
           "pathCount": 872,
           "bytes": 51840,
           "psnrDb": 50.48,
@@ -9489,8 +9489,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 149.7,
-          "wallMedian": 172.8,
+          "msMedian": 145.7,
+          "wallMedian": 170.5,
           "pathCount": 38,
           "bytes": 13314,
           "psnrDb": 48.76,
@@ -9501,8 +9501,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 160.3,
-          "wallMedian": 187.3,
+          "msMedian": 148.2,
+          "wallMedian": 172.9,
           "pathCount": 3,
           "bytes": 2248,
           "psnrDb": 28.05,
@@ -9523,8 +9523,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 104,
-          "wallMedian": 134.9,
+          "msMedian": 101.3,
+          "wallMedian": 127.2,
           "pathCount": 16,
           "bytes": 17300,
           "psnrDb": 20.26,
@@ -9535,8 +9535,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 96.5,
-          "wallMedian": 122.8,
+          "msMedian": 99,
+          "wallMedian": 125.5,
           "pathCount": 9,
           "bytes": 2744,
           "psnrDb": 20.04,
@@ -9547,8 +9547,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 234.3,
-          "wallMedian": 289.6,
+          "msMedian": 232.6,
+          "wallMedian": 289.7,
           "pathCount": 5813,
           "bytes": 398276,
           "psnrDb": 19.32,
@@ -9559,8 +9559,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 176.3,
-          "wallMedian": 210.3,
+          "msMedian": 184.7,
+          "wallMedian": 213.2,
           "pathCount": 398,
           "bytes": 130837,
           "psnrDb": 20.36,
@@ -9571,8 +9571,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 143.8,
-          "wallMedian": 169.5,
+          "msMedian": 141.8,
+          "wallMedian": 166.7,
           "pathCount": 10,
           "bytes": 9655,
           "psnrDb": 20,
@@ -9593,8 +9593,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 282.2,
-          "wallMedian": 316.1,
+          "msMedian": 281.5,
+          "wallMedian": 316,
           "pathCount": 544,
           "bytes": 178946,
           "psnrDb": 24.33,
@@ -9605,8 +9605,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 160.2,
-          "wallMedian": 188.8,
+          "msMedian": 154.2,
+          "wallMedian": 180.8,
           "pathCount": 95,
           "bytes": 11596,
           "psnrDb": 22.32,
@@ -9617,8 +9617,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 1135.3,
-          "wallMedian": 1334.5,
+          "msMedian": 1013.7,
+          "wallMedian": 1199.4,
           "pathCount": 33748,
           "bytes": 1989271,
           "psnrDb": 25.54,
@@ -9629,8 +9629,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 858.3,
-          "wallMedian": 925.9,
+          "msMedian": 810.4,
+          "wallMedian": 864.4,
           "pathCount": 2582,
           "bytes": 675502,
           "psnrDb": 25.1,
@@ -9641,8 +9641,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 634.4,
-          "wallMedian": 665.4,
+          "msMedian": 640.9,
+          "wallMedian": 672.5,
           "pathCount": 177,
           "bytes": 88139,
           "psnrDb": 23.16,
@@ -9663,8 +9663,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 203.8,
-          "wallMedian": 232.9,
+          "msMedian": 202.5,
+          "wallMedian": 238.8,
           "pathCount": 425,
           "bytes": 164439,
           "psnrDb": 22.87,
@@ -9675,8 +9675,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 105.7,
-          "wallMedian": 131.8,
+          "msMedian": 117.8,
+          "wallMedian": 143.4,
           "pathCount": 51,
           "bytes": 7388,
           "psnrDb": 19.35,
@@ -9687,8 +9687,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 635.9,
-          "wallMedian": 789.2,
+          "msMedian": 660.8,
+          "wallMedian": 790.1,
           "pathCount": 23145,
           "bytes": 1408637,
           "psnrDb": 22.9,
@@ -9699,8 +9699,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 472.4,
-          "wallMedian": 520.7,
+          "msMedian": 493.4,
+          "wallMedian": 539.2,
           "pathCount": 1674,
           "bytes": 520184,
           "psnrDb": 23.16,
@@ -9711,8 +9711,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 354.8,
-          "wallMedian": 381.5,
+          "msMedian": 382.7,
+          "wallMedian": 408.9,
           "pathCount": 34,
           "bytes": 61575,
           "psnrDb": 22.49,
@@ -9733,8 +9733,8 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 77.1,
-          "wallMedian": 105.6,
+          "msMedian": 101,
+          "wallMedian": 125.8,
           "pathCount": 120,
           "bytes": 38003,
           "psnrDb": 16.36,
@@ -9745,8 +9745,8 @@
         },
         {
           "preset": "flat",
-          "msMedian": 79.8,
-          "wallMedian": 112.2,
+          "msMedian": 68.7,
+          "wallMedian": 92.5,
           "pathCount": 34,
           "bytes": 5177,
           "psnrDb": 16.26,
@@ -9757,8 +9757,8 @@
         },
         {
           "preset": "pixel",
-          "msMedian": 135.4,
-          "wallMedian": 206.2,
+          "msMedian": 124.1,
+          "wallMedian": 169.8,
           "pathCount": 4928,
           "bytes": 269849,
           "psnrDb": 16.5,
@@ -9769,8 +9769,8 @@
         },
         {
           "preset": "detailed",
-          "msMedian": 91.3,
-          "wallMedian": 125.5,
+          "msMedian": 88.5,
+          "wallMedian": 122.5,
           "pathCount": 257,
           "bytes": 60712,
           "psnrDb": 16.39,
@@ -9781,8 +9781,8 @@
         },
         {
           "preset": "photo",
-          "msMedian": 79.3,
-          "wallMedian": 108.5,
+          "msMedian": 78.2,
+          "wallMedian": 101.7,
           "pathCount": 23,
           "bytes": 12008,
           "psnrDb": 16.18,
@@ -9803,63 +9803,63 @@
       "byPreset": [
         {
           "preset": "logo",
-          "msMedian": 69.1,
-          "wallMedian": 95.6,
+          "msMedian": 79.3,
+          "wallMedian": 104.7,
           "pathCount": 11,
-          "bytes": 13041,
+          "bytes": 13056,
           "psnrDb": 19.37,
           "colorPsnrDb": 43.53,
           "iou": 0.9859,
-          "fpPx": 573,
-          "missPx": 138
+          "fpPx": 576,
+          "missPx": 137
         },
         {
           "preset": "flat",
-          "msMedian": 65.9,
-          "wallMedian": 91.5,
+          "msMedian": 70.6,
+          "wallMedian": 93.6,
           "pathCount": 1,
-          "bytes": 2142,
-          "psnrDb": 19.28,
+          "bytes": 2146,
+          "psnrDb": 19.29,
           "colorPsnrDb": 43.38,
-          "iou": 0.9819,
-          "fpPx": 612,
-          "missPx": 304
+          "iou": 0.9818,
+          "fpPx": 615,
+          "missPx": 302
         },
         {
           "preset": "pixel",
-          "msMedian": 91.5,
-          "wallMedian": 123.6,
-          "pathCount": 1799,
-          "bytes": 103404,
+          "msMedian": 92.2,
+          "wallMedian": 128.5,
+          "pathCount": 1808,
+          "bytes": 103928,
           "psnrDb": 19.36,
           "colorPsnrDb": 45.95,
-          "iou": 1,
-          "fpPx": 0,
+          "iou": 0.9998,
+          "fpPx": 12,
           "missPx": 0
         },
         {
           "preset": "detailed",
-          "msMedian": 79,
-          "wallMedian": 106.1,
-          "pathCount": 47,
-          "bytes": 18204,
+          "msMedian": 78,
+          "wallMedian": 103.2,
+          "pathCount": 48,
+          "bytes": 18355,
           "psnrDb": 19.37,
           "colorPsnrDb": 43.89,
-          "iou": 0.9861,
-          "fpPx": 593,
-          "missPx": 110
+          "iou": 0.986,
+          "fpPx": 601,
+          "missPx": 104
         },
         {
           "preset": "photo",
-          "msMedian": 80.7,
-          "wallMedian": 107.3,
+          "msMedian": 83.5,
+          "wallMedian": 107,
           "pathCount": 1,
-          "bytes": 8561,
+          "bytes": 8414,
           "psnrDb": 19.25,
-          "colorPsnrDb": 43.43,
+          "colorPsnrDb": 43.39,
           "iou": 0.9726,
-          "fpPx": 857,
-          "missPx": 531
+          "fpPx": 876,
+          "missPx": 514
         }
       ]
     }

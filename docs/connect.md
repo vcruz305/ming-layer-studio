@@ -26,8 +26,9 @@ The Pages site (`https://vcruz305.github.io`) is a public origin. It calls your 
 (for example `http://127.0.0.1:8091/v1`). Browsers treat that as a request from the public
 internet to a private or loopback address, so two things must be true:
 
-1. **Local Network Access (LNA) permission.** Chrome asks for permission the first time the
-   site talks to a local address. Click **Allow**.
+1. **Local Network Access (LNA) permission.** Chrome may ask for permission the first time the
+   site talks to a local address. If it does, click **Allow**. Whether this prompt appears in a given Chrome
+   version is **to be verified in the release test** (see [browser-support.md](browser-support.md)).
 2. **CORS.** Your server must answer with an `Access-Control-Allow-Origin` header that
    matches the page origin, and it must answer the `OPTIONS` preflight request.
 
@@ -36,7 +37,7 @@ internet to a private or loopback address, so two things must be true:
 - [ ] Your server is listening on the address in the Connection panel
       (for example `http://127.0.0.1:8091/v1`).
 - [ ] `Access-Control-Allow-Origin: https://vcruz305.github.io` is returned for the app's requests.
-- [ ] You allowed local network access in the browser prompt (see below).
+- [ ] If Chrome showed a local network access prompt, you allowed it (see below).
 - [ ] The endpoint test in the Connection panel reports `ok`.
 
 ### Verify CORS from a terminal
@@ -54,8 +55,8 @@ If it is missing, the browser will block the response even when the server is ru
 
 ### Local Network Access prompt
 
-- Chrome shows a permission prompt the first time the app connects to a local address.
-  Choose **Allow**.
+- If Chrome shows a permission prompt the first time the app connects to a local address,
+  choose **Allow**. Whether the prompt appears is to be verified in the release test.
 - If you chose **Block** earlier, the app reports `lna-denied`. To reset the choice:
   1. Open `chrome://settings`.
   2. Search for **local network access** (the exact menu location changes between Chrome
@@ -127,10 +128,12 @@ cross-origin LNA prompt. It is the most reliable option on a single machine.
 npm run build:local                     # builds with BASE=/ so asset paths resolve at the root
 python3 bridge/ming_bridge.py --help    # see all flags for your checkout
 python3 bridge/ming_bridge.py --model layer \
-  --model-path inclusionAI/Ming-Image-0.2-Design-Layer \
+  --model-path /path/to/Ming-Image-0.2-Design-Layer \
   --ming-repo /path/to/Ming-Image \
   --static dist
 ```
+
+`--model-path` takes a local checkpoint directory. The bridge does not accept a Hugging Face repo ID.
 
 Then open the URL the bridge prints (for example `http://127.0.0.1:<port>/`) and set the
 endpoint to the bridge's own `/v1` base URL. Full installation steps and the flag reference are in
@@ -150,8 +153,8 @@ Fix, in order of preference:
 
 1. Use the bridge's same-origin mode (strategy 3) so the app and the API share one origin.
 2. Put the endpoint behind HTTPS (strategy 2).
-3. For a loopback address such as `http://127.0.0.1:8091/v1`, browsers generally allow the
-   request but still apply LNA and CORS. Check the other sections here if it still fails.
+3. For a loopback address such as `http://127.0.0.1:8091/v1`, whether an HTTPS page may call it is
+   **to be verified in the release test**. LNA and CORS still apply. Check the other sections here if it still fails.
 
 Do not try to work around mixed content by disabling browser security settings.
 

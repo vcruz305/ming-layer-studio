@@ -9,7 +9,7 @@ const PRESETS = ['logo', 'flat', 'pixel', 'detailed', 'photo'];
 // Layer types (decided from the demo art, see report): flat vector art, pixel art, text, photographic/gradient.
 function typeOf(demo, name) {
   if (demo === 'retro-scene') return 'pixel-art';
-  if (demo === 'character') return 'flat-vector';
+  if (demo === 'western-set') return 'photo-gradient'; // all seven layers are photographic / painted
   if (demo === 'product-ad') {
     if (/text/i.test(name)) return 'text';
     if (/accent/i.test(name)) return 'flat-vector';

@@ -22,7 +22,7 @@ Layered image editing is getting attention; this is an open, local-first option.
 
 Demo mode needs no setup. Open the app and choose a demo from the demo picker. The demo layers are
 precomputed and bundled with the app, so you can edit, vectorize and export them without a GPU or an
-endpoint. Details of the three demos are in [docs/demos.md](docs/demos.md).
+endpoint. Details of the three demos are in [docs/demos.md](docs/demos.md). The default demo is `western-set`, a photoreal staged scene.
 
 ![Welcome screen with the demo button, the connect button and the drop zone](docs/assets/screenshots/01-welcome.png)
 
@@ -43,7 +43,7 @@ endpoint. Details of the three demos are in [docs/demos.md](docs/demos.md).
 - **Vectorize:** trace any layer to SVG paths in a Web Worker with VTracer. Presets: logo, flat, pixel,
   detailed, photo.
 
-  ![Vectorize tab on the character demo: the Eyes layer traced, with raster and vector previews](docs/assets/screenshots/04-vectorize.png)
+  ![Vectorize tab, screenshot taken on the former character demo (no longer bundled): the Eyes layer traced, with raster and vector previews](docs/assets/screenshots/04-vectorize.png)
 
 - **Layered SVG export:** hybrid (recommended), raster or full-vector modes. See [docs/svg-export.md](docs/svg-export.md).
 
@@ -115,11 +115,13 @@ bf16, eager attention, seed 42. Text-to-image uses 12 steps and cfg 1.0. Decompo
 | Run | Resolution / bucket | Time | Source |
 | --- | --- | --- | --- |
 | Text-to-image, product-ad | 2432 x 1824 | **148.5 s** | [`public/demos/product-ad/manifest.json`](public/demos/product-ad/manifest.json) |
-| Text-to-image, character | 1664 x 2496 | **131.5 s** | [`public/demos/character/manifest.json`](public/demos/character/manifest.json) |
+| Text-to-image, western-set (default demo) | 2560 x 1440 | **113.7 s** | [`public/demos/western-set/manifest.json`](public/demos/western-set/manifest.json) |
+| Text-to-image, character (removed from the bundle) | 1664 x 2496 | **131.5 s** | [`demo-src/character/generation.job.json`](demo-src/character/generation.job.json) |
 | Text-to-image, retro-scene | 2560 x 1440 | **110.7 s** | [`public/demos/retro-scene/manifest.json`](public/demos/retro-scene/manifest.json) |
 | Decompose, product-ad (semantic, 6 layers) | bucket 1024, working 1152 x 864 | **764.1 s** | [`demo-src/product-ad/decomposition.run.json`](demo-src/product-ad/decomposition.run.json) |
 | Decompose, retro-scene (semantic, 6 layers) | bucket 1024, working 1280 x 720 | **669.7 s** | [`demo-src/retro-scene/decomposition.run.json`](demo-src/retro-scene/decomposition.run.json) |
-| Decompose, character (rig, 11 layers) | bucket 512, working 426 x 640 | **215.2 s** | [`demo-src/character/decomposition.run.json`](demo-src/character/decomposition.run.json) |
+| Decompose, western-set (semantic, 7 layers) | bucket 1024, working 1280 x 720 | **816.2 s** | [`demo-src/western-set/decomposition.run.json`](demo-src/western-set/decomposition.run.json) |
+| Decompose, character (rig, 11 layers; removed from the bundle) | bucket 512, working 426 x 640 | **215.2 s** | [`demo-src/character/decomposition.run.json`](demo-src/character/decomposition.run.json) |
 | Bridge, decompose `retro-scene/source.png` (5 layers, server time) | bucket 512 | **91.1 s** | [`docs/api.md`, Timings](docs/api.md#timings-single-run-each-the-first-call-after-a-model-load-is-included) |
 | Bridge, bounding-box decompose `product-ad` (2 boxes + background) | bucket 512 | **57.8 s** | [`docs/api.md`, Timings](docs/api.md#timings-single-run-each-the-first-call-after-a-model-load-is-included) |
 | Bridge, text-to-image 1024 x 1024 (`/v1/images/generations`) | 1024 | **23.9 s** | [`docs/api.md`, Timings](docs/api.md#timings-single-run-each-the-first-call-after-a-model-load-is-included) |
@@ -164,8 +166,10 @@ Sources: [`bench/results/export.md`](bench/results/export.md) and [`bench/result
 
 - **Timings are single runs** on one GPU class (the DGX Spark, GB10). The bridge numbers include the first call after
   a model load. They are not benchmarks, and other GPUs are untested.
-- **The character demo is decomposed at bucket 512** (working size 426 x 640). Its 1024-bucket run was stopped by the
-  Spark's 4 GiB memory guard after about 31 minutes, with no output. See [docs/demos.md](docs/demos.md).
+- **The default demo, `western-set`, has 7 layers, and the right-hand rock under the saddle is in the meadow layer.** Its
+  composite is not bundled, to stay under 6 MB. See [docs/demos.md](docs/demos.md).
+- **The former `character` demo was removed from the bundle** (after review, as stylised art). Its vectorize and export
+  benchmark results in `bench/results/` still describe it. They have not been re-run for `western-set`.
 - **Layers carry low-level alpha residue.** In the product-ad demo, every layer has alpha 1 to 15 over about 2 to 8% of
   its pixels, so the alpha bounding box is the full canvas. Layers are stored as returned, with no thresholding.
 - **Hidden pixels are model inferences.** The pixels behind occluded objects (for example the background behind the
@@ -200,7 +204,7 @@ Sources: [`bench/results/export.md`](bench/results/export.md) and [`bench/result
 The screenshot above (07) is the Chrome mobile viewport. Full table, the feature-by-feature record and how to add a
 result: [docs/browser-support.md](docs/browser-support.md).
 
-![Mobile viewport at 412 x 915: the Edit view of the character demo](docs/assets/screenshots/07-mobile-demo-edit.png)
+![Mobile viewport at 412 x 915: the Edit view of the former character demo (no longer bundled)](docs/assets/screenshots/07-mobile-demo-edit.png)
 
 ## Development
 

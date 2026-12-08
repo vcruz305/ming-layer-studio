@@ -1,0 +1,10 @@
+Decompose this image into 7 layers with the following specifications:
+
+Number of layers: 7
+Layer 1: Leather hat. The worn brown leather cowboy hat resting on top of the large left boulder; isolate only the hat on a transparent canvas, transparent elsewhere.
+Layer 2: Person in coat. The young person standing in the centre, full body facing the camera, in the long embroidered tan suede coat, dark shirt, dark trousers and brown leather boots; transparent elsewhere.
+Layer 3: Saddle on rock. The tan leather western saddle resting on a flat rock on the right; transparent elsewhere.
+Layer 4: Left boulders. The large weathered sandstone boulder on the left and the smaller rock beside it; transparent elsewhere.
+Layer 5: Meadow ground. The mossy green meadow floor with clusters of pink wildflowers across the lower part of the frame; transparent elsewhere.
+Layer 6: Rolling hills. The rolling green hills of the painted backdrop between the meadow and the sky; transparent elsewhere.
+Layer 7: Painted sky backdrop. The hand-painted canvas backdrop of the pink and blue sunset sky with visible fabric folds, filling the full canvas.

@@ -1,0 +1,16 @@
+{
+ "name": "d1_w2_C_s42",
+ "width": 2560,
+ "height": 1440,
+ "steps": 12,
+ "cfg": 1.0,
+ "seed": 42,
+ "prompt": "Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, natural soft light. In the background, a hand-painted canvas backdrop of a pink and blue sunset sky with visible fabric folds and brush texture, and rolling green hills beyond it. The meadow floor is mossy green grass with clusters of pink wildflowers. On the left, a large weathered sandstone boulder with a smaller rock lying beside it; resting on top of the large boulder is a worn brown leather cowboy hat, a separate object, fully visible with clear space around its brim. On the right, a tan leather western saddle rests on a flat rock. In the centre stands a young adult person, full body, facing the camera, wearing a long embroidered tan suede coat over a dark shirt, dark trousers and brown leather boots, arms clasped behind the back so that the hands are completely hidden behind the body; no hands, fingers or gloves are visible; the face is calm, natural and clearly rendered. Rich colour, high detail, realistic texture on suede, leather, stone and moss. 16:9 landscape composition. No text, no logos, no watermarks.",
+ "model": "inclusionAI/Ming-Image-0.2-Design",
+ "ok": true,
+ "outputs": [
+  "outputs/t2i/d1_w2_C_s42/image_00.png"
+ ],
+ "generate_s": 113.7,
+ "min_mem_available_gib": 48.5
+}

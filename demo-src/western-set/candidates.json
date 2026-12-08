@@ -1,0 +1,70 @@
+{
+ "chosen": {
+  "name": "d1_w2_C_s42",
+  "seed": 42,
+  "file": "prompt.txt"
+ },
+ "candidates": [
+  {
+   "round": 1,
+   "name": "d1_western_s42",
+   "seed": 42,
+   "prompt_variant": "A",
+   "generate_s": 113.4,
+   "min_mem_available_gib": 48.5,
+   "verdict": "Rejected. Strong composition and separate hat, but both bare hands are visible at the sleeve ends."
+  },
+  {
+   "round": 1,
+   "name": "d1_western_s7",
+   "seed": 7,
+   "prompt_variant": "A",
+   "generate_s": 111.3,
+   "min_mem_available_gib": 48.7,
+   "verdict": "Rejected. Black gloves visible on the person's hands."
+  },
+  {
+   "round": 1,
+   "name": "d1_western_s123",
+   "seed": 123,
+   "prompt_variant": "B",
+   "generate_s": 110.5,
+   "min_mem_available_gib": 48.7,
+   "verdict": "Rejected. Black gloves visible; a camera is visible at the left edge."
+  },
+  {
+   "round": 2,
+   "name": "d1_w2_C_s42",
+   "seed": 42,
+   "prompt_variant": "C (arms clasped behind the back)",
+   "generate_s": 113.7,
+   "min_mem_available_gib": 48.5,
+   "verdict": "CHOSEN. No hands, gloves or fingers visible. Clean face, hat a separate object on the left boulder, saddle on the right rock, painted folds in the backdrop."
+  },
+  {
+   "round": 2,
+   "name": "d1_w2_D_s42",
+   "seed": 42,
+   "prompt_variant": "D (hands in the coat pockets)",
+   "generate_s": 111.0,
+   "min_mem_available_gib": 48.7,
+   "verdict": "Rejected. Hands at the pocket openings are ambiguous on zoom; not clean enough for 'no hands'."
+  },
+  {
+   "round": 2,
+   "name": "d1_w2_C_s7",
+   "seed": 7,
+   "prompt_variant": "C (arms clasped behind the back)",
+   "generate_s": 111.2,
+   "min_mem_available_gib": 48.7,
+   "verdict": "Runner-up. Also no hands; similar scene; not chosen (seed 42 kept as the reference seed)."
+  }
+ ],
+ "prompts": {
+  "A": "Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, natural soft light. In the background, a hand-painted canvas backdrop of a pink and blue sunset sky with visible fabric folds and brush texture, and rolling green hills beyond it. The meadow floor is mossy green grass with clusters of pink wildflowers. On the left, a large weathered sandstone boulder with a smaller rock lying beside it; resting on top of the large boulder is a worn brown leather cowboy hat, a separate object, fully visible with clear space around its brim. On the right, a tan leather western saddle rests on a flat rock. In the centre stands a young adult person, full body, facing the camera, wearing a long embroidered tan suede coat over a dark shirt, dark trousers and brown leather boots. The long coat sleeves hang down over the wrists so no hands are visible; the face is calm, natural and clearly rendered. Rich colour, high detail, realistic texture on suede, leather, stone and moss. 16:9 landscape composition. No text, no logos, no watermarks.",
+  "B": "Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, soft natural light. Behind the scene, a hand-painted canvas backdrop shows a pink and blue sunset sky with visible fabric folds, with green rolling hills in the distance. The ground is a mossy meadow with pink wildflowers. Left foreground: a big sandstone boulder and a smaller rock beside it. A worn brown leather cowboy hat rests on top of the big boulder, as its own separate object, clearly visible and not touching anything else. Right side: a tan leather western saddle sits on a rock. Centre: a young person stands full body, facing the camera, in a long embroidered tan suede coat, dark shirt, boots. Sleeves cover the hands completely, no hands visible. Rich colour, high detail, realistic textures. 16:9 widescreen. No text, no logos, no watermarks.",
+  "C": "Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, natural soft light. In the background, a hand-painted canvas backdrop of a pink and blue sunset sky with visible fabric folds and brush texture, and rolling green hills beyond it. The meadow floor is mossy green grass with clusters of pink wildflowers. On the left, a large weathered sandstone boulder with a smaller rock lying beside it; resting on top of the large boulder is a worn brown leather cowboy hat, a separate object, fully visible with clear space around its brim. On the right, a tan leather western saddle rests on a flat rock. In the centre stands a young adult person, full body, facing the camera, wearing a long embroidered tan suede coat over a dark shirt, dark trousers and brown leather boots, arms clasped behind the back so that the hands are completely hidden behind the body; no hands, fingers or gloves are visible; the face is calm, natural and clearly rendered. Rich colour, high detail, realistic texture on suede, leather, stone and moss. 16:9 landscape composition. No text, no logos, no watermarks.",
+  "D": "Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, natural soft light. In the background, a hand-painted canvas backdrop of a pink and blue sunset sky with visible fabric folds and brush texture, and rolling green hills beyond it. The meadow floor is mossy green grass with clusters of pink wildflowers. On the left, a large weathered sandstone boulder with a smaller rock lying beside it; resting on top of the large boulder is a worn brown leather cowboy hat, a separate object, fully visible with clear space around its brim. On the right, a tan leather western saddle rests on a flat rock. In the centre stands a young adult person, full body, facing the camera, wearing a long embroidered tan suede coat over a dark shirt, dark trousers and brown leather boots; both hands are hidden out of view inside the coat's deep side pockets, with no hands, fingers or gloves visible; the face is calm, natural and clearly rendered. Rich colour, high detail, realistic texture on suede, leather, stone and moss. 16:9 landscape composition. No text, no logos, no watermarks."
+ },
+ "note": "Round-1 prompt A = seeds 42 and 7; prompt B = seed 123. Round 2 changes only the person sentence (C arms behind back; D hands in pockets) and keeps seed 42 for C and D so they compare directly with round 1."
+}

@@ -35,7 +35,7 @@ const oraRows = arch.ora.map((o) => ({ file: o.file.split('/').slice(-1)[0], byt
 
 const method = {
   build: 'vite build --config bench/vite.bench.config.mjs (production bundle of the real src/ modules)',
-  vectorizedLayers: 'flat-vector and text layers only (character: 11, product-ad: Accent shapes + Headline + Subline), each with the default preset chosen by bench/summarize-vectorize.mjs for its type; pixel-art and photo/gradient layers stay raster',
+  vectorizedLayers: 'flat-vector and text layers only (western-set: none, all photo-gradient; product-ad: Accent shapes + Headline + Subline), each with the default preset chosen by bench/summarize-vectorize.mjs for its type; pixel-art and photo/gradient layers stay raster',
   exports: 'exportSvg(doc, raster|hybrid|vector) validated by validateSvg(); exportZip(doc) with default modes; exportOra(doc); saveProject->loadProject',
   reference: 'exportFlattenedPng(doc) of the vectorized doc (as specified) and of the original un-vectorized demo (added to show the loss from tracing)',
   quality: 'PSNR (RGBA over alpha>0 pixels, cap 100 dB) and alpha IoU at threshold 128, as in the benchmark. Reopen: <img> = drawImage(svg) at doc size in a fresh page; inline = screenshot (transparent) of the SVG opened as the top-level document in a fresh page.',

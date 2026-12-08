@@ -14,7 +14,7 @@ const picks = JSON.parse(readFileSync(RES + 'vectorize.json', 'utf8')).defaultPi
 const pickFor = (type) => picks.find((p) => p.type === type)?.pick;
 const typeOf = (demo, name) => {
   if (demo === 'retro-scene') return 'pixel-art';
-  if (demo === 'character') return 'flat-vector';
+  if (demo === 'western-set') return 'photo-gradient'; // all seven layers are photographic / painted
   if (demo === 'product-ad') return /text/i.test(name) ? 'text' : /accent/i.test(name) ? 'flat-vector' : 'photo-gradient';
   throw new Error(demo);
 };

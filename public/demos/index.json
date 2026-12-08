@@ -1,6 +1,100 @@
 {
   "demos": [
     {
+      "id": "western-set",
+      "title": "Painted set (photoreal)",
+      "description": "Original photoreal staged scene: a hand-painted pink and blue sunset backdrop, rolling hills, a mossy meadow with wildflowers, a sandstone boulder with a separate leather hat, a saddle on a rock and a person in an embroidered suede coat, decomposed into 7 semantic layers.",
+      "width": 1280,
+      "height": 720,
+      "source": "source.png",
+      "thumbnail": "thumbnail.jpg",
+      "layers": [
+        {
+          "name": "Painted sky backdrop",
+          "file": "layers/01-painted-sky-backdrop.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Rolling hills",
+          "file": "layers/02-rolling-hills.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Meadow ground",
+          "file": "layers/03-meadow-ground.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Left boulders",
+          "file": "layers/04-left-boulders.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Saddle on rock",
+          "file": "layers/05-saddle-on-rock.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Person in coat",
+          "file": "layers/06-person-in-coat.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "name": "Leather hat",
+          "file": "layers/07-leather-hat.png",
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        }
+      ],
+      "generation": {
+        "model": "inclusionAI/Ming-Image-0.2-Design",
+        "prompt": "Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, natural soft light. In the background, a hand-painted canvas backdrop of a pink and blue sunset sky with visible fabric folds and brush texture, and rolling green hills beyond it. The meadow floor is mossy green grass with clusters of pink wildflowers. On the left, a large weathered sandstone boulder with a smaller rock lying beside it; resting on top of the large boulder is a worn brown leather cowboy hat, a separate object, fully visible with clear space around its brim. On the right, a tan leather western saddle rests on a flat rock. In the centre stands a young adult person, full body, facing the camera, wearing a long embroidered tan suede coat over a dark shirt, dark trousers and brown leather boots, arms clasped behind the back so that the hands are completely hidden behind the body; no hands, fingers or gloves are visible; the face is calm, natural and clearly rendered. Rich colour, high detail, realistic texture on suede, leather, stone and moss. 16:9 landscape composition. No text, no logos, no watermarks.",
+        "width": 2560,
+        "height": 1440,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 1.0,
+        "ms": 113700,
+        "precomputed": true
+      },
+      "decomposition": {
+        "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+        "runtime": "Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)",
+        "mode": "semantic",
+        "prompt": "Decompose this image into 7 layers with the following specifications:\n\nNumber of layers: 7\nLayer 1: Leather hat. The worn brown leather cowboy hat resting on top of the large left boulder; isolate only the hat on a transparent canvas, transparent elsewhere.\nLayer 2: Person in coat. The young person standing in the centre, full body facing the camera, in the long embroidered tan suede coat, dark shirt, dark trousers and brown leather boots; transparent elsewhere.\nLayer 3: Saddle on rock. The tan leather western saddle resting on a flat rock on the right; transparent elsewhere.\nLayer 4: Left boulders. The large weathered sandstone boulder on the left and the smaller rock beside it; transparent elsewhere.\nLayer 5: Meadow ground. The mossy green meadow floor with clusters of pink wildflowers across the lower part of the frame; transparent elsewhere.\nLayer 6: Rolling hills. The rolling green hills of the painted backdrop between the meadow and the sky; transparent elsewhere.\nLayer 7: Painted sky backdrop. The hand-painted canvas backdrop of the pink and blue sunset sky with visible fabric folds, filling the full canvas.\n",
+        "workingSize": [
+          1280,
+          720
+        ],
+        "ms": 816200,
+        "seed": 42,
+        "steps": 12,
+        "cfg": 2.0,
+        "bucket": 1024,
+        "precomputed": true
+      }
+    },
+    {
       "id": "product-ad",
       "title": "Product ad: wireless headphones",
       "description": "Original generated product advertisement (matte-teal headphones, headline and subline text, accent shapes, contact shadow) decomposed into 6 semantic layers.",
@@ -84,133 +178,6 @@
         "steps": 12,
         "cfg": 2.0,
         "bucket": 1024,
-        "precomputed": true
-      }
-    },
-    {
-      "id": "character",
-      "title": "Robot courier (character rig)",
-      "description": "Original stylized robot courier decomposed in character-rig mode into 11 body-part layers, with the background as the back-most layer.",
-      "width": 426,
-      "height": 640,
-      "source": "source.png",
-      "composite": "composite.png",
-      "thumbnail": "thumbnail.jpg",
-      "layers": [
-        {
-          "name": "Background",
-          "file": "layers/01-background.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Legs and Footwear (Both)",
-          "file": "layers/02-legs-and-footwear-both.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Bottomwear",
-          "file": "layers/03-bottomwear.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Arms and Hands",
-          "file": "layers/04-arms-and-hands.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Held Parcel Box",
-          "file": "layers/05-held-parcel-box.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Topwear",
-          "file": "layers/06-topwear.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Satchel Strap",
-          "file": "layers/07-satchel-strap.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Head (Source Base)",
-          "file": "layers/08-head-source-base.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Antenna",
-          "file": "layers/09-antenna.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Eyewear (Visor Band)",
-          "file": "layers/10-eyewear-visor-band.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        },
-        {
-          "name": "Eyes",
-          "file": "layers/11-eyes.png",
-          "x": 0,
-          "y": 0,
-          "w": 426,
-          "h": 640
-        }
-      ],
-      "generation": {
-        "model": "inclusionAI/Ming-Image-0.2-Design",
-        "prompt": "Original stylized full-body character illustration, flat vector style with clean dark outlines, portrait 2:3 composition, one character centred and standing in a neutral front-facing pose on a plain pale grey background. A cheerful round-headed robot courier: a rounded cream-white head with a teal visor band and two small cyan eyes, and a short orange antenna with a yellow ball on top. A compact teal torso with a yellow chest badge and a brown leather satchel strap crossing the chest. Two thin articulated cream arms with cyan hands, the right hand holding a small brown parcel box. A dark-blue waist with a yellow belt. Two sturdy dark-blue legs ending in rounded black boots. No text, no letters, no logos, no background scenery.",
-        "width": 1664,
-        "height": 2496,
-        "seed": 42,
-        "steps": 12,
-        "cfg": 1.0,
-        "ms": 131500,
-        "precomputed": true
-      },
-      "decomposition": {
-        "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
-        "runtime": "Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)",
-        "mode": "rig",
-        "prompt": "Decompose this image into 11 layers with the following specifications:\n\nNumber of layers: 11\nLayer 1: Eyes. Two small glowing cyan robot eyes set in the teal visor band on the upper face.\nLayer 2: Eyewear (Visor Band). Teal visor band across the upper face of the cream-white robot head.\nLayer 3: Antenna. Short orange antenna with a yellow ball on top, rising from the crown of the head.\nLayer 4: Head (Source Base). Rounded cream-white robot head with a dark outline, without the visor and eyes.\nLayer 5: Satchel Strap. Brown leather strap crossing the teal chest diagonally from the left shoulder to the right hip.\nLayer 6: Topwear. Compact teal robot torso with a yellow chest badge and a short neck joint to the head.\nLayer 7: Held Parcel Box. Small brown parcel box held in the robot's right hand, intact and separate from the hand.\nLayer 8: Arms and Hands. Two thin articulated cream arms with cyan hands hanging at the sides of the torso.\nLayer 9: Bottomwear. Dark-blue robot waist with a yellow belt around the hips.\nLayer 10: Legs and Footwear (Both). Two sturdy dark-blue legs ending in rounded black boots, standing side by side without overlapping.\nLayer 11: Background. Plain pale grey backdrop with no scenery, text, shadows or symbols.\n",
-        "workingSize": [
-          426,
-          640
-        ],
-        "ms": 215200,
-        "seed": 42,
-        "steps": 12,
-        "cfg": 2.0,
-        "bucket": 512,
         "precomputed": true
       }
     },

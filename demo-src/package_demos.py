@@ -32,15 +32,19 @@ GEN_MODEL = 'inclusionAI/Ming-Image-0.2-Design'
 DEC_MODEL = 'inclusionAI/Ming-Image-0.2-Design-Layer'
 RUNTIME = 'Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)'
 
+# Order = index.json order. western-set is the default showcase (first).
+# The 'character' demo was removed from the bundle (rejected as stylized); its source record stays in demo-src/character.
 DEMOS = [
+    dict(id='western-set', design='d1_western_c42', rid='layer_d1_western_set', mode='semantic',
+         bundle_composite=False,  # 6 MB budget; composite.png stays in demo-src/western-set/
+         title='Painted set (photoreal)',
+         description='Original photoreal staged scene: a hand-painted pink and blue sunset backdrop, rolling hills, '
+                     'a mossy meadow with wildflowers, a sandstone boulder with a separate leather hat, a saddle on a rock '
+                     'and a person in an embroidered suede coat, decomposed into 7 semantic layers.'),
     dict(id='product-ad', design='mls_product_ad', rid='layer_mls_product_ad', mode='semantic',
          title='Product ad: wireless headphones',
          description='Original generated product advertisement (matte-teal headphones, headline and subline text, '
                      'accent shapes, contact shadow) decomposed into 6 semantic layers.'),
-    dict(id='character', design='mls_character', rid='layer_mls_character_r512', mode='rig',
-         title='Robot courier (character rig)',
-         description='Original stylized robot courier decomposed in character-rig mode into 11 body-part layers, '
-                     'with the background as the back-most layer.'),
     dict(id='retro-scene', design='mls_retro_scene', rid='layer_mls_retro_scene', mode='semantic',
          title='Retro pixel-art side-scroller',
          description='Original 16-bit pixel-art side-scroller scene decomposed into 6 semantic layers: background, '
@@ -99,7 +103,12 @@ def package(d):
         src_img = src_img.convert('RGB')
     source = src_img.resize((W, H), Image.LANCZOS)
     source.save(dest / 'source.png', optimize=True)
-    composite.save(dest / 'composite.png', optimize=True)
+    # composite is optional in DemoManifest. Demos with bundle_composite=False keep it in demo-src only,
+    # to stay under the 6 MB bundle budget (lossless PNG only; no quantising).
+    if d.get('bundle_composite', True):
+        composite.save(dest / 'composite.png', optimize=True)
+    else:
+        composite.save(SRC / sid / 'composite.png', optimize=True)
     th_h = round(H * 640 / W)
     source.convert('RGB').resize((640, th_h), Image.LANCZOS).save(dest / 'thumbnail.jpg', quality=88, optimize=True)
 
@@ -130,7 +139,8 @@ def package(d):
     # alpha-composite of all layers vs the model's own composite (recomposition fidelity, not a quality claim)
     manifest = {
         'id': sid, 'title': d['title'], 'description': d['description'], 'width': W, 'height': H,
-        'source': 'source.png', 'composite': 'composite.png', 'thumbnail': 'thumbnail.jpg',
+        **({'composite': 'composite.png'} if d.get('bundle_composite', True) else {}),
+        'source': 'source.png', 'thumbnail': 'thumbnail.jpg',
         'layers': layers,
         'generation': {'model': GEN_MODEL, 'prompt': job['prompt'], 'width': gen_w, 'height': gen_h,
                        'seed': job['seed'], 'steps': job['steps'], 'cfg': job['cfg'],

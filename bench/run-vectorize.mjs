@@ -17,8 +17,8 @@ try {
   const ua = await page.evaluate(() => navigator.userAgent);
   const demos = await page.evaluate(() => window.__bench.demos());
   const presets = await page.evaluate(() => window.__bench.presets());
-  const cold = await page.evaluate(() => window.__bench.coldTrace('character', 0, 'logo'));
-  const cold2 = await page.evaluate(() => window.__bench.coldTrace('character', 0, 'logo'));
+  const cold = await page.evaluate(() => window.__bench.coldTrace('western-set', 0, 'logo'));
+  const cold2 = await page.evaluate(() => window.__bench.coldTrace('western-set', 0, 'logo'));
   writeFileSync(OUT + 'vectorize.env.json', JSON.stringify({ userAgent: ua, reps: REPS, coldFirstCall: cold, secondCall: cold2, presets, demos: demos.map((d) => ({ id: d.id, w: d.w, h: d.h, layers: d.layers.length })) }, null, 2) + '\n');
   let n = 0;
   for (const d of demos) {

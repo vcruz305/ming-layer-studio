@@ -1,0 +1,94 @@
+{
+  "id": "western-set",
+  "title": "Painted set (photoreal)",
+  "description": "Original photoreal staged scene: a hand-painted pink and blue sunset backdrop, rolling hills, a mossy meadow with wildflowers, a sandstone boulder with a separate leather hat, a saddle on a rock and a person in an embroidered suede coat, decomposed into 7 semantic layers.",
+  "width": 1280,
+  "height": 720,
+  "source": "source.png",
+  "thumbnail": "thumbnail.jpg",
+  "layers": [
+    {
+      "name": "Painted sky backdrop",
+      "file": "layers/01-painted-sky-backdrop.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Rolling hills",
+      "file": "layers/02-rolling-hills.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Meadow ground",
+      "file": "layers/03-meadow-ground.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Left boulders",
+      "file": "layers/04-left-boulders.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Saddle on rock",
+      "file": "layers/05-saddle-on-rock.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Person in coat",
+      "file": "layers/06-person-in-coat.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "name": "Leather hat",
+      "file": "layers/07-leather-hat.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    }
+  ],
+  "generation": {
+    "model": "inclusionAI/Ming-Image-0.2-Design",
+    "prompt": "Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, natural soft light. In the background, a hand-painted canvas backdrop of a pink and blue sunset sky with visible fabric folds and brush texture, and rolling green hills beyond it. The meadow floor is mossy green grass with clusters of pink wildflowers. On the left, a large weathered sandstone boulder with a smaller rock lying beside it; resting on top of the large boulder is a worn brown leather cowboy hat, a separate object, fully visible with clear space around its brim. On the right, a tan leather western saddle rests on a flat rock. In the centre stands a young adult person, full body, facing the camera, wearing a long embroidered tan suede coat over a dark shirt, dark trousers and brown leather boots, arms clasped behind the back so that the hands are completely hidden behind the body; no hands, fingers or gloves are visible; the face is calm, natural and clearly rendered. Rich colour, high detail, realistic texture on suede, leather, stone and moss. 16:9 landscape composition. No text, no logos, no watermarks.",
+    "width": 2560,
+    "height": 1440,
+    "seed": 42,
+    "steps": 12,
+    "cfg": 1.0,
+    "ms": 113700,
+    "precomputed": true
+  },
+  "decomposition": {
+    "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+    "runtime": "Ming-Image infer.py (bf16, eager attention) via resident serve_layer.py on NVIDIA DGX Spark (GB10)",
+    "mode": "semantic",
+    "prompt": "Decompose this image into 7 layers with the following specifications:\n\nNumber of layers: 7\nLayer 1: Leather hat. The worn brown leather cowboy hat resting on top of the large left boulder; isolate only the hat on a transparent canvas, transparent elsewhere.\nLayer 2: Person in coat. The young person standing in the centre, full body facing the camera, in the long embroidered tan suede coat, dark shirt, dark trousers and brown leather boots; transparent elsewhere.\nLayer 3: Saddle on rock. The tan leather western saddle resting on a flat rock on the right; transparent elsewhere.\nLayer 4: Left boulders. The large weathered sandstone boulder on the left and the smaller rock beside it; transparent elsewhere.\nLayer 5: Meadow ground. The mossy green meadow floor with clusters of pink wildflowers across the lower part of the frame; transparent elsewhere.\nLayer 6: Rolling hills. The rolling green hills of the painted backdrop between the meadow and the sky; transparent elsewhere.\nLayer 7: Painted sky backdrop. The hand-painted canvas backdrop of the pink and blue sunset sky with visible fabric folds, filling the full canvas.\n",
+    "workingSize": [
+      1280,
+      720
+    ],
+    "ms": 816200,
+    "seed": 42,
+    "steps": 12,
+    "cfg": 2.0,
+    "bucket": 1024,
+    "precomputed": true
+  }
+}

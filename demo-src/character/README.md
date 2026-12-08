@@ -1,5 +1,8 @@
 # demo-src/character
 
+> **Not bundled (removed).** This robot courier was rejected as stylised and is no longer in `public/demos/`
+> or `index.json`. The record below is kept as historical source. The default showcase is now `western-set`.
+
 Original stylized robot courier (cream head with teal visor, orange antenna, teal torso with satchel strap, parcel box, dark-blue legs and boots). No third-party artwork.
 
 **Generated locally** on an NVIDIA DGX Spark (GB10, 121.7 GiB unified memory), `Ming-Image-0.2-Design` (rev `3538f4c3…`) and `Ming-Image-0.2-Design-Layer` (rev `8cee63bf…`), bf16, eager attention.

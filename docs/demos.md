@@ -1,34 +1,37 @@
 # Bundled demos
 
-Three precomputed demos ship with the app under `public/demos/`. Choose one from the demo picker
-(**Try Demo**). Nothing is generated live: the layers, composite and thumbnails are already in the
-bundle, so you can edit, vectorize and export without a GPU or an endpoint.
+Three precomputed demos ship with the app under `public/demos/`. The first one, `western-set`, is the
+default showcase and is listed first in the demo picker (**Try Demo**). Nothing is generated live: the layers,
+source and thumbnails are already in the bundle, so you can edit, vectorize and export without a GPU or an
+endpoint.
 
 The demos are original artwork made for this project. Each was generated on a local NVIDIA DGX Spark
 (GB10) with the two Ming-Image 0.2 models in bf16 with eager attention. The provenance, run records
 and the packaging script are in [`demo-src/`](../demo-src/README.md).
 
-Every demo uses seed 42. Measured times are from the Spark's own run records: single runs, one per
-job, not averages. The timings are for context and are not benchmarks.
+Every demo uses seed 42 for the final layers. Measured times are from the Spark's own run records: single runs,
+one per job, not averages. The timings are for context and are not benchmarks.
+
+The former `character` demo (a stylised robot courier) was removed from the bundle after review. Its source
+record is kept in [`demo-src/character/`](../demo-src/character/README.md).
 
 ## Summary
 
 | Demo (`public/demos/<id>`) | Layers (back to front) | Document | Decomposition | Source image |
 | --- | --- | --- | --- | --- |
+| `western-set` (default) | 7, semantic | 1280 x 720 | bucket 1024, working 1280 x 720 | 2560 x 1440, downscaled |
 | `product-ad` | 6, semantic | 1152 x 864 | bucket 1024, working 1152 x 864 | 2432 x 1824, downscaled |
-| `character` | 11, rig | 426 x 640 | bucket 512, working 426 x 640 | 1664 x 2496, downscaled |
 | `retro-scene` | 6, semantic | 1280 x 720 | bucket 1024, working 1280 x 720 | 2560 x 1440, downscaled |
 
-"Semantic" means the layer prompt names each layer. "Rig" is the character-rigging layout (body parts
-in occlusion order, background last). The layer prompts were written by hand; the PE rewriter was not
-used (see [`demo-src/character/README.md`](../demo-src/character/README.md)).
+"Semantic" means the layer prompt names each layer. The layer prompts were written by hand from the
+composition; the PE rewriter was not used.
 
 ## Settings
 
 | Run | Steps | cfg | Seed | Resolution | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Text-to-image (`inclusionAI/Ming-Image-0.2-Design`) | 12 | 1.0 | 42 | see each demo | `generate_s` from `generation.job.json` |
-| Layer decomposition (`inclusionAI/Ming-Image-0.2-Design-Layer`) | 12 | 2.0 | 42 | bucket 512 or 1024 | `decomposition.run.json` |
+| Text-to-image (`inclusionAI/Ming-Image-0.2-Design`) | 12 | 1.0 | 42 (`western-set`: 42 for the chosen candidate) | see each demo | `generate_s` from `generation.job.json` |
+| Layer decomposition (`inclusionAI/Ming-Image-0.2-Design-Layer`) | 12 | 2.0 | 42 | bucket 1024 | `decomposition.run.json` |
 
 Model revisions: Design `3538f4c311cf8f5256d631ddb7f47793f741aa2e`, Design-Layer
 `8cee63bf56703672f8a3a3b0a92fb34b9424d1ec`, Ming-Image code `041945f5c36d20cbf0fc6debc0a810a747e19644`
@@ -43,18 +46,81 @@ and `generate_s` in `demo-src/<id>/*.json`. The memory columns come from the dec
 
 | Demo | Text-to-image | Decomposition | Min MemAvailable (decompose) | CUDA peak allocated (decompose) |
 | --- | --- | --- | --- | --- |
+| `western-set` | 2560 x 1440: **113.7 s** (min 48.5 GiB; chosen candidate, seed 42) | bucket 1024, 7 layers: **816.2 s** | 28.11 GiB | 75.61 GiB (reserved 87.29 GiB) |
 | `product-ad` | 2432 x 1824: **148.5 s** (min 44.2 GiB during generation) | bucket 1024, 6 layers: **764.1 s** | 29.87 GiB | 74.01 GiB (reserved 85.55 GiB) |
-| `character` | 1664 x 2496: **131.5 s** (min 44.6 GiB) | bucket 512, 11 layers: **215.2 s** | 49.46 GiB | 59.12 GiB (reserved 66.16 GiB) |
 | `retro-scene` | 2560 x 1440: **110.7 s** (min 44.6 GiB) | bucket 1024, 6 layers: **669.7 s** | 32.6 GiB | 71.97 GiB (reserved 82.85 GiB) |
 
-Model load times: Design 290.4 s ([`demo-src/README.md`](../demo-src/README.md)); Layer 196.1 s (product-ad
-server start) and 224.7 s (retro-scene server start), from the `LOADED` log lines in
-[`demo-src/character/aborted-1024-run.log`](../demo-src/character/aborted-1024-run.log).
+Model load times: Design 271.8 s (`western-set` round 1) and 300.3 s (round 2), 290.4 s for the earlier demos
+([`demo-src/README.md`](../demo-src/README.md)). Layer 208.4 s (`western-set`), 196.1 s (product-ad server start)
+and 224.7 s (retro-scene server start), from the `LOADED` log lines of each run.
 
 The bridge timings from `docs/api.md` (same Spark, bridge run, different session) are listed in the
 [README](../README.md#measured) and in [`docs/api.md`](api.md#verified-against-the-real-model).
 
 ## Demo details
+
+### western-set: painted set (photoreal)
+
+Original photoreal staged scene, the default showcase: a hand-painted canvas backdrop of a pink and blue
+sunset sky with visible fabric folds, rolling green hills, a mossy meadow with pink wildflowers, a large
+sandstone boulder with a smaller rock beside it, a worn leather cowboy hat resting on the boulder, a tan
+leather western saddle on a rock on the right, and a young person in a long embroidered suede coat in the centre.
+
+- Layers (back to front): Painted sky backdrop, Rolling hills, Meadow ground, Left boulders, Saddle on rock,
+  Person in coat, Leather hat. The hat is its own layer, so it can be lifted out.
+- Chosen candidate: seed 42, prompt variant C (arms clasped behind the back, so no hands are visible).
+  Six candidates were generated in two rounds; the rejects and the reasons are in
+  [`demo-src/western-set/candidates.json`](../demo-src/western-set/candidates.json).
+- The `composite.png` (the model's own 1280 x 720 reconstruction) is **not bundled**. It is kept in
+  `demo-src/western-set/composite.png`. Leaving it out keeps the bundle under 6 MB with lossless PNGs only.
+  `composite` is optional in the manifest, so the app loads the demo without it.
+- Alpha-composited layers against the model composite: 27.5 dB PSNR. This is lower than the other two demos
+  (34.7 and 38.0 dB), and I did not investigate the cause.
+
+Known quirks (`demo-src/western-set/README.md`):
+
+- The **right-hand rock under the saddle** was assigned to **Meadow ground**, not to the saddle. The saddle layer
+  holds only the saddle, so lifting it leaves the rock behind.
+- The **Painted sky backdrop** holds an opaque pale-grey fill below the hill line, which the model inferred behind
+  the hills and meadow. It never shows in the layered view, because the hills and meadow cover it.
+- Every layer's alpha has low-level residue across the full canvas (alpha 1 to 127 over about 2 to 7% of the
+  pixels), so every alpha bounding box is the full canvas. Layers are stored as returned, with no thresholding.
+- Hidden pixels behind the person, the boulders and the saddle are model inferences, not photographs.
+
+<details>
+<summary>Text-to-image prompt (verbatim, <code>demo-src/western-set/prompt.txt</code>)</summary>
+
+```text
+Photorealistic cinematic photograph of an outdoor theatrical film set at golden hour, shot on a full-frame camera with a 35 mm lens, natural soft light. In the background, a hand-painted canvas backdrop of a pink and blue sunset sky with visible fabric folds and brush texture, and rolling green hills beyond it. The meadow floor is mossy green grass with clusters of pink wildflowers. On the left, a large weathered sandstone boulder with a smaller rock lying beside it; resting on top of the large boulder is a worn brown leather cowboy hat, a separate object, fully visible with clear space around its brim. On the right, a tan leather western saddle rests on a flat rock. In the centre stands a young adult person, full body, facing the camera, wearing a long embroidered tan suede coat over a dark shirt, dark trousers and brown leather boots, arms clasped behind the back so that the hands are completely hidden behind the body; no hands, fingers or gloves are visible; the face is calm, natural and clearly rendered. Rich colour, high detail, realistic texture on suede, leather, stone and moss. 16:9 landscape composition. No text, no logos, no watermarks.
+```
+
+</details>
+
+<details>
+<summary>Layer prompt (verbatim, <code>demo-src/western-set/layer_prompt.txt</code>)</summary>
+
+```text
+Decompose this image into 7 layers with the following specifications:
+
+Number of layers: 7
+Layer 1: Leather hat. The worn brown leather cowboy hat resting on top of the large left boulder; isolate only the hat on a transparent canvas, transparent elsewhere.
+Layer 2: Person in coat. The young person standing in the centre, full body facing the camera, in the long embroidered tan suede coat, dark shirt, dark trousers and brown leather boots; transparent elsewhere.
+Layer 3: Saddle on rock. The tan leather western saddle resting on a flat rock on the right; transparent elsewhere.
+Layer 4: Left boulders. The large weathered sandstone boulder on the left and the smaller rock beside it; transparent elsewhere.
+Layer 5: Meadow ground. The mossy green meadow floor with clusters of pink wildflowers across the lower part of the frame; transparent elsewhere.
+Layer 6: Rolling hills. The rolling green hills of the painted backdrop between the meadow and the sky; transparent elsewhere.
+Layer 7: Painted sky backdrop. The hand-painted canvas backdrop of the pink and blue sunset sky with visible fabric folds, filling the full canvas.
+```
+
+</details>
+
+### character: no longer bundled
+
+The robot courier (11 body-part layers, bucket 512) was removed from `public/demos/` and from
+`index.json` after review. It was rejected as stylised. The source record stays in
+[`demo-src/character/`](../demo-src/character/README.md), including its aborted 1024-bucket log. Its
+vectorize and export benchmark numbers in `bench/results/` were measured on this demo and are not
+regenerated for the new set.
 
 ### product-ad: wireless headphones
 
@@ -96,59 +162,6 @@ Layer 3: Product. The sleek matte-teal wireless over-ear headphones floating cen
 Layer 4: Contact shadow. A soft dark translucent teal elliptical shadow on the ground directly beneath the headphones; transparent elsewhere.
 Layer 5: Accent shapes. A large translucent coral circle at the upper right behind the headphones, a thin amber ring at the lower left, and a pale mint triangle near the bottom centre; transparent elsewhere.
 Layer 6: Background. Smooth teal-to-deep-blue gradient stage filling the full canvas with soft studio lighting from the upper left.
-```
-
-</details>
-
-### character: robot courier (character rig)
-
-Original stylized robot courier: cream head with a teal visor, orange antenna, teal torso with a satchel
-strap, a parcel box, dark-blue legs and black boots.
-
-- Layers (back to front): Background, Legs and Footwear (Both), Bottomwear, Arms and Hands, Held Parcel
-  Box, Topwear, Satchel Strap, Head (Source Base), Antenna, Eyewear (Visor Band), Eyes.
-- Decomposed at bucket **512**, not 1024. A 1024-bucket run with 11 layers was stopped by the Spark's
-  4 GiB MemAvailable guard at about 31 minutes, with no output (`demo-src/character/aborted-1024-run.log`).
-  The working size is therefore 426 x 640, which is lower resolution than the other two demos.
-- Alpha-composited layers against the model composite: 36.3 dB PSNR.
-
-Known quirks (`demo-src/character/README.md`):
-
-- The viewer-left arm stops at its wrist cuff. Its gripping hand is in the **Held Parcel Box** layer, so
-  ownership is split and there are no duplicate pixels. The viewer-right arm includes its hand.
-- The smile sits inside the **Eyewear (Visor Band)** layer. The model made no separate Mouth layer.
-- **Eyes** are only the two cyan glows, with no sclera or outline.
-- The background is pale grey with faint model-inferred texture.
-- Hidden pixels behind overlapping parts (the head behind the visor, the torso behind the arms) are
-  model inferences.
-
-<details>
-<summary>Text-to-image prompt (verbatim, <code>demo-src/character/prompt.txt</code>)</summary>
-
-```text
-Original stylized full-body character illustration, flat vector style with clean dark outlines, portrait 2:3 composition, one character centred and standing in a neutral front-facing pose on a plain pale grey background. A cheerful round-headed robot courier: a rounded cream-white head with a teal visor band and two small cyan eyes, and a short orange antenna with a yellow ball on top. A compact teal torso with a yellow chest badge and a brown leather satchel strap crossing the chest. Two thin articulated cream arms with cyan hands, the right hand holding a small brown parcel box. A dark-blue waist with a yellow belt. Two sturdy dark-blue legs ending in rounded black boots. No text, no letters, no logos, no background scenery.
-```
-
-</details>
-
-<details>
-<summary>Layer prompt (verbatim, <code>demo-src/character/layer_prompt.txt</code>)</summary>
-
-```text
-Decompose this image into 11 layers with the following specifications:
-
-Number of layers: 11
-Layer 1: Eyes. Two small glowing cyan robot eyes set in the teal visor band on the upper face.
-Layer 2: Eyewear (Visor Band). Teal visor band across the upper face of the cream-white robot head.
-Layer 3: Antenna. Short orange antenna with a yellow ball on top, rising from the crown of the head.
-Layer 4: Head (Source Base). Rounded cream-white robot head with a dark outline, without the visor and eyes.
-Layer 5: Satchel Strap. Brown leather strap crossing the teal chest diagonally from the left shoulder to the right hip.
-Layer 6: Topwear. Compact teal robot torso with a yellow chest badge and a short neck joint to the head.
-Layer 7: Held Parcel Box. Small brown parcel box held in the robot's right hand, intact and separate from the hand.
-Layer 8: Arms and Hands. Two thin articulated cream arms with cyan hands hanging at the sides of the torso.
-Layer 9: Bottomwear. Dark-blue robot waist with a yellow belt around the hips.
-Layer 10: Legs and Footwear (Both). Two sturdy dark-blue legs ending in rounded black boots, standing side by side without overlapping.
-Layer 11: Background. Plain pale grey backdrop with no scenery, text, shadows or symbols.
 ```
 
 </details>

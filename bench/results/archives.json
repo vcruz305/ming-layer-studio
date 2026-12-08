@@ -1,0 +1,638 @@
+{
+  "svg": [
+    {
+      "label": "character/export-hybrid.svg",
+      "mode": "hybrid",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 11,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Legs and Footwear (Both)",
+        "Bottomwear",
+        "Arms and Hands",
+        "Held Parcel Box",
+        "Topwear",
+        "Satchel Strap",
+        "Head (Source Base)",
+        "Antenna",
+        "Eyewear (Visor Band)",
+        "Eyes"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "path",
+        "svg"
+      ],
+      "imageElements": 0,
+      "dataUris": 0,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 127098
+    },
+    {
+      "label": "character/export-raster.svg",
+      "mode": "raster",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 11,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Legs and Footwear (Both)",
+        "Bottomwear",
+        "Arms and Hands",
+        "Held Parcel Box",
+        "Topwear",
+        "Satchel Strap",
+        "Head (Source Base)",
+        "Antenna",
+        "Eyewear (Visor Band)",
+        "Eyes"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "image",
+        "svg"
+      ],
+      "imageElements": 11,
+      "dataUris": 11,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 656248
+    },
+    {
+      "label": "character/export-vector.svg",
+      "mode": "vector",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 11,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Legs and Footwear (Both)",
+        "Bottomwear",
+        "Arms and Hands",
+        "Held Parcel Box",
+        "Topwear",
+        "Satchel Strap",
+        "Head (Source Base)",
+        "Antenna",
+        "Eyewear (Visor Band)",
+        "Eyes"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "path",
+        "svg"
+      ],
+      "imageElements": 0,
+      "dataUris": 0,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 127063
+    },
+    {
+      "label": "product-ad/export-hybrid.svg",
+      "mode": "hybrid",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 6,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Accent shapes",
+        "Contact shadow",
+        "Product",
+        "Headline text",
+        "Subline text"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "image",
+        "path",
+        "svg"
+      ],
+      "imageElements": 3,
+      "dataUris": 3,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 1856721
+    },
+    {
+      "label": "product-ad/export-raster.svg",
+      "mode": "raster",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 6,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Accent shapes",
+        "Contact shadow",
+        "Product",
+        "Headline text",
+        "Subline text"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "image",
+        "svg"
+      ],
+      "imageElements": 6,
+      "dataUris": 6,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 3281909
+    },
+    {
+      "label": "product-ad/export-vector.svg",
+      "mode": "vector",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 6,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Accent shapes",
+        "Contact shadow",
+        "Product",
+        "Headline text",
+        "Subline text"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "path",
+        "svg"
+      ],
+      "imageElements": 0,
+      "dataUris": 0,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 814006
+    },
+    {
+      "label": "retro-scene/export-hybrid.svg",
+      "mode": "hybrid",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 6,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Far",
+        "Midground",
+        "Terrain",
+        "Actors",
+        "Foreground"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "image",
+        "svg"
+      ],
+      "imageElements": 6,
+      "dataUris": 6,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 3189136
+    },
+    {
+      "label": "retro-scene/export-raster.svg",
+      "mode": "raster",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 6,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Far",
+        "Midground",
+        "Terrain",
+        "Actors",
+        "Foreground"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "image",
+        "svg"
+      ],
+      "imageElements": 6,
+      "dataUris": 6,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 3189113
+    },
+    {
+      "label": "retro-scene/export-vector.svg",
+      "mode": "vector",
+      "problems": [],
+      "rootNamespaces": {
+        "xlink": "http://www.w3.org/1999/xlink",
+        "inkscape": "http://www.inkscape.org/namespaces/inkscape"
+      },
+      "layerGroups": 6,
+      "layerGroupsMissingInkscapeLayerAttrs": 0,
+      "layerLabels": [
+        "Background",
+        "Far",
+        "Midground",
+        "Terrain",
+        "Actors",
+        "Foreground"
+      ],
+      "duplicateIds": 0,
+      "elements": [
+        "desc",
+        "g",
+        "path",
+        "svg"
+      ],
+      "imageElements": 0,
+      "dataUris": 0,
+      "dataUriNotPng": 0,
+      "leaks": [],
+      "bytes": 1419776
+    }
+  ],
+  "zip": [
+    {
+      "file": "/root/work/ming-layer-studio/bench/examples/character/character.zip",
+      "bytes": 1675751,
+      "problems": [],
+      "entries": 29,
+      "svgEntries": [
+        "export-hybrid.svg",
+        "export-raster.svg",
+        "export-vector.svg",
+        "vectors/01-background.svg",
+        "vectors/02-legs-and-footwear-both.svg",
+        "vectors/03-bottomwear.svg",
+        "vectors/04-arms-and-hands.svg",
+        "vectors/05-held-parcel-box.svg",
+        "vectors/06-topwear.svg",
+        "vectors/07-satchel-strap.svg",
+        "vectors/08-head-source-base.svg",
+        "vectors/09-antenna.svg",
+        "vectors/10-eyewear-visor-band.svg",
+        "vectors/11-eyes.svg"
+      ],
+      "hasManifest": true,
+      "hasFlattened": true,
+      "manifestKeys": [
+        "app",
+        "createdAt",
+        "decomposition",
+        "doc",
+        "generation",
+        "layers",
+        "version"
+      ],
+      "svgChecks": [
+        {
+          "label": "vectors/01-background.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/02-legs-and-footwear-both.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/03-bottomwear.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/04-arms-and-hands.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/05-held-parcel-box.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/06-topwear.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/07-satchel-strap.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/08-head-source-base.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/09-antenna.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/10-eyewear-visor-band.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/11-eyes.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "export-hybrid.svg",
+          "problems": [],
+          "layerGroups": 11,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "export-raster.svg",
+          "problems": [],
+          "layerGroups": 11,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 11,
+          "dataUris": 11
+        },
+        {
+          "label": "export-vector.svg",
+          "problems": [],
+          "layerGroups": 11,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        }
+      ],
+      "shipped": true
+    },
+    {
+      "file": "/root/.hermes/cache/scratch/b4/skipped/product-ad.zip",
+      "bytes": 9310630,
+      "problems": [],
+      "entries": 15,
+      "svgEntries": [
+        "export-hybrid.svg",
+        "export-raster.svg",
+        "vectors/02-accent-shapes.svg",
+        "vectors/05-headline-text.svg",
+        "vectors/06-subline-text.svg"
+      ],
+      "hasManifest": true,
+      "hasFlattened": true,
+      "manifestKeys": [
+        "app",
+        "createdAt",
+        "decomposition",
+        "doc",
+        "generation",
+        "layers",
+        "version"
+      ],
+      "svgChecks": [
+        {
+          "label": "vectors/02-accent-shapes.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/05-headline-text.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "vectors/06-subline-text.svg",
+          "problems": [],
+          "layerGroups": 0,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 0,
+          "dataUris": 0
+        },
+        {
+          "label": "export-hybrid.svg",
+          "problems": [],
+          "layerGroups": 6,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 3,
+          "dataUris": 3
+        },
+        {
+          "label": "export-raster.svg",
+          "problems": [],
+          "layerGroups": 6,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 6,
+          "dataUris": 6
+        }
+      ],
+      "shipped": false
+    },
+    {
+      "file": "/root/.hermes/cache/scratch/b4/skipped/retro-scene.zip",
+      "bytes": 10256029,
+      "problems": [],
+      "entries": 12,
+      "svgEntries": [
+        "export-hybrid.svg",
+        "export-raster.svg"
+      ],
+      "hasManifest": true,
+      "hasFlattened": true,
+      "manifestKeys": [
+        "app",
+        "createdAt",
+        "decomposition",
+        "doc",
+        "generation",
+        "layers",
+        "version"
+      ],
+      "svgChecks": [
+        {
+          "label": "export-hybrid.svg",
+          "problems": [],
+          "layerGroups": 6,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 6,
+          "dataUris": 6
+        },
+        {
+          "label": "export-raster.svg",
+          "problems": [],
+          "layerGroups": 6,
+          "layerGroupsMissingInkscapeLayerAttrs": 0,
+          "imageElements": 6,
+          "dataUris": 6
+        }
+      ],
+      "shipped": false
+    }
+  ],
+  "ora": [
+    {
+      "file": "/root/work/ming-layer-studio/bench/examples/character/character.ora",
+      "bytes": 260799,
+      "problems": [],
+      "firstEntry": "mimetype",
+      "firstEntryStored": true,
+      "mimetype": "image/openraster",
+      "stackLayersTopFirst": [
+        "Eyes",
+        "Eyewear (Visor Band)",
+        "Antenna",
+        "Head (Source Base)",
+        "Satchel Strap",
+        "Topwear",
+        "Held Parcel Box",
+        "Arms and Hands",
+        "Bottomwear",
+        "Legs and Footwear (Both)",
+        "Background"
+      ],
+      "stackSrcExist": true,
+      "w": "426",
+      "h": "640",
+      "layerVisibility": [
+        "visible"
+      ],
+      "hasMergedimage": true,
+      "hasThumbnail": true,
+      "entries": 15
+    },
+    {
+      "file": "/root/work/ming-layer-studio/bench/examples/product-ad/product-ad.ora",
+      "bytes": 2767310,
+      "problems": [],
+      "firstEntry": "mimetype",
+      "firstEntryStored": true,
+      "mimetype": "image/openraster",
+      "stackLayersTopFirst": [
+        "Subline text",
+        "Headline text",
+        "Product",
+        "Contact shadow",
+        "Accent shapes",
+        "Background"
+      ],
+      "stackSrcExist": true,
+      "w": "1152",
+      "h": "864",
+      "layerVisibility": [
+        "visible"
+      ],
+      "hasMergedimage": true,
+      "hasThumbnail": true,
+      "entries": 10
+    },
+    {
+      "file": "/root/work/ming-layer-studio/bench/examples/retro-scene/retro-scene.ora",
+      "bytes": 3834900,
+      "problems": [],
+      "firstEntry": "mimetype",
+      "firstEntryStored": true,
+      "mimetype": "image/openraster",
+      "stackLayersTopFirst": [
+        "Foreground",
+        "Actors",
+        "Terrain",
+        "Midground",
+        "Far",
+        "Background"
+      ],
+      "stackSrcExist": true,
+      "w": "1280",
+      "h": "720",
+      "layerVisibility": [
+        "visible"
+      ],
+      "hasMergedimage": true,
+      "hasThumbnail": true,
+      "entries": 10
+    }
+  ]
+}

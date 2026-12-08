@@ -1,0 +1,450 @@
+{
+  "demos": [
+    {
+      "id": "product-ad",
+      "title": "Product ad: wireless headphones",
+      "w": 1152,
+      "h": 864,
+      "layerNames": [
+        "Background",
+        "Accent shapes",
+        "Contact shadow",
+        "Product",
+        "Headline text",
+        "Subline text"
+      ],
+      "plan": {
+        "1": "detailed",
+        "4": "detailed",
+        "5": "detailed"
+      },
+      "vectorized": [
+        {
+          "index": 1,
+          "name": "Accent shapes",
+          "preset": "detailed",
+          "pathCount": 58,
+          "bytes": 19417,
+          "ms": 221.2,
+          "wall": 303.2
+        },
+        {
+          "index": 4,
+          "name": "Headline text",
+          "preset": "detailed",
+          "pathCount": 16,
+          "bytes": 13370,
+          "ms": 85.7,
+          "wall": 119.5
+        },
+        {
+          "index": 5,
+          "name": "Subline text",
+          "preset": "detailed",
+          "pathCount": 89,
+          "bytes": 16909,
+          "ms": 73.8,
+          "wall": 112.4
+        }
+      ],
+      "svgs": [
+        {
+          "mode": "raster",
+          "bytes": 3281909,
+          "pathCount": 0,
+          "imageCount": 6,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 6,
+          "dataUriCount": 6,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 6,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/product-ad/export-raster.svg",
+          "fileBytes": 3281909
+        },
+        {
+          "mode": "hybrid",
+          "bytes": 1856721,
+          "pathCount": 163,
+          "imageCount": 3,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 3,
+          "dataUriCount": 3,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 6,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/product-ad/export-hybrid.svg",
+          "fileBytes": 1856721
+        },
+        {
+          "mode": "vector",
+          "bytes": 814006,
+          "pathCount": 2272,
+          "imageCount": 0,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 0,
+          "dataUriCount": 0,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 6,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/product-ad/export-vector.svg",
+          "fileBytes": 814006
+        }
+      ],
+      "flatVectorizedRefBytes": 1204218,
+      "flatOriginalRefBytes": 1416679,
+      "zip": {
+        "file": null,
+        "scratchFile": "/root/.hermes/cache/scratch/b4/skipped/product-ad.zip",
+        "bytes": 9310630,
+        "shipped": false
+      },
+      "ora": {
+        "file": "bench/examples/product-ad/product-ad.ora",
+        "bytes": 2767310
+      },
+      "projectBytes": 4152088,
+      "roundTrip": {
+        "ok": true,
+        "diffs": [],
+        "layers": 6,
+        "rasterCompared": 6,
+        "vectorCompared": 3,
+        "projectBytes": 4152088
+      }
+    },
+    {
+      "id": "character",
+      "title": "Robot courier (character rig)",
+      "w": 426,
+      "h": 640,
+      "layerNames": [
+        "Background",
+        "Legs and Footwear (Both)",
+        "Bottomwear",
+        "Arms and Hands",
+        "Held Parcel Box",
+        "Topwear",
+        "Satchel Strap",
+        "Head (Source Base)",
+        "Antenna",
+        "Eyewear (Visor Band)",
+        "Eyes"
+      ],
+      "plan": {
+        "0": "detailed",
+        "1": "detailed",
+        "2": "detailed",
+        "3": "detailed",
+        "4": "detailed",
+        "5": "detailed",
+        "6": "detailed",
+        "7": "detailed",
+        "8": "detailed",
+        "9": "detailed",
+        "10": "detailed"
+      },
+      "vectorized": [
+        {
+          "index": 0,
+          "name": "Background",
+          "preset": "detailed",
+          "pathCount": 1,
+          "bytes": 115,
+          "ms": 45.2,
+          "wall": 64
+        },
+        {
+          "index": 1,
+          "name": "Legs and Footwear (Both)",
+          "preset": "detailed",
+          "pathCount": 33,
+          "bytes": 15329,
+          "ms": 30.3,
+          "wall": 39.3
+        },
+        {
+          "index": 2,
+          "name": "Bottomwear",
+          "preset": "detailed",
+          "pathCount": 23,
+          "bytes": 6773,
+          "ms": 22.1,
+          "wall": 31.1
+        },
+        {
+          "index": 3,
+          "name": "Arms and Hands",
+          "preset": "detailed",
+          "pathCount": 116,
+          "bytes": 28303,
+          "ms": 31.9,
+          "wall": 41.6
+        },
+        {
+          "index": 4,
+          "name": "Held Parcel Box",
+          "preset": "detailed",
+          "pathCount": 43,
+          "bytes": 10929,
+          "ms": 24,
+          "wall": 34.3
+        },
+        {
+          "index": 5,
+          "name": "Topwear",
+          "preset": "detailed",
+          "pathCount": 56,
+          "bytes": 17452,
+          "ms": 28,
+          "wall": 37.4
+        },
+        {
+          "index": 6,
+          "name": "Satchel Strap",
+          "preset": "detailed",
+          "pathCount": 76,
+          "bytes": 19248,
+          "ms": 37.8,
+          "wall": 49.7
+        },
+        {
+          "index": 7,
+          "name": "Head (Source Base)",
+          "preset": "detailed",
+          "pathCount": 40,
+          "bytes": 11142,
+          "ms": 35.6,
+          "wall": 45.7
+        },
+        {
+          "index": 8,
+          "name": "Antenna",
+          "preset": "detailed",
+          "pathCount": 14,
+          "bytes": 2522,
+          "ms": 20.9,
+          "wall": 37.3
+        },
+        {
+          "index": 9,
+          "name": "Eyewear (Visor Band)",
+          "preset": "detailed",
+          "pathCount": 38,
+          "bytes": 11541,
+          "ms": 25.5,
+          "wall": 35.7
+        },
+        {
+          "index": 10,
+          "name": "Eyes",
+          "preset": "detailed",
+          "pathCount": 8,
+          "bytes": 2005,
+          "ms": 19.4,
+          "wall": 28.3
+        }
+      ],
+      "svgs": [
+        {
+          "mode": "raster",
+          "bytes": 656248,
+          "pathCount": 0,
+          "imageCount": 11,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 11,
+          "dataUriCount": 11,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 11,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/character/export-raster.svg",
+          "fileBytes": 656248
+        },
+        {
+          "mode": "hybrid",
+          "bytes": 127098,
+          "pathCount": 448,
+          "imageCount": 0,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 0,
+          "dataUriCount": 0,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 11,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/character/export-hybrid.svg",
+          "fileBytes": 127098
+        },
+        {
+          "mode": "vector",
+          "bytes": 127063,
+          "pathCount": 448,
+          "imageCount": 0,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 0,
+          "dataUriCount": 0,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 11,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/character/export-vector.svg",
+          "fileBytes": 127063
+        }
+      ],
+      "flatVectorizedRefBytes": 70379,
+      "flatOriginalRefBytes": 423108,
+      "zip": {
+        "file": "bench/examples/character/character.zip",
+        "scratchFile": null,
+        "bytes": 1675751,
+        "shipped": true
+      },
+      "ora": {
+        "file": "bench/examples/character/character.ora",
+        "bytes": 260799
+      },
+      "projectBytes": 1012626,
+      "roundTrip": {
+        "ok": true,
+        "diffs": [],
+        "layers": 11,
+        "rasterCompared": 11,
+        "vectorCompared": 11,
+        "projectBytes": 1012625
+      }
+    },
+    {
+      "id": "retro-scene",
+      "title": "Retro pixel-art side-scroller",
+      "w": 1280,
+      "h": 720,
+      "layerNames": [
+        "Background",
+        "Far",
+        "Midground",
+        "Terrain",
+        "Actors",
+        "Foreground"
+      ],
+      "plan": {},
+      "vectorized": [],
+      "svgs": [
+        {
+          "mode": "raster",
+          "bytes": 3189113,
+          "pathCount": 0,
+          "imageCount": 6,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 6,
+          "dataUriCount": 6,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 6,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/retro-scene/export-raster.svg",
+          "fileBytes": 3189113
+        },
+        {
+          "mode": "hybrid",
+          "bytes": 3189136,
+          "pathCount": 0,
+          "imageCount": 6,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 6,
+          "dataUriCount": 6,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 6,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/retro-scene/export-hybrid.svg",
+          "fileBytes": 3189136
+        },
+        {
+          "mode": "vector",
+          "bytes": 1419776,
+          "pathCount": 4996,
+          "imageCount": 0,
+          "warnings": [],
+          "validateOk": true,
+          "problems": [],
+          "imageTags": 0,
+          "dataUriCount": 0,
+          "inkscape": {
+            "parseOk": true,
+            "rootNs": "http://www.w3.org/2000/svg",
+            "inkscapeNsDeclared": true,
+            "topLevelGroups": 6,
+            "groupsMissingLayerAttrs": 0
+          },
+          "file": "bench/examples/retro-scene/export-vector.svg",
+          "fileBytes": 1419776
+        }
+      ],
+      "flatVectorizedRefBytes": 1373751,
+      "flatOriginalRefBytes": 1373751,
+      "zip": {
+        "file": null,
+        "scratchFile": "/root/.hermes/cache/scratch/b4/skipped/retro-scene.zip",
+        "bytes": 10256029,
+        "shipped": false
+      },
+      "ora": {
+        "file": "bench/examples/retro-scene/retro-scene.ora",
+        "bytes": 3834900
+      },
+      "projectBytes": 3951806,
+      "roundTrip": {
+        "ok": true,
+        "diffs": [],
+        "layers": 6,
+        "rasterCompared": 6,
+        "vectorCompared": 0,
+        "projectBytes": 3951806
+      }
+    }
+  ]
+}

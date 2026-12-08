@@ -7,3 +7,6 @@ playwright-report
 __pycache__
 *.pyc
 .cache
+bench/examples/
+dist-*/
+bench/dist/

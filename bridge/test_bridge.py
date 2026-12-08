@@ -424,6 +424,52 @@ class ProtocolTests(unittest.TestCase):
         s, _, _ = call(self.design.base, "GET", "/v1/health", headers={"Host": "evil.example"})
         self.assertEqual(s, 403)
 
+    # ---- exact origin matching (scheme + host + port)
+    def test_loopback_origin_with_other_port_rejected(self):
+        other = self.design.port + 1
+        for origin in (f"http://127.0.0.1:{other}", f"http://localhost:{other}", f"http://[::1]:{other}"):
+            for method, path in (("GET", "/v1/health"), ("OPTIONS", "/v1/chat/completions")):
+                hdrs = {"Origin": origin}
+                if method == "OPTIONS":
+                    hdrs["Access-Control-Request-Method"] = "POST"
+                s, h, _ = call(self.design.base, method, path, headers=hdrs)
+                self.assertEqual(s, 403, (origin, method))
+                self.assertIsNone(h.get("Access-Control-Allow-Origin"), origin)
+
+    def test_loopback_origin_with_wrong_scheme_rejected(self):
+        s, h, _ = call(self.design.base, "GET", "/v1/health", headers={"Origin": f"https://127.0.0.1:{self.design.port}"})
+        self.assertEqual(s, 403)
+        self.assertIsNone(h.get("Access-Control-Allow-Origin"))
+
+    def test_origin_null_rejected_even_with_valid_key(self):
+        s, h, _ = call(self.authed.base, "GET", "/v1/health",
+                       headers={"Origin": "null", "Authorization": f"Bearer {KEY}"})
+        self.assertEqual(s, 403)
+        self.assertIsNone(h.get("Access-Control-Allow-Origin"))
+        s, _, _ = call(self.design.base, "OPTIONS", "/v1/health",
+                       headers={"Origin": "null", "Access-Control-Request-Method": "GET"})
+        self.assertEqual(s, 403)
+
+    def test_allowlisted_origin_must_match_port_exactly(self):
+        port = free_port()
+        proc = BridgeProc("--allow-origin", "http://127.0.0.1:7777", model="design", port=port)
+        try:
+            s, h, _ = call(proc.base, "GET", "/v1/health", headers={"Origin": "http://127.0.0.1:7777"})
+            self.assertEqual(s, 200)
+            self.assertEqual(h.get("Access-Control-Allow-Origin"), "http://127.0.0.1:7777")
+            s, h, _ = call(proc.base, "GET", "/v1/health", headers={"Origin": "http://127.0.0.1:7778"})
+            self.assertEqual(s, 403)
+            self.assertIsNone(h.get("Access-Control-Allow-Origin"))
+        finally:
+            proc.stop()
+
+    def test_no_origin_header_needs_auth_only_when_key_configured(self):
+        # curl / server-side callers send no Origin: allowed without a key, otherwise bearer auth decides.
+        self.assertEqual(call(self.design.base, "GET", "/v1/health")[0], 200)
+        self.assertEqual(call(self.authed.base, "GET", "/v1/health")[0], 401)
+        self.assertEqual(call(self.authed.base, "GET", "/v1/health",
+                              headers={"Authorization": f"Bearer {KEY}"})[0], 200)
+
     # ---- auth
     def test_auth_required_when_key_configured(self):
         base = self.authed.base
@@ -535,6 +581,38 @@ class UnitHelpers(unittest.TestCase):
         self.assertEqual(mb.snap_layer_bucket(700), 512)
         self.assertEqual(mb.snap_layer_bucket(900), 1024)
         self.assertEqual(mb.snap_layer_bucket(2048), 1024)
+
+
+class HandlerCorsRegressionTests(unittest.TestCase):
+    """_send reads self._cors on every response path; it must exist even when no _gate ran."""
+
+    def test_handler_instance_without_setup_has_cors_and_can_send(self):
+        import io
+        h = mb.Handler.__new__(mb.Handler)  # bypasses __init__/setup: the worst case
+        h.request_version = "HTTP/1.0"
+        h.command = "GET"
+        h.path = "/v1/health"
+        h.wfile = io.BytesIO()
+        h.client_address = ("127.0.0.1", 0)
+        self.assertEqual(h._cors, {})
+        h._send(404, b"{}", "application/json")  # AttributeError before the fix
+        self.assertTrue(h.wfile.getvalue().startswith(b"HTTP/1.0 404"))
+        self.assertIn(b"Content-Length: 2", h.wfile.getvalue())
+
+    def test_error_paths_before_gate_answer_cleanly_over_socket(self):
+        # Unknown route, bad method and missing Content-Length all answer through _send.
+        proc = BridgeProc(model="design")
+        try:
+            self.assertEqual(call(proc.base, "GET", "/v1/nope")[0], 404)
+            self.assertEqual(call(proc.base, "POST", "/v1/health", body={})[0], 405)
+            import http.client
+            conn = http.client.HTTPConnection("127.0.0.1", proc.port, timeout=10)
+            conn.putrequest("POST", "/v1/chat/completions")
+            conn.endheaders()
+            self.assertEqual(conn.getresponse().status, 411)
+            conn.close()
+        finally:
+            proc.stop()
 
 
 if __name__ == "__main__":

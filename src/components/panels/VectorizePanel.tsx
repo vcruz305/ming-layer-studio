@@ -214,7 +214,7 @@ export function VectorizePanel() {
           </div>
           {layer.vector ? (
             <p className="text-xs text-ink-400 tabular-nums">
-              {layer.vector.ms} ms · {layer.vector.pathCount} paths · {formatBytes(layer.vector.bytes)}
+              {Math.round(layer.vector.ms)} ms · {layer.vector.pathCount} paths · {formatBytes(layer.vector.bytes)}
             </p>
           ) : null}
           <Segmented<Layer['mode']>

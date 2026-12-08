@@ -108,14 +108,20 @@ function drawText(ctx: CanvasRenderingContext2D, layer: Layer): void {
   const c = ctx as Ctx2D;
   c.font = `${t.fontWeight} ${t.fontSize}px ${t.fontFamily}`;
   c.fillStyle = t.color;
-  c.textBaseline = 'top';
+  c.textBaseline = 'alphabetic';
   c.textAlign = 'left';
   if ('letterSpacing' in c) c.letterSpacing = `${t.letterSpacing}px`;
+  // Match the DOM text in the workspace (line-height 1.2): the content area is centred in each line
+  // box, so the baseline sits at half-leading + the font's own ascent.
   const lineH = t.fontSize * 1.2;
+  const metrics = c.measureText('Mg');
+  const ascent = metrics.fontBoundingBoxAscent ?? t.fontSize * 0.8;
+  const descent = metrics.fontBoundingBoxDescent ?? t.fontSize * 0.2;
+  const halfLeading = (lineH - (ascent + descent)) / 2;
   t.text.split('\n').forEach((line, i) => {
     const width = c.measureText(line).width;
     const x = t.align === 'center' ? b.x + (b.w - width) / 2 : t.align === 'right' ? b.x + b.w - width : b.x;
-    c.fillText(line, x, b.y + i * lineH);
+    c.fillText(line, x, b.y + i * lineH + halfLeading + ascent);
   });
 }
 

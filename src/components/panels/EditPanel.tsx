@@ -10,6 +10,7 @@ import { useNow } from '../hooks';
 import { Icon } from '../icons';
 import { useUi } from '../ui-store';
 import { Button, Disclosure, Field, Kbd, Notice, Spinner, TEXTAREA_CLASS, SectionTitle } from '../ui';
+import { DemoRunNotice, useIsDemo } from '../PrecomputedBadge';
 import { elapsedSeconds, supports } from './shared';
 
 const EDIT_LABEL = 'AI edit (whole image)';
@@ -39,7 +40,8 @@ export function EditPanel() {
   const now = useNow(!!activeJob);
   const [error, setError] = useState<string | null>(null);
   const busy = !!activeJob;
-  const canEdit = !!doc && prompt.trim().length > 0 && !busy && supports(caps, 'edit');
+  const isDemo = useIsDemo();
+  const canEdit = !!doc && !isDemo && prompt.trim().length > 0 && !busy && supports(caps, 'edit');
 
   function addText() {
     const current = useStudio.getState().doc;
@@ -97,23 +99,29 @@ export function EditPanel() {
         <SectionTitle>
           <span id="edit-ai-title">AI edit (whole image)</span>
         </SectionTitle>
-        <Field label="Edit instruction" hint="Runs on the flattened image with the Design endpoint. The result is added as a new top layer, so the originals stay underneath.">
-          <textarea className={TEXTAREA_CLASS} rows={3} value={prompt} disabled={!doc || busy} placeholder="Make the sky a sunset" onChange={(e) => setPrompt(e.target.value)} />
-        </Field>
-        {caps && !caps.edit && <Notice tone="warn">The connected endpoint does not advertise image editing.</Notice>}
-        {busy && activeJob ? (
-          <Button variant="ghost" size="sm" onClick={() => cancelJob(activeJob.id)}>
-            <Spinner /> Editing… {elapsedSeconds(activeJob.startedAt, now)} s (cancel)
-          </Button>
+        {isDemo ? (
+          <DemoRunNotice action="run an AI edit" />
         ) : (
-          <Button variant="secondary" disabled={!canEdit} onClick={runEdit}>
-            <Icon name="sparkle" /> Run edit
-          </Button>
-        )}
-        {error && (
-          <Notice tone="error" title="Edit failed">
-            {error}
-          </Notice>
+          <>
+            <Field label="Edit instruction" hint="Runs on the flattened image with the Design endpoint. The result is added as a new top layer, so the originals stay underneath.">
+              <textarea className={TEXTAREA_CLASS} rows={3} value={prompt} disabled={!doc || busy} placeholder="Make the sky a sunset" onChange={(e) => setPrompt(e.target.value)} />
+            </Field>
+            {caps && !caps.edit && <Notice tone="warn">The connected endpoint does not advertise image editing.</Notice>}
+            {busy && activeJob ? (
+              <Button variant="ghost" size="sm" onClick={() => cancelJob(activeJob.id)}>
+                <Spinner /> Editing… {elapsedSeconds(activeJob.startedAt, now)} s (cancel)
+              </Button>
+            ) : (
+              <Button variant="secondary" disabled={!canEdit} onClick={runEdit}>
+                <Icon name="sparkle" /> Run edit
+              </Button>
+            )}
+            {error && (
+              <Notice tone="error" title="Edit failed">
+                {error}
+              </Notice>
+            )}
+          </>
         )}
       </section>
 

@@ -4,7 +4,7 @@
 // S = diag(scaleX, scaleY). This is exactly the CSS `translate() rotate() scale()` about the
 // bounds centre, and the same order the canvas compositor uses.
 import type { Layer, Rect, Transform } from '../types';
-import type { Pt } from './coords';
+import { clampZoom, type Pt, type ViewMap } from './coords';
 
 /** [a, b, c, d, e, f]: x' = a·x + c·y + e, y' = b·x + d·y + f */
 export type Affine = readonly [number, number, number, number, number, number];
@@ -180,19 +180,137 @@ export function pickLayer(layers: Layer[], p: Pt, maskFor: (l: Layer) => AlphaMa
   return null;
 }
 
-export const EXPLODE_TILT_DEG = 56;
-export const EXPLODE_TWIST_DEG = -32;
-export const EXPLODE_SPACING = 0.11; // fraction of the larger doc side between planes
+export const EXPLODE_TILT_DEG = 60;
+export const EXPLODE_TWIST_DEG = -16;
+/** Maximum plane spacing, as a fraction of the larger doc side. */
+export const EXPLODE_SPACING_MAX = 0.11;
+/** Total stack depth budget (first to last plane), as a fraction of the larger doc side. Spacing shrinks past this. */
+export const EXPLODE_STACK_BUDGET = 0.85;
+/** CSS perspective distance, as a multiple of the larger doc side. */
+export const EXPLODE_PERSPECTIVE = 2.4;
+/** CSS perspective-origin, as a fraction of the stage. */
+export const EXPLODE_ORIGIN: Pt = { x: 0.5, y: 0.4 };
+/** Screen px kept clear around the exploded stack when fitting the camera. */
+export const EXPLODE_PAD_PX = 36;
+/** Callout column width and gap (screen px), reserved on the right of the exploded stack. */
+export const EXPLODE_LABEL_W = 200;
+export const EXPLODE_LABEL_GAP = 24;
+/** Viewports narrower than this drop the callout column (labels then sit at their planes). */
+export const EXPLODE_LABEL_MIN_VIEWPORT = 720;
+
+const clamp01 = (e: number): number => (Number.isFinite(e) ? Math.min(1, Math.max(0, e)) : 0);
+
+/**
+ * Distance between neighbouring planes (doc px). Capped at EXPLODE_SPACING_MAX of the doc, and
+ * shrunk so the whole stack stays within EXPLODE_STACK_BUDGET no matter how many layers there are.
+ */
+export function explodeSpacing(count: number, docMax: number): number {
+  if (count <= 1) return docMax * EXPLODE_SPACING_MAX;
+  return Math.min(docMax * EXPLODE_SPACING_MAX, (docMax * EXPLODE_STACK_BUDGET) / (count - 1));
+}
+
+/** Perspective distance (doc px) used for the exploded stage. Mirrors the `perspective` CSS on the stage. */
+export function perspectiveDistance(docMax: number): number {
+  return docMax * EXPLODE_PERSPECTIVE;
+}
 
 /**
  * CSS transform for a plane in the exploded view. `e` in 0..1 (0 → 'none').
  * Planes are centred around z = 0 and tilt/twist together, so the stack floats along a rotated axis.
  */
 export function explodeTransform(index: number, count: number, e: number, docMax: number): string {
-  const k = Math.min(1, Math.max(0, Number.isFinite(e) ? e : 0));
+  const k = clamp01(e);
   if (k <= 0) return 'none';
-  const z = (index - (count - 1) / 2) * docMax * EXPLODE_SPACING * k;
+  const z = (index - (count - 1) / 2) * explodeSpacing(count, docMax) * k;
   return `rotateX(${(EXPLODE_TILT_DEG * k).toFixed(3)}deg) rotateZ(${(EXPLODE_TWIST_DEG * k).toFixed(3)}deg) translateZ(${z.toFixed(2)}px)`;
+}
+
+/**
+ * Stage px of a point (u, v) in the layer's own px (0..w, 0..h) on plane `index` of `count`, at
+ * exploded amount `e`. Mirrors the CSS the workspace emits: the layer transform (scale, rotate,
+ * translate) then the explode transform, both about the bounds centre, then the stage perspective.
+ */
+export function projectPlanePoint(
+  bounds: Rect, t: Transform, index: number, count: number, e: number, stage: { w: number; h: number }, u: number, v: number,
+): Pt {
+  const docMax = Math.max(stage.w, stage.h, 1);
+  const rad = (t.rotation * Math.PI) / 180;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  const px = (u - bounds.w / 2) * t.scaleX;
+  const py = (v - bounds.h / 2) * t.scaleY;
+  let x = c * px - s * py + t.x;
+  let y = s * px + c * py + t.y;
+  let z = 0;
+  const k = clamp01(e);
+  if (k > 0) {
+    z = (index - (count - 1) / 2) * explodeSpacing(count, docMax) * k;
+    // CSS `rotateX(a) rotateZ(b) translateZ(z)`: translate first, then rotate about Z, then about X.
+    const zr = (EXPLODE_TWIST_DEG * k * Math.PI) / 180;
+    const cz = Math.cos(zr);
+    const sz = Math.sin(zr);
+    const x1 = cz * x - sz * y;
+    const y1 = sz * x + cz * y;
+    x = x1;
+    y = y1;
+    const xr = (EXPLODE_TILT_DEG * k * Math.PI) / 180;
+    const cx = Math.cos(xr);
+    const sx = Math.sin(xr);
+    const y2 = cx * y - sx * z;
+    const z2 = sx * y + cx * z;
+    y = y2;
+    z = z2;
+  }
+  // CSS perspective: w = 1 − z/d, measured from the perspective origin on the stage.
+  const d = perspectiveDistance(docMax);
+  const ox = stage.w * EXPLODE_ORIGIN.x;
+  const oy = stage.h * EXPLODE_ORIGIN.y;
+  const div = 1 - z / d;
+  const X = bounds.x + bounds.w / 2 + x;
+  const Y = bounds.y + bounds.h / 2 + y;
+  return { x: ox + (X - ox) / div, y: oy + (Y - oy) / div };
+}
+
+/**
+ * Bounding box (stage px) of every plane at exploded amount `e`, grown by a shadow margin.
+ * `planes` must be the visible layers in BACK-to-FRONT order (the same order the stage renders).
+ */
+export function explodedBounds(planes: Pick<Layer, 'bounds' | 'transform'>[], stage: { w: number; h: number }, e: number): Rect | null {
+  if (planes.length === 0) return null;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  planes.forEach((p, i) => {
+    const { w, h } = p.bounds;
+    for (const [u, v] of [[0, 0], [w, 0], [w, h], [0, h]] as const) {
+      const q = projectPlanePoint(p.bounds, p.transform, i, planes.length, e, stage, u, v);
+      minX = Math.min(minX, q.x);
+      minY = Math.min(minY, q.y);
+      maxX = Math.max(maxX, q.x);
+      maxY = Math.max(maxY, q.y);
+    }
+  });
+  const margin = Math.max(stage.w, stage.h) * 0.03; // room for the drop shadows
+  return { x: minX - margin, y: minY - margin, w: maxX - minX + 2 * margin, h: maxY - minY + 2 * margin };
+}
+
+/** Screen px reserved on the right for the callout column (0 in narrow viewports). */
+export function explodeLabelReserve(vpW: number): number {
+  return vpW >= EXPLODE_LABEL_MIN_VIEWPORT ? EXPLODE_LABEL_W + EXPLODE_LABEL_GAP : 0;
+}
+
+/** View (zoom/pan) that fits the exploded bounding box in the viewport, leaving room for callouts. */
+export function explodedCamera(bbox: Rect, vpW: number, vpH: number): ViewMap {
+  const pad = EXPLODE_PAD_PX;
+  const aw = Math.max(1, vpW - 2 * pad - explodeLabelReserve(vpW));
+  const ah = Math.max(1, vpH - 2 * pad);
+  const zoom = clampZoom(Math.min(aw / Math.max(bbox.w, 1e-6), ah / Math.max(bbox.h, 1e-6)));
+  const cx = pad + aw / 2;
+  const cy = vpH / 2;
+  const bx = bbox.x + bbox.w / 2;
+  const by = bbox.y + bbox.h / 2;
+  return { zoom, panX: cx - bx * zoom, panY: cy - by * zoom };
 }
 
 /** The layer's own transform as a CSS string (matches the canvas compositor). */

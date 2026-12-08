@@ -45,6 +45,8 @@ export function IconButton({
   className,
   ...props
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & { label: string; icon: IconName; active?: boolean }) {
+  // Callers may pass their own h-/w- classes; the default 32px box only applies when they don't.
+  const sized = /(^|\s)(h|w)-\d/.test(className ?? '');
   return (
     <button
       type="button"
@@ -53,7 +55,8 @@ export function IconButton({
       aria-pressed={active}
       {...props}
       className={cx(
-        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-300 transition-colors hover:bg-ink-700 hover:text-ink-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent',
+        'inline-flex shrink-0 items-center justify-center rounded-md text-ink-300 transition-colors hover:bg-ink-700 hover:text-ink-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent',
+        !sized && 'h-8 w-8',
         active && 'bg-ink-700 text-accent',
         className,
       )}

@@ -50,11 +50,11 @@ export function LayerStack() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between px-4 pt-3 pb-2">
+      <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-2">
         <h2 className="text-sm font-semibold text-ink-100">
           Layers <span className="ml-1 text-ink-500 tabular-nums">{doc.layers.length}</span>
         </h2>
-        <span className="text-[11px] text-ink-500">Front on top · Alt+↑↓ reorders</span>
+        <span className="truncate text-[11px] text-ink-500">Top = front · Alt+↑↓ moves</span>
       </div>
 
       {rows.length === 0 ? (
@@ -129,6 +129,7 @@ interface RowProps {
   onDownload: () => void;
 }
 
+/** Two lines so names keep their width at 300 px: identity + name on top, opacity + row actions below. */
 function LayerRow(p: RowProps) {
   const { layer, index, count } = p;
   const [editing, setEditing] = useState(false);
@@ -137,14 +138,17 @@ function LayerRow(p: RowProps) {
   const cancelRename = useRef(false);
   const mode: RenderMode = layer.text ? 'text' : layer.mode;
   const locked = layer.locked;
+  const pct = Math.round(layer.opacity * 100);
+  const actionClass = 'h-6 w-6 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 max-[899px]:opacity-100';
 
   const startRename = () => {
     setDraft(layer.name);
     setEditing(true);
   };
 
+  // Only handle keys aimed at the row itself; the buttons and sliders inside keep their own keys.
   const onKey = (e: KeyboardEvent<HTMLLIElement>) => {
-    if (editing) return;
+    if (editing || e.target !== e.currentTarget) return;
     if (e.altKey && e.key === 'ArrowUp' && index < count - 1 && !locked) {
       e.preventDefault();
       p.onReorder(index + 1);
@@ -174,119 +178,131 @@ function LayerRow(p: RowProps) {
       onClick={p.onSelect}
       onKeyDown={onKey}
       className={cx(
-        'group flex items-center gap-1.5 rounded-md border py-1 pr-1 pl-1 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
+        'group rounded-md border px-1.5 py-1 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
         p.selected ? 'border-accent/50 bg-ink-700/80' : 'border-transparent hover:bg-ink-700/50',
         p.dropping && 'border-t-accent border-t-2',
         !layer.visible && 'opacity-60',
       )}
     >
-      <span className={cx('flex h-6 w-3 shrink-0 items-center justify-center text-ink-500', locked ? 'opacity-30' : 'cursor-grab active:cursor-grabbing')} aria-hidden="true">
-        <Icon name="grip" className="h-3.5 w-3.5" />
-      </span>
-      <IconButton
-        label={layer.visible ? `Hide ${layer.name}` : `Show ${layer.name}`}
-        icon={layer.visible ? 'eye' : 'eyeOff'}
-        className="h-7 w-7"
-        onClick={(e) => {
-          e.stopPropagation();
-          p.onToggleVisible();
-        }}
-      />
-      <IconButton
-        label={locked ? `Unlock ${layer.name}` : `Lock ${layer.name}`}
-        icon={locked ? 'lock' : 'unlock'}
-        active={locked}
-        className="h-7 w-7"
-        onClick={(e) => {
-          e.stopPropagation();
-          p.onToggleLock();
-        }}
-      />
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded checker" aria-hidden="true">
-        {layer.raster ? (
-          <img src={layer.raster.url} alt="" className="h-full w-full object-contain" />
-        ) : (
-          <Icon name="text" className="h-4 w-4 text-accent" />
-        )}
-      </span>
-      <div className="min-w-0 flex-1" onDoubleClick={(e) => { e.stopPropagation(); startRename(); }}>
-        {editing ? (
-          <input
-            autoFocus
-            aria-label={`Rename ${layer.name}`}
-            className={cx(INPUT_CLASS, 'h-7 px-1.5 text-xs')}
-            value={draft}
-            onClick={(e) => e.stopPropagation()}
-            onChange={(e) => setDraft(e.target.value)}
-            onBlur={() => {
-              if (!cancelRename.current) p.onRename(draft);
-              cancelRename.current = false;
-              setEditing(false);
-            }}
-            onKeyDown={(e) => {
-              e.stopPropagation();
-              if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
-              if (e.key === 'Escape') {
-                cancelRename.current = true;
+      <div className="flex items-center gap-1">
+        <span
+          className={cx('flex h-6 w-3 shrink-0 items-center justify-center text-ink-500', locked ? 'opacity-30' : 'cursor-grab active:cursor-grabbing')}
+          aria-hidden="true"
+        >
+          <Icon name="grip" className="h-3.5 w-3.5" />
+        </span>
+        <IconButton
+          label={layer.visible ? `Hide ${layer.name}` : `Show ${layer.name}`}
+          icon={layer.visible ? 'eye' : 'eyeOff'}
+          className="h-6 w-6"
+          onClick={(e) => {
+            e.stopPropagation();
+            p.onToggleVisible();
+          }}
+        />
+        <IconButton
+          label={locked ? `Unlock ${layer.name}` : `Lock ${layer.name}`}
+          icon={locked ? 'lock' : 'unlock'}
+          active={locked}
+          className="h-6 w-6"
+          onClick={(e) => {
+            e.stopPropagation();
+            p.onToggleLock();
+          }}
+        />
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded checker" aria-hidden="true">
+          {layer.raster ? (
+            <img src={layer.raster.url} alt="" className="h-full w-full object-contain" />
+          ) : (
+            <Icon name="text" className="h-4 w-4 text-accent" />
+          )}
+        </span>
+        <div className="min-w-0 flex-1" onDoubleClick={(e) => { e.stopPropagation(); startRename(); }}>
+          {editing ? (
+            <input
+              autoFocus
+              aria-label={`Rename ${layer.name}`}
+              className={cx(INPUT_CLASS, 'h-7 px-1.5 text-xs')}
+              value={draft}
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => setDraft(e.target.value)}
+              onBlur={() => {
+                if (!cancelRename.current) p.onRename(draft);
+                cancelRename.current = false;
                 setEditing(false);
-              }
-            }}
-          />
-        ) : (
-          <span className="block truncate text-ink-100" title="Double-click to rename">
-            {layer.name}
-          </span>
+              }}
+              onKeyDown={(e) => {
+                e.stopPropagation();
+                if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+                if (e.key === 'Escape') {
+                  cancelRename.current = true;
+                  setEditing(false);
+                }
+              }}
+            />
+          ) : (
+            <span className="block truncate text-ink-100" title={`${layer.name} (double-click to rename)`}>
+              {layer.name}
+            </span>
+          )}
+        </div>
+        {mode !== 'raster' && (
+          <span className={cx('shrink-0 rounded px-1.5 py-px text-[10px] font-semibold uppercase', MODE_STYLE[mode])}>{mode}</span>
         )}
       </div>
-      <span className={cx('hidden shrink-0 rounded px-1.5 py-px text-[10px] font-semibold uppercase sm:inline', MODE_STYLE[mode])}>{mode}</span>
-      <input
-        type="range"
-        min={0}
-        max={1}
-        step={0.01}
-        value={layer.opacity}
-        aria-label={`Opacity of ${layer.name}`}
-        aria-valuetext={`${Math.round(layer.opacity * 100)}%`}
-        title={`Opacity ${Math.round(layer.opacity * 100)}%`}
-        onClick={(e) => e.stopPropagation()}
-        onPointerDown={(e) => {
-          e.stopPropagation();
-          gesture.begin();
-        }}
-        onPointerUp={gesture.end}
-        onPointerCancel={gesture.end}
-        onBlur={gesture.end}
-        onChange={(e) => p.onOpacity(Number(e.target.value))}
-        className="hidden h-1.5 w-14 shrink-0 cursor-pointer accent-accent md:block"
-      />
-      <IconButton
-        label={`Duplicate ${layer.name}`}
-        icon="copy"
-        className="h-7 w-7 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 max-[899px]:opacity-100"
-        onClick={(e) => {
-          e.stopPropagation();
-          p.onDuplicate();
-        }}
-      />
-      <IconButton
-        label={`Download ${layer.name} as PNG`}
-        icon="download"
-        className="h-7 w-7 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 max-[899px]:opacity-100"
-        onClick={(e) => {
-          e.stopPropagation();
-          p.onDownload();
-        }}
-      />
-      <IconButton
-        label={locked ? `${layer.name} is locked` : `Delete ${layer.name}`}
-        icon="trash"
-        disabled={locked}
-        className="h-7 w-7 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 max-[899px]:opacity-100 hover:text-red-300"
-        onClick={(e) => {
-          e.stopPropagation();
-          p.onDelete();
-        }}
-      />
+
+      <div className="flex items-center gap-1 pt-0.5 pl-[6.5rem]">
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={layer.opacity}
+          aria-label={`Opacity of ${layer.name}`}
+          aria-valuetext={`${pct}%`}
+          title={`Opacity ${pct}%`}
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+          onPointerDown={(e) => {
+            e.stopPropagation();
+            gesture.begin();
+          }}
+          onPointerUp={gesture.end}
+          onPointerCancel={gesture.end}
+          onBlur={gesture.end}
+          onChange={(e) => p.onOpacity(Number(e.target.value))}
+          className="h-1.5 min-w-0 flex-1 cursor-pointer accent-accent"
+        />
+        <span className="w-8 shrink-0 text-right text-[11px] tabular-nums text-ink-400">{pct}%</span>
+        <IconButton
+          label={`Duplicate ${layer.name}`}
+          icon="copy"
+          className={actionClass}
+          onClick={(e) => {
+            e.stopPropagation();
+            p.onDuplicate();
+          }}
+        />
+        <IconButton
+          label={`Download ${layer.name} as PNG`}
+          icon="download"
+          className={actionClass}
+          onClick={(e) => {
+            e.stopPropagation();
+            p.onDownload();
+          }}
+        />
+        <IconButton
+          label={locked ? `${layer.name} is locked` : `Delete ${layer.name}`}
+          icon="trash"
+          disabled={locked}
+          className={cx(actionClass, 'hover:text-red-300')}
+          onClick={(e) => {
+            e.stopPropagation();
+            p.onDelete();
+          }}
+        />
+      </div>
     </li>
   );
 }

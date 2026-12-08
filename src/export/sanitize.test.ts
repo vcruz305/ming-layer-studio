@@ -86,3 +86,73 @@ describe('sanitizeSvgMarkup: malicious corpus', () => {
     expect(out).toBe('<g id="v3-a"><path fill="url(#v3-a)"/><use href="#v3-a"/></g>');
   });
 });
+
+/** Parses inner markup the way a consumer does: wrapped in a bare SVG root that declares only the default namespace. */
+function parseStandalone(inner: string): string | null {
+  if (typeof DOMParser === 'undefined') return null;
+  const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${inner}</svg>`, 'image/svg+xml');
+  const err = doc.getElementsByTagName('parsererror');
+  return err.length > 0 ? (err[0].textContent ?? 'parse error') : null;
+}
+
+/** Strip the root element the way finalizeMarkup does (regex, not a DOM). */
+function innerOf(out: string): string {
+  return out.replace(/^\s*<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+}
+
+const PNG_DATA = 'data:image/png;base64,iVBORw0KGgo=';
+
+describe('sanitizeSvgMarkup output is self-contained (namespace prefixes)', () => {
+  it('xlink:href on an image is emitted as href, so inner markup parses without the root declaration', () => {
+    const root =
+      `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">` +
+      `<image xlink:href="${PNG_DATA}" width="2" height="2"/><path d="M0 0L1 1"/></svg>`;
+    const out = sanitizeSvgMarkup(root, { allowImages: true });
+    expect(out).toContain(`<image href="${PNG_DATA}" width="2" height="2"/>`);
+    expect(out).not.toContain('xlink:');
+    expect(parseStandalone(innerOf(out))).toBeNull();
+  });
+
+  it('xlink:href without allowImages is dropped, not left dangling', () => {
+    const out = sanitizeSvgMarkup(`<image xlink:href="${PNG_DATA}" width="2" height="2"/><path d="M0 0L1 1"/>`);
+    expect(out).toBe('<path d="M0 0L1 1"/>');
+    expect(parseStandalone(out)).toBeNull();
+  });
+
+  it('when both href and xlink:href are present, exactly one href is emitted', () => {
+    const out = sanitizeSvgMarkup(
+      `<image xlink:href="${PNG_DATA}" href="${PNG_DATA}" width="2" height="2"/>`,
+      { allowImages: true },
+    );
+    expect(out.match(/\shref=/g)?.length).toBe(1);
+    expect(parseStandalone(out)).toBeNull();
+  });
+
+  it('inkscape:* attributes on g are dropped (their namespace is never in inner markup)', () => {
+    const input = '<g inkscape:groupmode="layer" inkscape:label="Layer 1" id="a"><path d="M0 0L1 1"/></g>';
+    const out = sanitizeSvgMarkup(input);
+    expect(out).toBe('<g id="a"><path d="M0 0L1 1"/></g>');
+    expect(parseStandalone(out)).toBeNull();
+  });
+
+  it('unknown prefixed attributes never survive, whatever the prefix', () => {
+    const out = sanitizeSvgMarkup('<path d="M0 0L1 1" foo:bar="1" evil:href="javascript:x"/>');
+    expect(out).toBe('<path d="M0 0L1 1"/>');
+    expect(parseStandalone(out)).toBeNull();
+    // xml: is always bound, so xml:space on text stays.
+    expect(sanitizeSvgMarkup('<text xml:space="preserve" x="1" y="2">a</text>')).toBe('<text xml:space="preserve" x="1" y="2">a</text>');
+  });
+
+  it('keeps the root xmlns declarations when the root itself is kept (they are declarations, so they parse)', () => {
+    const out = sanitizeSvgMarkup(
+      '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><path d="M0 0L1 1"/></svg>',
+    );
+    expect(out).toContain('xmlns:xlink="http://www.w3.org/1999/xlink"');
+    expect(parseStandalone(innerOf(out))).toBeNull();
+  });
+
+  it('is idempotent for xlink input (second pass changes nothing)', () => {
+    const once = sanitizeSvgMarkup(`<image xlink:href="${PNG_DATA}" width="2" height="2"/>`, { allowImages: true });
+    expect(sanitizeSvgMarkup(once, { allowImages: true })).toBe(once);
+  });
+});

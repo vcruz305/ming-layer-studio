@@ -168,8 +168,8 @@ describe('picking', () => {
 describe('exploded view transform', () => {
   it('is none at 0 and grows with the slider', () => {
     expect(explodeTransform(0, 4, 0, 1000)).toBe('none');
-    expect(explodeTransform(0, 4, 1, 1000)).toContain('rotateX(56.000deg)');
-    expect(explodeTransform(0, 4, 0.5, 1000)).toContain('rotateX(28.000deg)');
+    expect(explodeTransform(0, 4, 1, 1000)).toContain('rotateX(60.000deg)');
+    expect(explodeTransform(0, 4, 0.5, 1000)).toContain('rotateX(30.000deg)');
   });
 
   it('centres the stack around z = 0 (back layers recede, front ones come forward)', () => {

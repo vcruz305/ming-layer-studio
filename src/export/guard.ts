@@ -3,11 +3,17 @@ import type { StudioDoc } from '../types';
 import { useConnection } from '../state/connection';
 import { sniffMime } from './png';
 
-/** Namespace URIs that are part of SVG/XLink syntax, not endpoints. Nothing else may contain a scheme. */
-const ALLOWED_URIS = ['http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink'];
+/** Namespace URIs that are part of SVG/XLink/Inkscape syntax, not endpoints. Nothing else may contain a scheme.
+ *  The Inkscape URI is declared on every SVG export root (svg.ts), so omitting it blocked every default ZIP. */
+const ALLOWED_URIS = [
+  'http://www.w3.org/2000/svg',
+  'http://www.w3.org/1999/xlink',
+  'http://www.inkscape.org/namespaces/inkscape',
+];
 
 const CREDENTIAL_RE = /apikey|api[_-]key|authorization|bearer\s/i;
 const URL_RE = /https?:\/\//i;
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const LOCALHOST_RE = /localhost/i;
 // IPv4 in private/loopback ranges, as a whole dotted quad (not a fragment of a decimal or path number).
 const PRIVATE_IP_PATTERN =
@@ -95,7 +101,9 @@ export function findLeaks(bytes: Uint8Array, opts: GuardOptions): string[] {
   let text = isBinary ? latin1(bytes) : new TextDecoder('utf-8').decode(bytes);
   const problems: string[] = [];
   if (opts.strict) {
-    for (const allowed of ALLOWED_URIS) text = text.split(allowed).join('');
+    // Only an exact namespace token is exempt: the next character must end the URI (quote, space, '>', ...).
+    // A longer URL that merely starts with a namespace string stays a URL.
+    for (const allowed of ALLOWED_URIS) text = text.replace(new RegExp(escapeRe(allowed) + '(?![\\w.~/%-])', 'g'), '');
     if (CREDENTIAL_RE.test(text)) problems.push('credential-like token');
     if (URL_RE.test(text)) problems.push('URL');
     if (LOCALHOST_RE.test(text)) problems.push('localhost reference');

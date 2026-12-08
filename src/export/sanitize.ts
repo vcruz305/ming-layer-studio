@@ -10,6 +10,10 @@
 //   javascript:/vbscript:/expression(/@import, '<', or a url() other than url(#local) are dropped.
 // - href/xlink:href only points at '#id' or, on <image> only, at data:image/png;base64 payloads.
 //   <image> is removed unless `allowImages` is set.
+// - Output is self-contained: it never uses a namespace prefix that its caller has to declare.
+//   xlink:href is emitted as SVG 2 `href`; every other prefixed attribute (inkscape:*, unknown) is dropped,
+//   except xml:* (always bound) and xmlns:* declarations on the root. Callers strip the root (see
+//   finalizeMarkup), so inner markup must parse when wrapped in a bare <svg xmlns="..."> element.
 // - Comments, processing instructions, CDATA, DOCTYPE and entity declarations are removed.
 //   Unknown entity references are escaped as text, so they cannot expand.
 // - Open elements are closed so the output is well-formed.
@@ -34,7 +38,8 @@ const TEXT_ATTRS = [
 /** Element → extra attributes (on top of COMMON_ATTRS). Presence here = element is allowed. */
 export const ELEMENT_ATTRS: Readonly<Record<string, readonly string[]>> = {
   svg: ['version', 'width', 'height', 'viewBox', 'preserveAspectRatio', 'xmlns', 'xmlns:xlink', 'xmlns:inkscape', 'x', 'y'],
-  g: ['inkscape:groupmode', 'inkscape:label'],
+  // inkscape:* needs its namespace declared on the root, which inner markup never carries (see header).
+  g: [],
   path: ['d'],
   polygon: ['points'],
   polyline: ['points'],
@@ -210,14 +215,17 @@ export function sanitizeSvgMarkup(markup: string, opts: SanitizeOptions = {}): s
       while ((am = ATTR_RE.exec(attrText)) !== null) {
         const aname = am[1];
         const raw = am[2] ?? am[3] ?? am[4];
-        if (raw === undefined || !ATTR_NAME.test(aname) || seen.has(aname) || !allowedNames.has(aname)) continue;
-        seen.add(aname);
+        if (raw === undefined || !ATTR_NAME.test(aname) || !allowedNames.has(aname)) continue;
+        // xlink:href is written as SVG 2 href so the output never needs the xlink namespace declared.
+        const outName = aname === 'xlink:href' ? 'href' : aname;
+        if (seen.has(outName)) continue;
+        seen.add(outName);
         const decoded = decodeXml(raw);
         if (decoded === null) continue;
         const v = checkAttr(name, aname, decoded, allowImages);
         if (v === null) continue;
-        if (aname === 'href' || aname === 'xlink:href') hasHref = true;
-        attrs.push(` ${aname}="${escapeAttr(v)}"`);
+        if (outName === 'href') hasHref = true;
+        attrs.push(` ${outName}="${escapeAttr(v)}"`);
       }
       // An <image> without a usable href is meaningless; drop it entirely.
       if (name === 'image' && !hasHref) {

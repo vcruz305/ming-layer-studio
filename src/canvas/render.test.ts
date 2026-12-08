@@ -118,9 +118,11 @@ describe('renderDocToCanvas', () => {
     await renderDocToCanvas(doc([t]));
     const texts = calls.filter((c) => c[0] === 'fillText').map((c) => c[1]);
     expect(texts).toHaveLength(2);
-    // right-aligned: x = bounds.x + bounds.w - measuredWidth ; "Hi" = 2 chars * 5 px
-    expect(texts[0]).toEqual(['Hi', 10 + 100 - 10, 20]);
-    expect(texts[1]).toEqual(['there', 10 + 100 - 25, 20 + 24]);
+    // right-aligned: x = bounds.x + bounds.w - measuredWidth ; "Hi" = 2 chars * 5 px.
+    // The mock has no font metrics, so ascent = 0.8·size and half-leading = (1.2·size − size)/2 = 2 px:
+    // baseline = top + half-leading + ascent = y + 18 (line 1), y + 24 + 18 (line 2).
+    expect(texts[0]).toEqual(['Hi', 10 + 100 - 10, 20 + 18]);
+    expect(texts[1]).toEqual(['there', 10 + 100 - 25, 20 + 24 + 18]);
   });
 
   it('draws vector layers via an SVG image and falls back to raster when vector data is missing', async () => {

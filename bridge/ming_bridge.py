@@ -625,6 +625,13 @@ class Handler(BaseHTTPRequestHandler):
     sys_version = ""
     timeout = 60  # idle socket timeout (slowloris guard)
     protocol_version = "HTTP/1.0"
+    # Always present, even on paths that answer before _gate runs (send_error, early rejects).
+    # _gate replaces the dict instead of mutating it, so the shared class-level value is never written.
+    _cors: dict = {}
+
+    def setup(self):
+        self._cors = {}
+        super().setup()
 
     @property
     def bridge(self) -> Bridge:
@@ -671,12 +678,17 @@ class Handler(BaseHTTPRequestHandler):
         self._cors = {}
         origin = self.headers.get("Origin")
         if origin is not None:
-            norm = normalize_origin(origin)
+            # Exact origin (scheme + host + port). "Origin: null" and anything unparseable fail normalize_origin.
+            norm = normalize_origin(origin) if origin.strip().lower() != "null" else None
             if norm is not None and norm in self.bridge.allowed_origins:
                 self._cors = {"Access-Control-Allow-Origin": norm, "Access-Control-Expose-Headers": "Retry-After"}
             else:
+                # Same-origin page served by this bridge (--static): the Origin must equal the Host the
+                # client used, port included, and that host must be loopback or our bind address.
                 own_names = set(LOOPBACK_NAMES) | {self.connection.getsockname()[0].lower()}
-                same_origin = norm is not None and _host_name(urlsplit(norm).netloc) == host_name and host_name in own_names
+                host_full = host_hdr.strip().lower()
+                same_origin = (norm is not None and host_name in own_names and bool(host_full)
+                               and norm == f"http://{host_full}")
                 if not same_origin:
                     raise Reject(403, "origin not allowed; add it with --allow-origin", "forbidden", "forbidden_error")
         if path.startswith("/v1/") and method != "OPTIONS" and self.bridge.api_key is not None:

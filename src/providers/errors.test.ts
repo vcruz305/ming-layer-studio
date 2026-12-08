@@ -74,9 +74,21 @@ describe('classifyFetchError', () => {
     expect(t.status).toBe('mixed-content');
   });
 
-  it('treats a cross-origin TypeError from an https page as CORS/LNA, not unreachable', () => {
+  it('treats a cross-origin TypeError from an https page as one combined unreachable/CORS result', () => {
     vi.stubGlobal('location', PAGE);
-    expect(classifyFetchError(new TypeError('Failed to fetch'), 'http://127.0.0.1:8091/v1').status).toBe('cors');
+    const t = classifyFetchError(new TypeError('Failed to fetch'), 'http://127.0.0.1:8091/v1');
+    expect(t.status).toBe('unreachable'); // never 'cors': a refused port looks identical from the page
+    expect(t.message).toBe('Could not reach the server, or it blocked this site (CORS)');
+    expect(t.hint).toMatch(/is the bridge running on http:\/\/127\.0\.0\.1:8091/);
+    expect(t.hint).toMatch(/--allow-origin list include https:\/\/vcruz305\.github\.io/);
+  });
+
+  it('gives the same combined result for a closed loopback port seen from a local dev page', () => {
+    vi.stubGlobal('location', { href: 'http://localhost:5173/', protocol: 'http:', origin: 'http://localhost:5173' });
+    const t = classifyFetchError(new TypeError('Failed to fetch'), 'http://127.0.0.1:1/v1');
+    expect(t.status).toBe('unreachable');
+    expect(t.message).toMatch(/or it blocked this site \(CORS\)/);
+    expect(t.hint).toMatch(/http:\/\/localhost:5173/);
   });
 
   it('maps unknown errors to bad-response with the original message', () => {
@@ -99,7 +111,29 @@ describe('refineLnaStatus', () => {
     vi.stubGlobal('location', PAGE);
     vi.stubGlobal('navigator', {});
     const base = classifyFetchError(new TypeError('Failed to fetch'), 'http://192.168.1.100:8091/v1');
-    expect((await refineLnaStatus(base, 'http://192.168.1.100:8091/v1')).status).toBe('cors');
+    expect((await refineLnaStatus(base, 'http://192.168.1.100:8091/v1')).status).toBe('unreachable');
+  });
+
+  it('reports lna-denied from the combined local-network-access name when that is the one denied', async () => {
+    vi.stubGlobal('location', PAGE);
+    const query = vi.fn(async (d: { name: string }) => ({ state: d.name === 'local-network-access' ? 'denied' : 'prompt' }));
+    vi.stubGlobal('navigator', { permissions: { query } });
+    const base = classifyFetchError(new TypeError('Failed to fetch'), 'http://192.168.1.100:8091/v1');
+    expect((await refineLnaStatus(base, 'http://192.168.1.100:8091/v1')).status).toBe('lna-denied');
+    expect(query).toHaveBeenCalledWith({ name: 'local-network' });
+  });
+
+  it('keeps the combined result when every probe is prompt or unknown', async () => {
+    vi.stubGlobal('location', PAGE);
+    const query = vi.fn(async (_d: { name: string }): Promise<{ state: string }> => {
+      throw new TypeError("Failed to execute 'query' on 'Permissions': Unknown permission name");
+    });
+    vi.stubGlobal('navigator', { permissions: { query } });
+    const base = classifyFetchError(new TypeError('Failed to fetch'), 'http://127.0.0.1:8091/v1');
+    const out = await refineLnaStatus(base, 'http://127.0.0.1:8091/v1');
+    expect(out.status).toBe('unreachable');
+    expect(out.message).toBe(base.message);
+    expect(query.mock.calls.map((c) => c[0].name)).toEqual(['loopback-network', 'local-network-access']);
   });
 
   it('does nothing without a browser page', async () => {

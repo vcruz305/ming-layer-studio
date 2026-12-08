@@ -1,15 +1,22 @@
 // Centre canvas (owner A3): checkerboard stage, zoom/pan, select/move/rotate/scale, source wipe,
 // exploded 3D view and the Decompose box overlay. DOM/CSS renderer: every layer is an absolutely
 // positioned element inside one stage whose CSS transform is `translate(pan) scale(zoom)`.
+//
+// Source-only docs (no layers yet) show the original image as a backdrop, labelled as not a layer.
+// Exploded: the displayed amount eases toward view.exploded every frame, and the camera is refit to
+// the projected stack on every step (explodedCamera), so the stack is never cut off. Callouts sit in
+// a column on the right with leader lines, so they never overlap each other or the planes.
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { useStudio, zoomStudioAbout } from '../state/store';
 import type { Layer, Rect, Transform } from '../types';
-import { clampZoom, screenToDoc, zoomAbout, type Pt } from './coords';
+import { clampZoom, docToScreen, screenToDoc, zoomAbout, type Pt, type ViewMap } from './coords';
 import {
-  angleDeg, explodeTransform, gizmoOf, layerCss, moveTransform, oppositeCornerWorld,
-  pickLayer, rotateTransform, scaleFromCorner, type AlphaMask, type CornerName,
+  angleDeg, EXPLODE_LABEL_W, EXPLODE_ORIGIN, EXPLODE_PAD_PX, explodedBounds, explodedCamera,
+  explodeLabelReserve, explodeTransform, gizmoOf, layerCss, moveTransform, oppositeCornerWorld, perspectiveDistance,
+  pickLayer, projectPlanePoint, rotateTransform, scaleFromCorner, type AlphaMask, type CornerName,
 } from './geometry';
+import { layoutLabelRows } from './explodeLabels';
 import { loadAlphaMask, peekAlphaMask } from './images';
 import { tintedObjectUrl } from './render';
 import { BoxTool } from './BoxTool';
@@ -31,12 +38,47 @@ const CORNER_CURSOR: Record<CornerName, string> = {
 const CHECKER = 'conic-gradient(#2a2a32 0deg 90deg, #1d1d24 90deg 180deg, #2a2a32 180deg 270deg, #1d1d24 270deg 360deg)';
 const EXPLODE_ACCENT = '#2dd4bf';
 const SELECT_ACCENT = '#8b5cf6';
+/** Time constant (ms) of the eased exploded amount: the display chases the store value. */
+const EXPLODE_TAU_MS = 160;
+/** Snap to the target once the remaining distance is below this (keeps the loop finite). */
+const EXPLODE_SNAP = 5e-4;
+const LABEL_H = 26;
+const LABEL_ROW_GAP = 8;
+const LABEL_EDGE = 12;
+
+function requestFrame(cb: (t: number) => void): number {
+  return typeof requestAnimationFrame === 'function'
+    ? requestAnimationFrame(cb)
+    : (setTimeout(() => cb(performance.now()), 16) as unknown as number);
+}
+
+function cancelFrame(id: number): void {
+  if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(id);
+  else clearTimeout(id);
+}
 
 function capture(el: Element | null, pointerId: number): void {
   try {
     el?.setPointerCapture(pointerId);
   } catch {
     // Synthetic pointer events without an active pointer; gestures still run.
+  }
+}
+
+/**
+ * Camera for the exploded view at amount `e`. The first step away from the assembled view saves
+ * that camera; returning to 0 restores it. Writes the store, so zoom/pan and the status bar agree.
+ */
+function applyExplodedCamera(el: HTMLElement | null, assembled: { current: ViewMap | null }, e: number): void {
+  const st = useStudio.getState();
+  if (!st.doc || !el) return;
+  if (e > 0) {
+    if (!assembled.current) assembled.current = { zoom: st.view.zoom, panX: st.view.panX, panY: st.view.panY };
+    const bb = explodedBounds(st.doc.layers.filter((l) => l.visible), { w: st.doc.width, h: st.doc.height }, e);
+    if (bb) st.setView(explodedCamera(bb, el.clientWidth, el.clientHeight));
+  } else if (assembled.current) {
+    st.setView(assembled.current);
+    assembled.current = null;
   }
 }
 
@@ -107,18 +149,20 @@ interface LayerNodeProps {
   layer: Layer;
   index: number;
   count: number;
+  /** Displayed exploded amount (eased), 0..1. */
   exploded: number;
   docMax: number;
   selected: boolean;
-  dragging: boolean;
+  /** Planes take pointer events only in the exploded view (DOM hit-testing follows the 3D transforms). */
+  interactive: boolean;
 }
 
-const LayerNode = memo(function LayerNode({ layer, index, count, exploded, docMax, selected, dragging }: LayerNodeProps) {
+const LayerNode = memo(function LayerNode({ layer, index, count, exploded, docMax, selected, interactive }: LayerNodeProps) {
   const b = layer.bounds;
   const explode = explodeTransform(index, count, exploded, docMax);
   const own = layerCss(layer.transform);
   const transform = explode === 'none' ? own : `${explode} ${own}`;
-  const isExploded = exploded > 0;
+  const is3d = exploded > 0;
   const style: CSSProperties = {
     position: 'absolute',
     left: b.x,
@@ -128,42 +172,25 @@ const LayerNode = memo(function LayerNode({ layer, index, count, exploded, docMa
     transform,
     transformOrigin: '50% 50%',
     opacity: layer.opacity,
-    pointerEvents: isExploded ? 'auto' : 'none',
-    transition: dragging ? 'none' : 'transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1)',
-    willChange: isExploded ? 'transform' : undefined,
+    pointerEvents: interactive ? 'auto' : 'none',
+    transition: 'none',
   };
-  if (isExploded) {
-    style.outline = selected ? `2px solid ${SELECT_ACCENT}` : `1px solid rgba(45, 212, 191, 0.75)`;
-    style.filter = `drop-shadow(0 ${docMax * 0.02}px ${docMax * 0.03}px rgba(0, 0, 0, 0.55))`;
+  if (is3d) {
+    // Outline widths are in screen px (--mls-px is 1 screen px in stage units). No per-plane CSS
+    // drop-shadow: it was measured at ~150 ms per frame in software rendering (see perf notes).
+    style.outline = selected
+      ? `calc(2 * var(--mls-px, 1px)) solid ${SELECT_ACCENT}`
+      : 'calc(1.25 * var(--mls-px, 1px)) solid rgba(45, 212, 191, 0.6)';
+    style.willChange = 'transform';
   }
   return (
     <div data-layer-id={layer.id} style={style}>
       <LayerContent layer={layer} />
-      {isExploded && (
-        <span
-          style={{
-            position: 'absolute',
-            left: 0,
-            bottom: '100%',
-            marginBottom: docMax * 0.012,
-            padding: '2px 8px',
-            borderLeft: `2px solid ${selected ? SELECT_ACCENT : EXPLODE_ACCENT}`,
-            borderRadius: 3,
-            background: 'rgba(10, 10, 14, 0.8)',
-            color: selected ? '#ddd6fe' : '#e4e4e7',
-            fontSize: Math.max(16, docMax / 40),
-            whiteSpace: 'nowrap',
-            pointerEvents: 'none',
-          }}
-        >
-          {layer.name}
-        </span>
-      )}
     </div>
   );
 });
 
-export function Workspace() {
+export function Workspace({ showHud = false }: { showHud?: boolean } = {}) {
   const doc = useStudio((s) => s.doc);
   const view = useStudio((s) => s.view);
   const selectedId = useStudio((s) => s.selectedId);
@@ -171,25 +198,76 @@ export function Workspace() {
   const vpRef = useRef<HTMLDivElement>(null);
   const gestureRef = useRef<Gesture | null>(null);
   const pointersRef = useRef(new Map<number, Pt>()); // client px
-  const [dragging, setDragging] = useState(false);
   const [split, setSplit] = useState(0.5);
   const [maskTick, setMaskTick] = useState(0);
+  const [vpSize, setVpSize] = useState({ w: 0, h: 0 });
   const docId = doc?.id ?? null;
+  const target = view.exploded;
+  const [shown, setShown] = useState(() => target);
+  const shownRef = useRef(shown);
+  const assembledRef = useRef<ViewMap | null>(null);
+  const prevDocId = useRef(docId);
 
   useEffect(() => trackSpaceKey(), []);
 
-  // Fit a newly loaded doc to the viewport; record the viewport size before any doc exists.
+  // A new document starts assembled: snap the displayed amount to 0 and forget the old camera.
+  useEffect(() => {
+    if (prevDocId.current === docId) return;
+    prevDocId.current = docId;
+    shownRef.current = 0;
+    assembledRef.current = null;
+    setShown(0);
+  }, [docId]);
+
+  // Ease the displayed exploded amount toward the store value (toggle, slider, shortcut alike).
+  useEffect(() => {
+    let frame = 0;
+    let last = 0;
+    let alive = true;
+    const step = (now: number) => {
+      if (!alive) return;
+      const goal = useStudio.getState().view.exploded;
+      const cur = shownRef.current;
+      const dt = last === 0 ? 16 : Math.min(64, Math.max(0, now - last));
+      last = now;
+      let next = cur + (goal - cur) * (1 - Math.exp(-dt / EXPLODE_TAU_MS));
+      if (Math.abs(goal - next) < EXPLODE_SNAP) next = goal;
+      if (next !== cur) {
+        shownRef.current = next;
+        setShown(next);
+        applyExplodedCamera(vpRef.current, assembledRef, next);
+      }
+      if (next !== goal) frame = requestFrame(step);
+    };
+    frame = requestFrame(step);
+    return () => {
+      alive = false;
+      cancelFrame(frame);
+    };
+  }, [target, docId]);
+
+  // Fit a newly loaded doc to the viewport (skipped while the viewport has no layout size).
   useEffect(() => {
     const el = vpRef.current;
     if (!el) return;
-    // Skip while the viewport has no layout size (hidden tab, first paint): fitting to 0 px is meaningless.
     if (docId && el.clientWidth > 0 && el.clientHeight > 0) useStudio.getState().fitToView(el.clientWidth, el.clientHeight);
-    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => {
-      if (!useStudio.getState().doc) useStudio.getState().fitToView(el.clientWidth, el.clientHeight);
-    });
+  }, [docId]);
+
+  // Track the viewport size: refit an exploded stack on resize, and record the size before any doc exists.
+  useEffect(() => {
+    const el = vpRef.current;
+    if (!el) return;
+    const sync = () => {
+      setVpSize({ w: el.clientWidth, h: el.clientHeight });
+      const st = useStudio.getState();
+      if (!st.doc) st.fitToView(el.clientWidth, el.clientHeight);
+      else if (shownRef.current > 0) applyExplodedCamera(el, assembledRef, shownRef.current);
+    };
+    sync();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(sync);
     ro?.observe(el);
     return () => ro?.disconnect();
-  }, [docId]);
+  }, []);
 
   // Alpha masks for pixel-accurate picking; re-render once they arrive.
   useEffect(() => {
@@ -250,12 +328,10 @@ export function Workspace() {
   const beginTransform = (g: Gesture) => {
     gestureRef.current = g;
     useStudio.getState().beginGesture();
-    setDragging(true);
   };
   const endTransform = () => {
     gestureRef.current = null;
     useStudio.getState().endGesture();
-    setDragging(false);
   };
   const pinchGeometry = (): { dist: number; mid: Pt } | null => {
     const pts = [...pointersRef.current.values()];
@@ -416,12 +492,42 @@ export function Workspace() {
   };
 
   const visible = useMemo(() => (doc ? doc.layers.filter((l) => l.visible) : []), [doc]);
-  const exploded = view.exploded;
+  const exploded = shown;
+  const explodedMode = target > 0;
   const docMax = doc ? Math.max(doc.width, doc.height) : 1;
   const isDecompose = mode === 'decompose';
+  const hasLayers = !!doc && doc.layers.length > 0;
+  // Source-only docs show the original as the base image (never a layer); Decompose keeps it under the boxes.
+  const showBackdrop = !!doc?.source && (!hasLayers || isDecompose);
   const selected = doc && selectedId ? doc.layers.find((l) => l.id === selectedId) : undefined;
-  const gizmo = selected && !isDecompose && exploded === 0 ? gizmoOf(selected.bounds, selected.transform, view.zoom) : null;
+  const gizmo = selected && !isDecompose && !explodedMode ? gizmoOf(selected.bounds, selected.transform, view.zoom) : null;
   const cellDoc = Math.max(8, docMax / 48);
+
+  // Callouts: anchor = each plane's right-edge midpoint, projected with the same maths as the stage.
+  const callouts = useMemo(() => {
+    if (!doc || exploded <= 0 || visible.length === 0) return [];
+    const stage = { w: doc.width, h: doc.height };
+    const anchors = visible.map((l, i) => {
+      const p = projectPlanePoint(l.bounds, l.transform, i, visible.length, exploded, stage, l.bounds.w, l.bounds.h / 2);
+      return { layer: l, index: i, screen: docToScreen(p.x, p.y, view) };
+    });
+    const vpW = vpSize.w;
+    const vpH = vpSize.h;
+    const wide = explodeLabelReserve(vpW) > 0;
+    const colX = vpW - EXPLODE_PAD_PX - EXPLODE_LABEL_W;
+    const rows = wide
+      ? layoutLabelRows(anchors.map((a) => ({ id: a.layer.id, ay: a.screen.y })), {
+        height: LABEL_H, gap: LABEL_ROW_GAP, top: LABEL_EDGE, bottom: vpH - LABEL_EDGE,
+      })
+      : null;
+    return anchors
+      .filter((a) => wide || a.layer.id === selectedId)
+      .map((a) => {
+        const y = rows ? (rows.get(a.layer.id) ?? a.screen.y - LABEL_H / 2) : a.screen.y - LABEL_H / 2;
+        const x = wide ? colX : a.screen.x + 14;
+        return { layer: a.layer, n: visible.length - a.index, anchor: a.screen, x, y, wide };
+      });
+  }, [doc, visible, exploded, view, vpSize, selectedId]);
 
   const zoomBy = (factor: number) => {
     const el = vpRef.current;
@@ -438,36 +544,50 @@ export function Workspace() {
     st.setView(zoomAbout(st.view, 1, el.clientWidth / 2, el.clientHeight / 2));
   };
 
+  const stageStyle = {
+    width: doc?.width ?? 0,
+    height: doc?.height ?? 0,
+    transform: `translate(${view.panX}px, ${view.panY}px) scale(${view.zoom})`,
+    transformOrigin: '0 0',
+    perspective: `${perspectiveDistance(docMax)}px`,
+    perspectiveOrigin: `${EXPLODE_ORIGIN.x * 100}% ${EXPLODE_ORIGIN.y * 100}%`,
+    transformStyle: exploded > 0 ? 'preserve-3d' : 'flat',
+    // In 3D the stage background would be a flat plane at z = 0 and hide the planes behind it,
+    // so the checkerboard is only drawn in the assembled view.
+    backgroundImage: exploded > 0 ? undefined : CHECKER,
+    backgroundSize: `${cellDoc * 2}px ${cellDoc * 2}px`,
+    boxShadow: exploded > 0 ? undefined : '0 0 0 1px rgba(255,255,255,0.06), 0 30px 80px rgba(0,0,0,0.5)',
+    '--mls-px': `${1 / view.zoom}px`,
+  } as CSSProperties;
+
+  const viewportStyle: CSSProperties = {
+    touchAction: 'none',
+    background: exploded > 0 ? 'radial-gradient(ellipse 75% 70% at 50% 40%, #1c1c26 0%, #0b0b0f 75%)' : undefined,
+  };
+
   return (
     <div className="relative h-full w-full">
       <div
         ref={vpRef}
         className="absolute inset-0 overflow-hidden bg-[#0d0d10] select-none"
-        style={{ touchAction: 'none' }}
+        style={viewportStyle}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
       >
         {doc && (
-          <div
-            data-stage=""
-            className="absolute left-0 top-0"
-            style={{
-              width: doc.width,
-              height: doc.height,
-              transform: `translate(${view.panX}px, ${view.panY}px) scale(${view.zoom})`,
-              transformOrigin: '0 0',
-              perspective: `${docMax * 3}px`,
-              perspectiveOrigin: '50% 40%',
-              transformStyle: exploded > 0 ? 'preserve-3d' : 'flat',
-              // In 3D the stage background would be a flat plane at z = 0 and hide the planes behind it,
-              // so the checkerboard is only drawn in the assembled view.
-              backgroundImage: exploded > 0 ? undefined : CHECKER,
-              backgroundSize: `${cellDoc * 2}px ${cellDoc * 2}px`,
-              boxShadow: exploded > 0 ? undefined : '0 0 0 1px rgba(255,255,255,0.06), 0 30px 80px rgba(0,0,0,0.5)',
-            }}
-          >
+          <div data-stage="" className="absolute left-0 top-0" style={stageStyle}>
+            {showBackdrop && doc.source && (
+              <img
+                data-source-backdrop=""
+                src={doc.source.url}
+                alt=""
+                draggable={false}
+                className="pointer-events-none absolute inset-0 block h-full w-full"
+              />
+            )}
+
             {visible.map((l, i) => (
               <LayerNode
                 key={l.id}
@@ -477,7 +597,7 @@ export function Workspace() {
                 exploded={exploded}
                 docMax={docMax}
                 selected={l.id === selectedId}
-                dragging={dragging}
+                interactive={explodedMode}
               />
             ))}
 
@@ -529,7 +649,7 @@ export function Workspace() {
 
             {isDecompose && <BoxTool />}
 
-            {doc.source && view.showSource && exploded === 0 && (
+            {doc.source && view.showSource && !explodedMode && hasLayers && (
               <>
                 <div className="pointer-events-none absolute inset-0" style={{ clipPath: `inset(0 ${(1 - split) * 100}% 0 0)` }}>
                   <img src={doc.source.url} alt="" draggable={false} className="block h-full w-full" />
@@ -557,7 +677,86 @@ export function Workspace() {
         )}
       </div>
 
-      {doc && (
+      {doc && doc.source && !hasLayers && (
+        <div
+          data-source-chip=""
+          className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-md border border-white/10 bg-[#16161b]/90 px-2 py-1 text-xs text-zinc-300"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-zinc-400" aria-hidden="true" />
+          Source image · not a layer
+        </div>
+      )}
+
+      {callouts.length > 0 && (
+        <>
+          <svg className="pointer-events-none absolute inset-0" width={vpSize.w} height={vpSize.h} aria-hidden="true">
+            {callouts.map((c) => {
+              if (!c.wide) return null;
+              const tx = c.x - 6;
+              const ty = c.y + LABEL_H / 2;
+              const colour = c.layer.id === selectedId ? SELECT_ACCENT : EXPLODE_ACCENT;
+              return (
+                <g key={c.layer.id} opacity={Math.min(1, exploded * 2.5)}>
+                  <path
+                    d={`M ${c.anchor.x} ${c.anchor.y} C ${c.anchor.x + 60} ${c.anchor.y}, ${tx - 60} ${ty}, ${tx} ${ty}`}
+                    fill="none"
+                    stroke={colour}
+                    strokeOpacity={0.7}
+                    strokeWidth={1}
+                  />
+                  <circle cx={c.anchor.x} cy={c.anchor.y} r={3} fill={colour} />
+                </g>
+              );
+            })}
+          </svg>
+          {callouts.map((c) => {
+            const isSel = c.layer.id === selectedId;
+            return (
+              <div
+                key={c.layer.id}
+                data-layer-label={c.layer.id}
+                role="button"
+                tabIndex={-1}
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  useStudio.getState().select(c.layer.id);
+                }}
+                style={{
+                  position: 'absolute',
+                  left: c.x,
+                  top: c.y,
+                  width: c.wide ? EXPLODE_LABEL_W : undefined,
+                  height: LABEL_H,
+                  boxSizing: 'border-box',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '0 10px 0 9px',
+                  borderRadius: 6,
+                  background: isSel ? 'rgba(45, 27, 105, 0.82)' : 'rgba(14, 14, 18, 0.86)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderLeft: `2px solid ${isSel ? SELECT_ACCENT : EXPLODE_ACCENT}`,
+                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.35)',
+                  color: '#e4e4e7',
+                  fontSize: 13,
+                  fontWeight: 500,
+                  lineHeight: 1,
+                  whiteSpace: 'nowrap',
+                  opacity: Math.min(1, exploded * 2.5),
+                  pointerEvents: 'auto',
+                  cursor: 'pointer',
+                  zIndex: 5,
+                }}
+              >
+                <span className="text-[11px] tabular-nums text-zinc-400">{String(c.n).padStart(2, '0')}</span>
+                <span className="min-w-0 flex-1 truncate">{c.layer.name}</span>
+              </div>
+            );
+          })}
+        </>
+      )}
+
+      {showHud && doc && (
         <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-md border border-white/10 bg-[#16161b]/90 px-1.5 py-1 text-xs text-zinc-300">
           <button type="button" onClick={() => zoomBy(1 / 1.25)} className="rounded px-2 py-0.5 hover:bg-white/10" aria-label="Zoom out">−</button>
           <span className="w-12 text-center tabular-nums">{Math.round(clampZoom(view.zoom) * 100)}%</span>

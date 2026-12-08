@@ -5,12 +5,14 @@ import { Button, IconButton, cx } from './ui';
 import { useNow } from './hooks';
 import { fitActiveViewport, zoomBy } from './viewport';
 import { elapsedSeconds } from './panels/shared';
+import { PrecomputedBadge, useIsDemo } from './PrecomputedBadge';
 
 export function StatusBar() {
   const doc = useStudio((s) => s.doc);
   const view = useStudio((s) => s.view);
   const setView = useStudio((s) => s.setView);
   const jobs = useStudio((s) => s.jobs);
+  const isDemo = useIsDemo();
   const current = jobs.filter((j) => !j.done && !j.error).at(-1);
   const last = jobs.at(-1);
   const now = useNow(!!current);
@@ -34,11 +36,12 @@ export function StatusBar() {
 
       {doc && (
         <div className="hidden shrink-0 items-center gap-3 border-l border-ink-700 pl-3 tabular-nums lg:flex">
+          {isDemo && <PrecomputedBadge />}
           <span title="Document size">
             {doc.width} × {doc.height} px
           </span>
           {working && (
-            <span title="Model working size" className="text-ink-400">
+            <span title={isDemo ? 'Working size the demo was precomputed at' : 'Model working size'} className="text-ink-400">
               working {working[0]} × {working[1]}
             </span>
           )}
@@ -71,7 +74,7 @@ export function StatusBar() {
             aria-label="Explode amount"
             aria-valuetext={`${Math.round(view.exploded * 100)}% exploded`}
             onChange={(e) => setView({ exploded: Number(e.target.value) })}
-            className="h-1.5 w-28 cursor-pointer accent-accent disabled:cursor-not-allowed disabled:opacity-40"
+            className="h-1.5 w-20 cursor-pointer accent-accent sm:w-28 disabled:cursor-not-allowed disabled:opacity-40"
           />
         </label>
         <button
@@ -110,10 +113,10 @@ export function StatusBar() {
             <span className="max-w-[24rem] truncate">{last.label}: {last.error}</span>
           </span>
         ) : last?.done ? (
-          <span className="flex items-center gap-1.5 text-ink-400">
-            <Icon name="check" className="h-3.5 w-3.5 text-accent" />
-            {last.label}
-            {last.ms !== undefined ? ` · ${(last.ms / 1000).toFixed(1)} s` : ''}
+          <span className="flex min-w-0 items-center gap-1.5 text-ink-400">
+            <Icon name="check" className="h-3.5 w-3.5 shrink-0 text-accent" />
+            <span className="truncate">{last.label} — done</span>
+            {last.ms !== undefined ? <span className="tabular-nums">· {(last.ms / 1000).toFixed(1)} s</span> : null}
           </span>
         ) : (
           <span className="text-ink-500">Ready</span>

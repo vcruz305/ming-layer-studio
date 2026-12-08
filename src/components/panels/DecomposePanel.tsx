@@ -10,6 +10,7 @@ import { LAYER_MODEL } from '../links';
 import { useNow } from '../hooks';
 import { Icon, type IconName } from '../icons';
 import { moveBox, normalizeOrders, removeBox, renameBox } from '../boxes';
+import { DemoRunNotice, useIsDemo } from '../PrecomputedBadge';
 import { useUi } from '../ui-store';
 import { Button, Disclosure, Field, IconButton, INPUT_CLASS, Kbd, Notice, NumberInput, RangeInput, Segmented, SectionTitle, Spinner, TEXTAREA_CLASS, cx } from '../ui';
 import { elapsedSeconds, parseSeed, supports } from './shared';
@@ -43,6 +44,7 @@ export function DecomposePanel() {
   const [error, setError] = useState<string | null>(null);
 
   const busy = !!activeJob;
+  const isDemo = useIsDemo();
   const ordered = normalizeOrders(boxes);
   const targets: BBoxTarget[] = doc
     ? ordered.map((b) => ({ id: b.id, name: b.name, box: toNormalizedBox(b.rect, doc.width, doc.height), order: b.order }))
@@ -54,11 +56,11 @@ export function DecomposePanel() {
   const layerCount = doc?.layers.length ?? 0;
 
   const subSupported = (cap: 'decompose' | 'rig' | 'bbox') => supports(caps, cap);
-  const canRun = !!doc && !busy && subSupported(sub === 'auto' || sub === 'semantic' ? 'decompose' : sub) && (sub !== 'bbox' || targets.length > 0);
+  const canRun = !!doc && !busy && !isDemo && subSupported(sub === 'auto' || sub === 'semantic' ? 'decompose' : sub) && (sub !== 'bbox' || targets.length > 0);
 
   async function onRun() {
     const current = useStudio.getState().doc;
-    if (!current || !canRun || !confirmReplace()) return;
+    if (!current || !canRun || current.meta.demo || !confirmReplace()) return;
     setError(null);
     // Connection store does not mirror design into layer when shared, so resolve it here.
     const conn = useConnection.getState();
@@ -122,7 +124,8 @@ export function DecomposePanel() {
   return (
     <div className="flex flex-col gap-5">
       {!doc && <Notice tone="info" title="Open an image first">Generate one, or open a PNG, JPG or WebP from the welcome screen.</Notice>}
-      {caps === undefined && doc && !layerTested && (
+      {isDemo && <DemoRunNotice action="decompose" />}
+      {caps === undefined && doc && !layerTested && !isDemo && (
         <Notice tone="info" action={<Button size="sm" onClick={() => useUi.getState().openDialog('connection')}><Icon name="plug" /> Test the layer endpoint</Button>}>
           {shared ? 'Design endpoint' : 'Layer endpoint'} not tested yet; the model's capabilities are unknown.
         </Notice>
@@ -229,7 +232,7 @@ export function DecomposePanel() {
             <Icon name="stop" /> Cancel
           </Button>
         )}
-        {layerCount > 0 && !busy && (
+        {layerCount > 0 && !busy && !isDemo && (
           <p className="text-xs text-amber-200/90">Decomposing replaces the current {layerCount} layer{layerCount === 1 ? '' : 's'}. Save the project first to keep them.</p>
         )}
       </div>
@@ -240,7 +243,7 @@ export function DecomposePanel() {
         </Notice>
       )}
 
-      {lastDecompose && !busy && !error && (
+      {lastDecompose && !busy && !error && !isDemo && (
         <Notice tone="ok" title={`${layerCount} layers`}>
           {(lastDecompose.ms / 1000).toFixed(1)} s · working {lastDecompose.workingSize[0]}×{lastDecompose.workingSize[1]} · {lastDecompose.mode}
         </Notice>
@@ -253,7 +256,10 @@ export function DecomposePanel() {
           </pre>
         ) : (
           <pre className="max-h-48 overflow-auto rounded bg-ink-950 p-2 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-ink-300">
-            {lastDecompose?.requestPrompt || 'The provider builds the documented default prompt. It appears here after the first run.'}
+            {lastDecompose?.requestPrompt ||
+              (isDemo && doc?.meta.decomposition?.prompt
+                ? `Precomputed prompt (from the demo bundle):\n${doc.meta.decomposition.prompt}`
+                : 'The provider builds the documented default prompt. It appears here after the first run.')}
           </pre>
         )}
       </Disclosure>

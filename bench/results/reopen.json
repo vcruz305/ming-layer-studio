@@ -1,0 +1,623 @@
+[
+  {
+    "demo": "product-ad",
+    "mode": "raster",
+    "w": 1152,
+    "h": 864,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 1152,
+        "naturalH": 864,
+        "psnrDb": 23.88,
+        "mse": 265.99,
+        "colorPsnrDb": 22.63,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 1152,
+        "naturalH": 864,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 23.88,
+        "mse": 265.99,
+        "colorPsnrDb": 22.63,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 1029689
+      },
+      "flat-original": {
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 1029689
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "product-ad",
+    "mode": "hybrid",
+    "w": 1152,
+    "h": 864,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 1152,
+        "naturalH": 864,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 1152,
+        "naturalH": 864,
+        "psnrDb": 23.88,
+        "mse": 265.99,
+        "colorPsnrDb": 22.63,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 59.44,
+        "mse": 0.074,
+        "colorPsnrDb": 58.2,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 856822
+      },
+      "flat-original": {
+        "psnrDb": 23.88,
+        "mse": 266.105,
+        "colorPsnrDb": 22.63,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 856822
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "product-ad",
+    "mode": "vector",
+    "w": 1152,
+    "h": 864,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 1152,
+        "naturalH": 864,
+        "psnrDb": 20.36,
+        "mse": 597.878,
+        "colorPsnrDb": 19.12,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 1152,
+        "naturalH": 864,
+        "psnrDb": 18.89,
+        "mse": 840.216,
+        "colorPsnrDb": 17.64,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 20.36,
+        "mse": 597.918,
+        "colorPsnrDb": 19.12,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 225909
+      },
+      "flat-original": {
+        "psnrDb": 18.89,
+        "mse": 840.363,
+        "colorPsnrDb": 17.64,
+        "iou": 1,
+        "refPx": 995328,
+        "refOpaquePx": 995328,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 225909
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "character",
+    "mode": "raster",
+    "w": 426,
+    "h": 640,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 426,
+        "naturalH": 640,
+        "psnrDb": 25.43,
+        "mse": 186.056,
+        "colorPsnrDb": 24.2,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 426,
+        "naturalH": 640,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 25.43,
+        "mse": 186.056,
+        "colorPsnrDb": 24.2,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 311005
+      },
+      "flat-original": {
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 311005
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "character",
+    "mode": "hybrid",
+    "w": 426,
+    "h": 640,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 426,
+        "naturalH": 640,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 426,
+        "naturalH": 640,
+        "psnrDb": 25.43,
+        "mse": 186.056,
+        "colorPsnrDb": 24.2,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 57.16,
+        "mse": 0.125,
+        "colorPsnrDb": 55.91,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 48744
+      },
+      "flat-original": {
+        "psnrDb": 25.43,
+        "mse": 186.302,
+        "colorPsnrDb": 24.19,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 48744
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "character",
+    "mode": "vector",
+    "w": 426,
+    "h": 640,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 426,
+        "naturalH": 640,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 426,
+        "naturalH": 640,
+        "psnrDb": 25.43,
+        "mse": 186.056,
+        "colorPsnrDb": 24.2,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 57.16,
+        "mse": 0.125,
+        "colorPsnrDb": 55.91,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 48744
+      },
+      "flat-original": {
+        "psnrDb": 25.43,
+        "mse": 186.302,
+        "colorPsnrDb": 24.19,
+        "iou": 1,
+        "refPx": 272640,
+        "refOpaquePx": 272640,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 48744
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "retro-scene",
+    "mode": "raster",
+    "w": 1280,
+    "h": 720,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 1280,
+        "naturalH": 720,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 1280,
+        "naturalH": 720,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 975003
+      },
+      "flat-original": {
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 975003
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "retro-scene",
+    "mode": "hybrid",
+    "w": 1280,
+    "h": 720,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 1280,
+        "naturalH": 720,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 1280,
+        "naturalH": 720,
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 975003
+      },
+      "flat-original": {
+        "psnrDb": 100,
+        "mse": 0,
+        "colorPsnrDb": 100,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 975003
+      }
+    },
+    "console": []
+  },
+  {
+    "demo": "retro-scene",
+    "mode": "vector",
+    "w": 1280,
+    "h": 720,
+    "img": {
+      "flat-vectorized": {
+        "naturalW": 1280,
+        "naturalH": 720,
+        "psnrDb": 33.16,
+        "mse": 31.424,
+        "colorPsnrDb": 31.91,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0
+      },
+      "flat-original": {
+        "naturalW": 1280,
+        "naturalH": 720,
+        "psnrDb": 33.16,
+        "mse": 31.424,
+        "colorPsnrDb": 31.91,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0
+      }
+    },
+    "inline": {
+      "flat-vectorized": {
+        "psnrDb": 33.16,
+        "mse": 31.417,
+        "colorPsnrDb": 31.91,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 229120
+      },
+      "flat-original": {
+        "psnrDb": 33.16,
+        "mse": 31.417,
+        "colorPsnrDb": 31.91,
+        "iou": 1,
+        "refPx": 921600,
+        "refOpaquePx": 921600,
+        "fpPx": 0,
+        "missPx": 0,
+        "parsed": {
+          "root": "svg",
+          "ns": "http://www.w3.org/2000/svg",
+          "parseError": false
+        },
+        "httpErrors": [],
+        "screenshotBytes": 229120
+      }
+    },
+    "console": []
+  }
+]

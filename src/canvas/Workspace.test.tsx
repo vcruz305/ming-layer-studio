@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Layer, StudioDoc } from '../types';
 import { IDENTITY } from '../types';
@@ -62,7 +62,7 @@ describe('Workspace rendering', () => {
     expect(getByText('No document loaded')).toBeTruthy();
   });
 
-  it('has no 3D transforms when assembled and tilts every plane when exploded', () => {
+  it('has no 3D transforms when assembled and tilts every plane when exploded', async () => {
     setDoc([layer('a'), layer('b'), layer('c')], { exploded: 0 });
     const { container, rerender } = render(<Workspace />);
     const flat = container.querySelector('[data-layer-id="a"]') as HTMLElement;
@@ -70,14 +70,43 @@ describe('Workspace rendering', () => {
 
     act(() => s().setView({ exploded: 0.75 }));
     rerender(<Workspace />);
+    // The displayed amount eases toward the store value; wait for it to settle on 0.75.
+    await waitFor(() => expect(container.querySelector('[data-layer-id="a"]')!.getAttribute('style')).toMatch(/rotateX\(45/), { timeout: 4000 });
     for (const id of ['a', 'b', 'c']) {
       const el = container.querySelector(`[data-layer-id="${id}"]`) as HTMLElement;
-      expect(el.style.transform).toMatch(/rotateX\(42(\.0+)?deg\)/);
+      expect(el.style.transform).toMatch(/rotateX\(45deg\)/);
       expect(el.style.transform).toContain('translateZ(');
-      expect(el.style.outline).toContain('rgba(45, 212, 191');
     }
-    // Labels float above each plane in the exploded view.
-    expect(container.querySelector('[data-layer-id="b"] span')?.textContent).toBe('b');
+  });
+
+  it('labels planes in the exploded view by name in a callout (selected plane only in narrow viewports)', () => {
+    setDoc([layer('a'), layer('b')], { exploded: 1 });
+    const { container } = render(<Workspace />);
+    // jsdom has no layout (0 px viewport), so the callout column is off and only the selected plane is labelled.
+    expect(container.querySelector('[data-layer-label="a"]')).toBeNull();
+    act(() => s().select('b'));
+    expect(container.querySelector('[data-layer-label="b"]')?.textContent).toContain('b');
+  });
+
+  it('shows the original source as a backdrop (not a layer) for a source-only doc, with a chip', () => {
+    useStudio.setState({
+      doc: { ...doc([]), source: { url: 'img:source', width: 300, height: 200, name: 's' } },
+      selectedId: null, boxes: [], mode: 'generate',
+      view: { zoom: 1, panX: 0, panY: 0, exploded: 0, showSource: false }, _history: EMPTY_HISTORY, _gesture: null,
+    });
+    const { container } = render(<Workspace />);
+    const backdrop = container.querySelector('[data-source-backdrop]') as HTMLImageElement;
+    expect(backdrop.getAttribute('src')).toBe('img:source');
+    expect(container.querySelector('[data-layer-id]')).toBeNull();
+    expect(container.querySelector('[data-source-chip]')?.textContent).toContain('not a layer');
+  });
+
+  it('has no zoom HUD by default (the status bar owns zoom); showHud brings it back', () => {
+    setDoc([layer('a')]);
+    const { queryByLabelText, rerender } = render(<Workspace />);
+    expect(queryByLabelText('Zoom in')).toBeNull();
+    rerender(<Workspace showHud />);
+    expect(queryByLabelText('Zoom in')).not.toBeNull();
   });
 
   it('shows the source wipe only in the 2D view with showSource on', () => {

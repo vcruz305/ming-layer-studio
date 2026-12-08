@@ -5,9 +5,14 @@ export type ManifestResult =
   | { status: 'missing' }
   | { status: 'error'; message: string };
 
+/** Base URL with exactly one trailing slash (import.meta.env.BASE_URL is '/x/' but be tolerant of '/x'). */
+export function withSlash(base: string): string {
+  return base.endsWith('/') ? base : `${base}/`;
+}
+
 /** Directory for one demo bundle: <base>demos/<id>/ (base = import.meta.env.BASE_URL). */
 export function demoBaseUrl(base: string, id: string): string {
-  return `${base}demos/${id}/`;
+  return `${withSlash(base)}demos/${id}/`;
 }
 
 /** Asset URL inside a demo bundle. */
@@ -43,13 +48,15 @@ export function parseDemoIndex(json: unknown): DemoManifest[] | null {
 export async function loadDemoManifest(base: string, fetchImpl: typeof fetch = fetch, signal?: AbortSignal): Promise<ManifestResult> {
   let res: Response;
   try {
-    res = await fetchImpl(`${base}demos/index.json`, { signal, cache: 'no-cache' });
+    res = await fetchImpl(`${withSlash(base)}demos/index.json`, { signal, cache: 'no-cache' });
   } catch {
     if (signal?.aborted) return { status: 'error', message: 'Cancelled.' };
     return { status: 'error', message: 'Could not reach the demo index.' };
   }
   if (res.status === 404) return { status: 'missing' };
   if (!res.ok) return { status: 'error', message: `The demo index returned HTTP ${res.status}.` };
+  // Static hosts and dev servers often answer unknown paths with the app shell (HTML, 200). That means "not bundled".
+  if ((res.headers.get('content-type') ?? '').includes('text/html')) return { status: 'missing' };
   let json: unknown;
   try {
     json = await res.json();

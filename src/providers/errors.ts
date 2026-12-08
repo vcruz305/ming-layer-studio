@@ -18,8 +18,12 @@ export class ProviderError extends Error {
   }
 }
 
-const CORS_HINT =
-  'Check (1) the bridge is running and reachable at this URL, (2) this page\'s origin is listed in the bridge --allow-origin (defaults: localhost:5173, 127.0.0.1:5173, vcruz305.github.io), (3) the browser Local network access permission for this site is Allow.';
+/** A cross-origin fetch that fails with a TypeError is either a refused/closed port or a CORS/LNA block. */
+export const CROSS_ORIGIN_MESSAGE = 'Could not reach the server, or it blocked this site (CORS)';
+
+function crossOriginHint(targetOrigin: string, pageOrigin: string): string {
+  return `Check (1) is the bridge running on ${targetOrigin} (right host and port)? and (2) does its --allow-origin list include ${pageOrigin} (exact scheme, host and port)? The browser does not say which one failed.`;
+}
 
 function isAbortError(err: unknown): boolean {
   return err instanceof Error && err.name === 'AbortError';
@@ -44,8 +48,7 @@ export function classifyFetchError(err: unknown, url: string): ConnTest {
         hint: 'Run the app from http://localhost (dev/build:local), or serve the bridge behind HTTPS.',
       };
     }
-    const crossOrigin = !!target && !!page && target.origin !== page.origin;
-    if (!crossOrigin) {
+    if (!target || !page || target.origin === page.origin) {
       return {
         ok: false,
         status: 'unreachable',
@@ -53,14 +56,14 @@ export function classifyFetchError(err: unknown, url: string): ConnTest {
         hint: 'Is the bridge running on that host and port? Start it with python3 bridge/ming_bridge.py --model design|layer --model-path ... --ming-repo ...',
       };
     }
-    const lnaCandidate = !!target && addressSpaceOfUrl(target) !== 'public';
+    // Browsers hide the difference between a refused port and a CORS/LNA block for cross-origin
+    // requests, so report both possibilities under one status. 'cors' is reserved for a server that
+    // answered with an origin refusal (see net.ts httpError).
     return {
       ok: false,
-      status: 'cors',
-      message: lnaCandidate
-        ? 'The browser blocked the request to a local address (Local Network Access, CORS, or the bridge is down).'
-        : 'The browser blocked the cross-origin request (CORS), or the endpoint is unreachable.',
-      hint: CORS_HINT,
+      status: 'unreachable',
+      message: CROSS_ORIGIN_MESSAGE,
+      hint: crossOriginHint(target.origin, page.origin),
     };
   }
   const message = err instanceof Error ? err.message : String(err);
@@ -69,8 +72,9 @@ export function classifyFetchError(err: unknown, url: string): ConnTest {
 
 /**
  * Refine a 'cors'/'unreachable' result for local targets from a public page: if the browser reports the
- * granular LNA permission as denied, say so. Chrome names: 'local-network' and 'loopback-network'
- * (never the legacy combined 'local-network-access', which crashes old Chrome).
+ * LNA permission as denied, say so. Probed names, in order: the granular Chrome names 'loopback-network' /
+ * 'local-network', then the combined 'local-network-access'. Unsupported names reject and are caught
+ * (-> 'unknown'), so probing extra names is harmless.
  */
 export async function refineLnaStatus(test: ConnTest, url: string): Promise<ConnTest> {
   if (test.ok || (test.status !== 'cors' && test.status !== 'unreachable')) return test;
@@ -80,22 +84,27 @@ export async function refineLnaStatus(test: ConnTest, url: string): Promise<Conn
   const space = addressSpaceOfUrl(target);
   // LNA only gates a public page reaching into local/loopback space.
   if (space === 'public' || addressSpaceOfUrl(page) !== 'public') return test;
-  const state = await queryPermission(space === 'loopback' ? 'loopback-network' : 'local-network');
-  if (state === 'denied') {
-    return {
-      ok: false,
-      status: 'lna-denied',
-      message: `Browser Local Network Access is denied for ${target.origin}.`,
-      hint: 'Open the site settings (padlock icon) and set "Local network access" (or "Loopback network access") to Allow, reload, then test again.',
-    };
+  const names: PermissionName[] = space === 'loopback'
+    ? ['loopback-network', 'local-network-access']
+    : ['local-network', 'local-network-access'];
+  for (const name of names) {
+    if ((await queryPermission(name)) === 'denied') {
+      return {
+        ok: false,
+        status: 'lna-denied',
+        message: `Browser Local Network Access is denied for ${target.origin}.`,
+        hint: 'Open the site settings (padlock icon) and set "Local network access" (or "Loopback network access") to Allow, reload, then test again.',
+      };
+    }
   }
   return test;
 }
 
 export type PermissionResult = 'granted' | 'denied' | 'prompt' | 'unknown';
+export type PermissionName = 'local-network' | 'loopback-network' | 'local-network-access';
 
-/** Read a Permissions API state; 'unknown' when unsupported (treat as prompt: ask on a user gesture). */
-export async function queryPermission(name: 'local-network' | 'loopback-network'): Promise<PermissionResult> {
+/** Read a Permissions API state; 'unknown' when unsupported or the name is not known to the browser. */
+export async function queryPermission(name: PermissionName): Promise<PermissionResult> {
   try {
     const nav = (globalThis as { navigator?: Navigator }).navigator;
     if (!nav?.permissions?.query) return 'unknown';

@@ -7,6 +7,7 @@ import type { DraftBox, Job, Mode, StudioState, ViewState } from './contract';
 import { EMPTY_HISTORY, recordEdit, redoStep, undoStep, type History, type Snapshot } from './history';
 import { newLayerId } from './importers';
 import { clampZoom, fitView, zoomAbout } from '../canvas/coords';
+import { explodedBounds, explodedCamera } from '../canvas/geometry';
 
 export interface StudioInternals {
   _history: History;
@@ -70,7 +71,14 @@ export const useStudio = create<StudioStore>()((set, get) => {
     set(patch);
   };
 
-  const fitTo = (doc: StudioDoc, vp: { w: number; h: number }) => fitView(doc.width, doc.height, vp.w, vp.h);
+  /** Camera for a doc: the whole doc when assembled, the projected exploded stack when exploded. */
+  const fitTo = (doc: StudioDoc, vp: { w: number; h: number }, exploded: number) => {
+    if (exploded > 0) {
+      const bb = explodedBounds(doc.layers.filter((l) => l.visible), { w: doc.width, h: doc.height }, exploded);
+      if (bb) return explodedCamera(bb, vp.w, vp.h);
+    }
+    return fitView(doc.width, doc.height, vp.w, vp.h);
+  };
 
   return {
     doc: null,
@@ -91,7 +99,7 @@ export const useStudio = create<StudioStore>()((set, get) => {
         boxes: [],
         _history: EMPTY_HISTORY,
         _gesture: null,
-        view: { ...get().view, ...fitTo(next, get()._viewport), exploded: 0 },
+        view: { ...get().view, ...fitTo(next, get()._viewport, 0), exploded: 0 },
       });
     },
 
@@ -217,7 +225,7 @@ export const useStudio = create<StudioStore>()((set, get) => {
         set({ _viewport: vp });
         return;
       }
-      set({ _viewport: vp, view: { ...s.view, ...fitTo(s.doc, vp) } });
+      set({ _viewport: vp, view: { ...s.view, ...fitTo(s.doc, vp, s.view.exploded) } });
     },
 
     setBoxes(boxes) {

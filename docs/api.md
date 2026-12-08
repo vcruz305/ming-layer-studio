@@ -134,8 +134,9 @@ Source lines for the grammar and the mapping:
 
 **Open discrepancy:** the README describes the 0-999 mapping on a "1000x1000 scale", while the
 pipeline that produced working layers (`make_crops.py`) maps to `999/(W-1)`. The client follows the
-pipeline (`999/(W-1)` inclusive edges). For a full-frame box the two differ by less than 0.1%. This
-has not been checked against model output, and no real-model run has been done yet.
+pipeline (`999/(W-1)` inclusive edges). For a full-frame box the two differ by less than 0.1%. The real-model run
+below confirms that the 0-999 xyxy prompt places the named objects correctly. It does not tell the two
+mappings apart, since they differ by less than 0.1%.
 
 ## Image-generation endpoint (design)
 
@@ -168,6 +169,11 @@ Error bodies (bridge): `{"error": {"message": "...", "type": "invalid_request_er
 Client-side failures use the `ConnStatus` values in `src/types.ts`: `unreachable`, `cors`,
 `lna-denied`, `mixed-content`, `timeout`, `auth`, `http-error`, `bad-response`.
 
+`cors` means the server answered with an origin refusal (403). A cross-origin request that fails with no
+HTTP answer is reported as `unreachable` with the message "Could not reach the server, or it blocked this site (CORS)".
+The browser does not say whether the port is closed or the origin was blocked, so the hint lists both checks.
+`lna-denied` replaces it when the browser reports Local Network Access as denied.
+
 ## Security rules
 
 - The bridge binds to `127.0.0.1` by default. Any other host requires `--allow-lan`, and it prints a warning.
@@ -175,8 +181,12 @@ Client-side failures use the `ConnStatus` values in `src/types.ts`: `unreachable
 - Host header (DNS-rebinding guard): when bound to a loopback address, only `localhost`, `127.0.0.1` or `::1`
   Host values are accepted. With `--allow-lan` the Host check is off, so use `--api-key-file` and a
   TLS-terminating proxy that enforces its own Host allowlist.
-- Origin: exact match against `--allow-origin` (default `http://localhost:5173`, `http://127.0.0.1:5173`,
-  `https://vcruz305.github.io`). No `*`. Responses carry `Vary: Origin`.
+- Origin: exact match on scheme, host and port against `--allow-origin` (default `http://localhost:5173`,
+  `http://127.0.0.1:5173`, `https://vcruz305.github.io`). `http://127.0.0.1:<other port>`, a different scheme, and
+  `Origin: null` are refused with 403, even with a valid key. No `*`. Responses carry `Vary: Origin`.
+- A page served by the bridge itself (`--static`) is same-origin only when its Origin equals `http://<Host header>`
+  exactly, port included. Requests with no Origin header (curl, server-side) are not origin-checked; they pass when no
+  key is set, and need a valid bearer key otherwise.
 - Preflight (`OPTIONS`) does not need auth. For an allowed origin it returns `Access-Control-Allow-Private-Network: true`
   when the request asks for it (best-effort; Chrome has moved on to Local Network Access).
 - Bearer auth (`--api-key-file`, at least 16 chars): constant-time compare. The key is never read from a query
@@ -198,3 +208,120 @@ Client-side failures use the `ConnStatus` values in `src/types.ts`: `unreachable
 
 `--fake` returns deterministic synthetic RGBA results with the real response shape and no torch
 import (`FakeEngine`). Use it for tests only. Health reports `"fake": true`, and the client shows a hint.
+
+## Verified against the real model
+
+**Status.** Verified on this bridge (`bridge/ming_bridge.py`, real mode, not `--fake`) on an NVIDIA DGX Spark
+(GB10, 128 GB unified memory, 2026-12-08). Runtime: the Ming repo's own `infer.py` (bf16, eager attention, `cuda:0`) inside
+a Python venv. **vLLM-Omni itself was NOT tested**: it is not installed on the Spark. The `vllm-omni` adapter
+is protocol-compatible with the bridge only as far as the requests and responses below were exercised.
+
+Each model ran as one transient systemd unit at a time (GPU lock wrapper), bound to `127.0.0.1` with
+`--api-key-file`. The key is not shown here. Both units were stopped afterwards. Requests were sent from the Spark
+itself, because the bridge only listens on loopback. Layer runs used port 8091, design runs port 8092.
+
+### Timings (single run each; the first call after a model load is included)
+
+| Run | Bucket | Steps / cfg | Output | Server `ming_bridge.ms` | Client wall |
+|---|---|---|---|---|---|
+| Layer model load (bridge `loading` → `ready`) | — | — | — | 3 min 22 s | — |
+| Decompose `retro-scene/source.png`, 5 layers | 512 | 12 / 2.0 | 6 PNG (composite + 5), 1,177,598 B | 91,081 ms | 91.3 s |
+| Bbox decompose `product-ad/source.png`, 2 boxes + background | 512 | 12 / 2.0 | 4 PNG (composite + 3), 850,438 B | 57,764 ms | 59.0 s |
+| Design model load (bridge `loading` → `ready`) | — | — | — | 4 min 29 s | — |
+| `POST /v1/images/generations`, 1024x1024 | 1024 | 12 / 1.0 | 1 PNG, 1,906,208 B | 23,897 ms | 24.3 s |
+| `POST /v1/chat/completions` text-to-image, 1024x1024 | 1024 | 12 / 1.0 | 1 PNG, 1,906,491 B | 22,070 ms | 22.4 s |
+
+Memory: `MemAvailable` was sampled every 30 s during the bbox run and the design generation runs, and it stayed above
+60 GiB. It was also above 60 GiB at each design health check during load. The retro decompose run was checked only before
+and after, not sampled. The 4 GiB stop threshold was never reached.
+
+### Requests (sanitized)
+
+Endpoint for decompose and bbox: `http://127.0.0.1:8091/v1` (`/chat/completions`). Generate: `http://127.0.0.1:8092/v1`.
+Every request carries `Authorization: Bearer <key>` and `Content-Type: application/json`. The base64 image payload is elided.
+
+Decompose (`retro-scene/source.png`, 743,120 bytes, base64 in `image_url.url`):
+
+```json
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "messages": [{"role": "user", "content": [
+    {"type": "image_url", "image_url": {"url": "data:image/png;base64,<base64 of retro-scene/source.png>"}},
+    {"type": "text", "text": "Decompose this image into 5 layers."}
+  ]}],
+  "modalities": ["image"],
+  "extra_body": {"num_layers": 5, "resolution": 512, "num_inference_steps": 12, "guidance_scale": 2.0, "seed": 42}
+}
+```
+
+Bbox (`product-ad/source.png`, 1152x864; the boxes are doc px `headphones (x 528, y 190, w 472, h 500)`,
+`headline (x 56, y 128, w 528, h 202)`, converted with `toNormalizedBox`; the text is `buildBBoxPrompt` output):
+
+```json
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "messages": [{"role": "user", "content": [
+    {"type": "image_url", "image_url": {"url": "data:image/png;base64,<base64 of product-ad/source.png, 1077760 chars>"}},
+    {"type": "text", "text": "Decompose this image into 3 layers with the following specifications:\n\nNumber of layers: 3\nLayer 1: The foreground element at bbox [458, 220, 867, 798] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: Wireless noise-cancelling headphones.\nLayer 2: The foreground element at bbox [49, 148, 506, 381] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: Headline text \"SOUND, UNLAYERED\".\nLayer 3: The remaining background.\n"}
+  ]}],
+  "modalities": ["image"],
+  "extra_body": {"num_layers": 3, "resolution": 512, "num_inference_steps": 12, "guidance_scale": 2.0, "seed": 42}
+}
+```
+
+Generate, OpenAI style (`POST http://127.0.0.1:8092/v1/images/generations`):
+
+```json
+{"model": "inclusionAI/Ming-Image-0.2-Design", "prompt": "A ceramic teapot on a wooden table, soft morning light, studio photo",
+ "n": 1, "size": "1024x1024", "response_format": "b64_json", "seed": 42, "num_inference_steps": 12, "guidance_scale": 1.0}
+```
+
+Generate, chat style (`POST http://127.0.0.1:8092/v1/chat/completions`):
+
+```json
+{"model": "inclusionAI/Ming-Image-0.2-Design", "messages": [{"role": "user", "content": "A ceramic teapot on a wooden table, soft morning light, studio photo"}],
+ "modalities": ["image"], "extra_body": {"width": 1024, "height": 1024, "seed": 42, "num_inference_steps": 12, "guidance_scale": 1.0}}
+```
+
+### Responses (structure, from the real runs)
+
+Chat decompose (`composite` at `choices[0].message.content[0]`, layers after it, front-to-back):
+
+```json
+{"id": "chatcmpl-…", "object": "chat.completion", "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+ "choices": [{"index": 0, "message": {"role": "assistant", "content": [
+   {"type": "image_url", "image_url": {"url": "data:image/png;base64,…"}}, "… 5 more image_url parts …"]}, "finish_reason": "stop"}],
+ "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+ "ming_bridge": {"role": "layer", "task": "layer-decompose", "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+   "runtime": "ming-bridge 0.1.0", "fake": false, "seed": 42, "steps": 12, "cfg": 2.0,
+   "prompt": "Decompose this image into 5 layers.", "ms": 91081, "layer_order": "front-to-back",
+   "composite_index": 0, "layer_count": 5, "resolution_bucket": 512, "working_size": [682, 384]}}
+```
+
+The bbox run returns the same shape with 4 parts (`layer_count: 3`, `working_size: [576, 432]`, `ms: 57764`).
+
+Generate (`data[0]`): `{"created": …, "data": [{"b64_json": "…", "width": 1024, "height": 1024}], "ming_bridge": {"role": "design",
+"task": "text-to-image", "fake": false, "seed": 42, "steps": 12, "cfg": 1.0, "ms": 23897, "size": [1024, 1024], "working_size": [1024, 1024]}}`.
+The chat-style text-to-image response has the same `choices[0].message.content` shape as decompose, with one part.
+
+### What the output showed
+
+- **Decompose, 5 layers.** Six RGBA PNGs at 682x384, in the order composite, then layers 1-5. The composite is nearly opaque
+  (alpha 249-255). Layer alpha transparent fractions are 0.98, 0.95, 0.96, 0.39 and 0.00. Layer 5, the last one, is the opaque
+  background (alpha 253-255).
+- **Bbox, 2 boxes + background.** Inspected on a checkerboard contact sheet (composite, Layer 1, Layer 2, Layer 3):
+  Layer 1 contains only the headphones, at the right-centre position of the box. Layer 2 contains only the
+  "SOUND, UNLAYERED" headline, top-left. Layer 3 is the background (gradient, sun disc, accent shapes) with neither object.
+  Layer 1 is 81% transparent and Layer 2 is 86% transparent. Layer 3 is opaque. The subtitle "Wireless noise-cancelling
+  headphones" was not boxed, and I could not find it in any of the three layers at this scale, only in the composite.
+  This confirms the 0-999 `xyxy` mapping and the prompt syntax against the real model for these two boxes.
+- **Design.** Both 1024x1024 requests returned a 1024x1024 RGBA PNG. The `images/generations` output was inspected: a
+  coherent ceramic teapot on a wooden table, matching the prompt.
+
+### Limitations
+
+- One run per request, one seed. These are not benchmark numbers; they include first-call warm-up.
+- The bbox run used 2 non-overlapping boxes, so Layer 1 vs Layer 2 stacking order was not tested.
+- vLLM-Omni was not tested (see status). Only the bridge's OpenAI-style and vLLM-Omni-style request shapes above were exercised.
+- The bridge logs `FutureWarning`s from the Ming repo (torch `autocast`, `torch_dtype`), which are not bridge errors.
+- Only the Spark (GB10) was used. Other GPUs are untested.

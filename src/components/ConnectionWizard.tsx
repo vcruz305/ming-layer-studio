@@ -304,11 +304,11 @@ function CapabilityList({ caps }: { caps: Capabilities }) {
           </span>
         ))}
       </div>
-      {(caps.maxLayers !== undefined || caps.buckets) && (
+      {(caps.maxLayers !== undefined || (caps.buckets && caps.buckets.length > 0)) && (
         <p className="text-ink-400">
           {caps.maxLayers !== undefined ? `Up to ${caps.maxLayers} layers` : ''}
-          {caps.maxLayers !== undefined && caps.buckets ? ' · ' : ''}
-          {caps.buckets ? `buckets ${caps.buckets.join(', ')}` : ''}
+          {caps.maxLayers !== undefined && caps.buckets && caps.buckets.length > 0 ? ' · ' : ''}
+          {caps.buckets && caps.buckets.length > 0 ? `buckets ${caps.buckets.join(', ')}` : ''}
         </p>
       )}
       {caps.notes.map((n) => (

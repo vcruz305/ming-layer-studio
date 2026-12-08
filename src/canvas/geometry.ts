@@ -180,137 +180,181 @@ export function pickLayer(layers: Layer[], p: Pt, maskFor: (l: Layer) => AlphaMa
   return null;
 }
 
-export const EXPLODE_TILT_DEG = 60;
-export const EXPLODE_TWIST_DEG = -16;
-/** Maximum plane spacing, as a fraction of the larger doc side. */
-export const EXPLODE_SPACING_MAX = 0.11;
-/** Total stack depth budget (first to last plane), as a fraction of the larger doc side. Spacing shrinks past this. */
-export const EXPLODE_STACK_BUDGET = 0.85;
-/** CSS perspective distance, as a multiple of the larger doc side. */
-export const EXPLODE_PERSPECTIVE = 2.4;
-/** CSS perspective-origin, as a fraction of the stage. */
-export const EXPLODE_ORIGIN: Pt = { x: 0.5, y: 0.4 };
-/** Screen px kept clear around the exploded stack when fitting the camera. */
-export const EXPLODE_PAD_PX = 36;
-/** Callout column width and gap (screen px), reserved on the right of the exploded stack. */
-export const EXPLODE_LABEL_W = 200;
-export const EXPLODE_LABEL_GAP = 24;
-/** Viewports narrower than this drop the callout column (labels then sit at their planes). */
-export const EXPLODE_LABEL_MIN_VIEWPORT = 720;
+// ---------------------------------------------------------------- exploded view (floating cards)
+// Each visible layer is a card: a box the size of the layer's content (its alpha box, or its bounds
+// for vector/text), holding the layer at the same doc position, so pixels stay where they were.
+// The cards sit on one rig, which turns about the doc centre (rotateX then rotateY) while each card
+// is pushed back or forward along the rig's Z by its depth. The stage perspective projects it.
+
+/** Rig rotation at full explode, deg. Negative Y puts the front (last) layers on the left, near the viewer. */
+export const EXPLODE_ROTATE_Y_DEG = -38;
+export const EXPLODE_ROTATE_X_DEG = -18;
+/** Plane spacing and total depth budget, as fractions of the larger doc side. */
+export const EXPLODE_SPACING = 0.26;
+export const EXPLODE_STACK_BUDGET = 1.3;
+/** CSS perspective distance, as a multiple of the larger doc side. The perspective origin is the doc centre. */
+export const EXPLODE_PERSPECTIVE = 2.6;
+/** Doc px added around each layer's content box, so anti-aliased edges sit inside the card. */
+export const CARD_PAD = 2;
+/** Card corner radius and outline width, screen px (converted to doc px by the zoom at draw time). */
+export const CARD_RADIUS_PX = 14;
+export const CARD_OUTLINE_PX = 1.5;
+/** Screen px kept clear around the fitted stack (wide and narrow viewports). */
+export const EXPLODE_PAD_PX = 28;
+export const EXPLODE_PAD_NARROW_PX = 16;
+/** Viewports narrower than this use the narrow padding. */
+export const EXPLODE_NARROW_VIEWPORT = 480;
+
+/**
+ * One plane of the exploded stack: the layer's bounds and transform, and its content rect (absolute
+ * doc px at identity, from the alpha box) when known. Without `content` the bounds are used.
+ */
+export interface ExplodePlane {
+  bounds: Rect;
+  transform: Transform;
+  name?: string;
+  content?: Rect;
+}
 
 const clamp01 = (e: number): number => (Number.isFinite(e) ? Math.min(1, Math.max(0, e)) : 0);
 
-/**
- * Distance between neighbouring planes (doc px). Capped at EXPLODE_SPACING_MAX of the doc, and
- * shrunk so the whole stack stays within EXPLODE_STACK_BUDGET no matter how many layers there are.
- */
+/** Distance between neighbouring cards along the rig's Z (doc px at full explode). */
 export function explodeSpacing(count: number, docMax: number): number {
-  if (count <= 1) return docMax * EXPLODE_SPACING_MAX;
-  return Math.min(docMax * EXPLODE_SPACING_MAX, (docMax * EXPLODE_STACK_BUDGET) / (count - 1));
+  if (count <= 1) return docMax * EXPLODE_SPACING;
+  return Math.min(docMax * EXPLODE_SPACING, (docMax * EXPLODE_STACK_BUDGET) / (count - 1));
 }
 
-/** Perspective distance (doc px) used for the exploded stage. Mirrors the `perspective` CSS on the stage. */
+/** Depth of card `index` of `count` at full explode, centred on z = 0 (higher index = nearer the viewer). */
+export function cardDepth(index: number, count: number, docMax: number): number {
+  return (index - (count - 1) / 2) * explodeSpacing(count, docMax);
+}
+
+/** Perspective distance (doc px) of the exploded stage. Mirrors the `perspective` CSS on the stage. */
 export function perspectiveDistance(docMax: number): number {
   return docMax * EXPLODE_PERSPECTIVE;
 }
 
-/**
- * CSS transform for a plane in the exploded view. `e` in 0..1 (0 → 'none').
- * Planes are centred around z = 0 and tilt/twist together, so the stack floats along a rotated axis.
- */
-export function explodeTransform(index: number, count: number, e: number, docMax: number): string {
-  const k = clamp01(e);
-  if (k <= 0) return 'none';
-  const z = (index - (count - 1) / 2) * explodeSpacing(count, docMax) * k;
-  return `rotateX(${(EXPLODE_TILT_DEG * k).toFixed(3)}deg) rotateZ(${(EXPLODE_TWIST_DEG * k).toFixed(3)}deg) translateZ(${z.toFixed(2)}px)`;
+/** The content rect (absolute doc px) of a plane, or its bounds when no content box is known. */
+export function planeContent(p: ExplodePlane): Rect {
+  return p.content ?? p.bounds;
 }
 
 /**
- * Stage px of a point (u, v) in the layer's own px (0..w, 0..h) on plane `index` of `count`, at
- * exploded amount `e`. Mirrors the CSS the workspace emits: the layer transform (scale, rotate,
- * translate) then the explode transform, both about the bounds centre, then the stage perspective.
+ * Card rect (doc px, axis-aligned): the content rect after the layer's own transform, padded by
+ * CARD_PAD. At identity transform this is the content rect itself. The plane inside the card sits at
+ * (bounds.x − card.x, bounds.y − card.y), so the layer's pixels land exactly where the flat composite puts them.
  */
-export function projectPlanePoint(
-  bounds: Rect, t: Transform, index: number, count: number, e: number, stage: { w: number; h: number }, u: number, v: number,
-): Pt {
-  const docMax = Math.max(stage.w, stage.h, 1);
-  const rad = (t.rotation * Math.PI) / 180;
-  const c = Math.cos(rad);
-  const s = Math.sin(rad);
-  const px = (u - bounds.w / 2) * t.scaleX;
-  const py = (v - bounds.h / 2) * t.scaleY;
-  let x = c * px - s * py + t.x;
-  let y = s * px + c * py + t.y;
-  let z = 0;
-  const k = clamp01(e);
-  if (k > 0) {
-    z = (index - (count - 1) / 2) * explodeSpacing(count, docMax) * k;
-    // CSS `rotateX(a) rotateZ(b) translateZ(z)`: translate first, then rotate about Z, then about X.
-    const zr = (EXPLODE_TWIST_DEG * k * Math.PI) / 180;
-    const cz = Math.cos(zr);
-    const sz = Math.sin(zr);
-    const x1 = cz * x - sz * y;
-    const y1 = sz * x + cz * y;
-    x = x1;
-    y = y1;
-    const xr = (EXPLODE_TILT_DEG * k * Math.PI) / 180;
-    const cx = Math.cos(xr);
-    const sx = Math.sin(xr);
-    const y2 = cx * y - sx * z;
-    const z2 = sx * y + cx * z;
-    y = y2;
-    z = z2;
-  }
-  // CSS perspective: w = 1 − z/d, measured from the perspective origin on the stage.
-  const d = perspectiveDistance(docMax);
-  const ox = stage.w * EXPLODE_ORIGIN.x;
-  const oy = stage.h * EXPLODE_ORIGIN.y;
-  const div = 1 - z / d;
-  const X = bounds.x + bounds.w / 2 + x;
-  const Y = bounds.y + bounds.h / 2 + y;
-  return { x: ox + (X - ox) / div, y: oy + (Y - oy) / div };
-}
-
-/**
- * Bounding box (stage px) of every plane at exploded amount `e`, grown by a shadow margin.
- * `planes` must be the visible layers in BACK-to-FRONT order (the same order the stage renders).
- */
-export function explodedBounds(planes: Pick<Layer, 'bounds' | 'transform'>[], stage: { w: number; h: number }, e: number): Rect | null {
-  if (planes.length === 0) return null;
+export function cardRectOf(p: ExplodePlane): Rect {
+  const c = planeContent(p);
+  const m = layerAffine(p.bounds, p.transform);
+  const pts = [
+    applyAffine(m, { x: c.x, y: c.y }),
+    applyAffine(m, { x: c.x + c.w, y: c.y }),
+    applyAffine(m, { x: c.x + c.w, y: c.y + c.h }),
+    applyAffine(m, { x: c.x, y: c.y + c.h }),
+  ];
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
   let maxY = -Infinity;
-  planes.forEach((p, i) => {
-    const { w, h } = p.bounds;
-    for (const [u, v] of [[0, 0], [w, 0], [w, h], [0, h]] as const) {
-      const q = projectPlanePoint(p.bounds, p.transform, i, planes.length, e, stage, u, v);
+  for (const q of pts) {
+    minX = Math.min(minX, q.x);
+    minY = Math.min(minY, q.y);
+    maxX = Math.max(maxX, q.x);
+    maxY = Math.max(maxY, q.y);
+  }
+  return { x: minX - CARD_PAD, y: minY - CARD_PAD, w: maxX - minX + 2 * CARD_PAD, h: maxY - minY + 2 * CARD_PAD };
+}
+
+export interface ExplodeCard { rect: Rect; depth: number }
+
+/** The cards of a stack, in plane order (back-to-front), at full explode depths. */
+export function explodeCards(planes: ExplodePlane[], stage: { w: number; h: number }): ExplodeCard[] {
+  const docMax = Math.max(stage.w, stage.h, 1);
+  return planes.map((p, i) => ({ rect: cardRectOf(p), depth: cardDepth(i, planes.length, docMax) }));
+}
+
+/** CSS for the rig at amount `e` (0 = identity). Matches projectCardPoint. */
+export function explodeRigCss(e: number): string {
+  const k = clamp01(e);
+  if (k <= 0) return 'none';
+  return `rotateX(${(EXPLODE_ROTATE_X_DEG * k).toFixed(3)}deg) rotateY(${(EXPLODE_ROTATE_Y_DEG * k).toFixed(3)}deg)`;
+}
+
+/** CSS for one card's depth at amount `e`. */
+export function explodeCardCss(depth: number, e: number): string {
+  const k = clamp01(e);
+  if (k <= 0) return 'none';
+  return `translateZ(${(depth * k).toFixed(2)}px)`;
+}
+
+/**
+ * Stage px of a doc point (x, y) on a card at depth `depth`, at amount `e`. Mirrors the CSS the
+ * workspace emits: translateZ on the card, then rotateX·rotateY on the rig about the doc centre,
+ * then the stage perspective about the same centre.
+ */
+export function projectCardPoint(x: number, y: number, depth: number, e: number, stage: { w: number; h: number }): Pt {
+  const k = clamp01(e);
+  const cx = stage.w / 2;
+  const cy = stage.h / 2;
+  let X = x - cx;
+  let Y = y - cy;
+  let Z = depth * k;
+  if (k > 0) {
+    const ry = (EXPLODE_ROTATE_Y_DEG * k * Math.PI) / 180;
+    const rx = (EXPLODE_ROTATE_X_DEG * k * Math.PI) / 180;
+    // rotateX(rx) rotateY(ry): the Y rotation is applied first.
+    const x1 = Math.cos(ry) * X + Math.sin(ry) * Z;
+    const z1 = -Math.sin(ry) * X + Math.cos(ry) * Z;
+    const y2 = Math.cos(rx) * Y - Math.sin(rx) * z1;
+    const z2 = Math.sin(rx) * Y + Math.cos(rx) * z1;
+    X = x1;
+    Y = y2;
+    Z = z2;
+  }
+  const d = perspectiveDistance(Math.max(stage.w, stage.h, 1));
+  const f = d / (d - Z);
+  return { x: cx + X * f, y: cy + Y * f };
+}
+
+/** Stage px bounds of every card at amount `e` (the projected card corners). Null for no cards. */
+export function explodedBoundsOf(cards: ExplodeCard[], stage: { w: number; h: number }, e: number): Rect | null {
+  if (cards.length === 0) return null;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const c of cards) {
+    const r = c.rect;
+    for (const [x, y] of [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]] as const) {
+      const q = projectCardPoint(x, y, c.depth, e, stage);
       minX = Math.min(minX, q.x);
       minY = Math.min(minY, q.y);
       maxX = Math.max(maxX, q.x);
       maxY = Math.max(maxY, q.y);
     }
-  });
-  const margin = Math.max(stage.w, stage.h) * 0.03; // room for the drop shadows
-  return { x: minX - margin, y: minY - margin, w: maxX - minX + 2 * margin, h: maxY - minY + 2 * margin };
+  }
+  return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
 }
 
-/** Screen px reserved on the right for the callout column (0 in narrow viewports). */
-export function explodeLabelReserve(vpW: number): number {
-  return vpW >= EXPLODE_LABEL_MIN_VIEWPORT ? EXPLODE_LABEL_W + EXPLODE_LABEL_GAP : 0;
-}
-
-/** View (zoom/pan) that fits the exploded bounding box in the viewport, leaving room for callouts. */
+/** View (zoom/pan) that fits a stage-px box in the viewport, centred, with the screen padding kept clear. */
 export function explodedCamera(bbox: Rect, vpW: number, vpH: number): ViewMap {
-  const pad = EXPLODE_PAD_PX;
-  const aw = Math.max(1, vpW - 2 * pad - explodeLabelReserve(vpW));
+  const pad = vpW < EXPLODE_NARROW_VIEWPORT ? EXPLODE_PAD_NARROW_PX : EXPLODE_PAD_PX;
+  const aw = Math.max(1, vpW - 2 * pad);
   const ah = Math.max(1, vpH - 2 * pad);
   const zoom = clampZoom(Math.min(aw / Math.max(bbox.w, 1e-6), ah / Math.max(bbox.h, 1e-6)));
-  const cx = pad + aw / 2;
-  const cy = vpH / 2;
   const bx = bbox.x + bbox.w / 2;
   const by = bbox.y + bbox.h / 2;
-  return { zoom, panX: cx - bx * zoom, panY: cy - by * zoom };
+  return { zoom, panX: vpW / 2 - bx * zoom, panY: vpH / 2 - by * zoom };
+}
+
+/**
+ * The camera that frames the exploded stack at amount `e` in a viewport. Shared by the store's fit
+ * and the workspace's live refit. Null when there are no planes.
+ */
+export function explodedFit(planes: ExplodePlane[], stage: { w: number; h: number }, e: number, vpW: number, vpH: number): ViewMap | null {
+  const bb = explodedBoundsOf(explodeCards(planes, stage), stage, e);
+  return bb ? explodedCamera(bb, vpW, vpH) : null;
 }
 
 /** The layer's own transform as a CSS string (matches the canvas compositor). */

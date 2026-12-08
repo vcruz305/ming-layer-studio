@@ -62,30 +62,40 @@ describe('Workspace rendering', () => {
     expect(getByText('No document loaded')).toBeTruthy();
   });
 
-  it('has no 3D transforms when assembled and tilts every plane when exploded', async () => {
+  it('is a flat composite when assembled; the rig turns and cards step back in depth when exploded', async () => {
     setDoc([layer('a'), layer('b'), layer('c')], { exploded: 0 });
     const { container, rerender } = render(<Workspace />);
+    const rig = container.querySelector('[data-rig]') as HTMLElement;
     const flat = container.querySelector('[data-layer-id="a"]') as HTMLElement;
-    expect(flat.style.transform).not.toContain('rotateX');
+    expect(rig.style.transform).toBe('none');
+    expect(flat.style.transform).toBe('none');
+    expect((flat.querySelector('[data-outline]') as HTMLElement).style.opacity).toBe('0');
 
     act(() => s().setView({ exploded: 0.75 }));
     rerender(<Workspace />);
     // The displayed amount eases toward the store value; wait for it to settle on 0.75.
-    await waitFor(() => expect(container.querySelector('[data-layer-id="a"]')!.getAttribute('style')).toMatch(/rotateX\(45/), { timeout: 4000 });
-    for (const id of ['a', 'b', 'c']) {
+    await waitFor(() => expect(rig.style.transform).toMatch(/rotateY\(-28\.5/), { timeout: 4000 });
+    expect(rig.style.transform).toMatch(/rotateX\(-13\.5/);
+    const depths = ['a', 'b', 'c'].map((id) => {
       const el = container.querySelector(`[data-layer-id="${id}"]`) as HTMLElement;
-      expect(el.style.transform).toMatch(/rotateX\(45deg\)/);
-      expect(el.style.transform).toContain('translateZ(');
-    }
+      return Number(/translateZ\((-?[\d.]+)px\)/.exec(el.style.transform)![1]);
+    });
+    expect(depths[0]).toBeLessThan(depths[1]);
+    expect(depths[1]).toBeLessThan(depths[2]);
+    expect(Math.abs(depths[0] + depths[2])).toBeLessThan(0.02);
+    expect(Number((container.querySelector('[data-layer-id="a"] [data-outline]') as HTMLElement).style.opacity)).toBeCloseTo(0.75, 2);
   });
 
-  it('labels planes in the exploded view by name in a callout (selected plane only in narrow viewports)', () => {
+  it('names each card in a tooltip and clicking a card selects it', () => {
     setDoc([layer('a'), layer('b')], { exploded: 1 });
     const { container } = render(<Workspace />);
-    // jsdom has no layout (0 px viewport), so the callout column is off and only the selected plane is labelled.
-    expect(container.querySelector('[data-layer-label="a"]')).toBeNull();
-    act(() => s().select('b'));
-    expect(container.querySelector('[data-layer-label="b"]')?.textContent).toContain('b');
+    const card = container.querySelector('[data-layer-id="b"]') as HTMLElement;
+    expect(card.getAttribute('title')).toBe('b');
+    ptr(card, 'pointerdown', 5, 5);
+    ptr(card, 'pointerup', 5, 5);
+    expect(s().selectedId).toBe('b');
+    expect(container.querySelector('[data-layer-id="b"]')!.hasAttribute('data-selected')).toBe(true);
+    expect(container.querySelector('[data-layer-id="a"]')!.hasAttribute('data-selected')).toBe(false);
   });
 
   it('shows the original source as a backdrop (not a layer) for a source-only doc, with a chip', () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Layer, Rect, Transform } from '../types';
 import { IDENTITY } from '../types';
 import {
-  applyAffine, ALPHA_THRESHOLD, centerOf, CORNER_SIGN, explodeTransform, gizmoOf, hitLayer, invertAffine,
+  applyAffine, ALPHA_THRESHOLD, centerOf, CORNER_SIGN, gizmoOf, hitLayer, invertAffine,
   layerAffine, layerCss, layerCorners, oppositeCornerWorld, pickLayer, rotateTransform, scaleFromCorner,
   moveTransform, toLocal, type AlphaMask,
 } from './geometry';
@@ -162,21 +162,5 @@ describe('picking', () => {
     // Rotated 90° about (50,5): the long side is now vertical, x≈50 is inside, (5,5) is outside.
     expect(hitLayer(l, { x: 50, y: 40 }, undefined)).toBe(true);
     expect(hitLayer(l, { x: 5, y: 5 }, undefined)).toBe(false);
-  });
-});
-
-describe('exploded view transform', () => {
-  it('is none at 0 and grows with the slider', () => {
-    expect(explodeTransform(0, 4, 0, 1000)).toBe('none');
-    expect(explodeTransform(0, 4, 1, 1000)).toContain('rotateX(60.000deg)');
-    expect(explodeTransform(0, 4, 0.5, 1000)).toContain('rotateX(30.000deg)');
-  });
-
-  it('centres the stack around z = 0 (back layers recede, front ones come forward)', () => {
-    const z = (i: number) => Number(/translateZ\((-?[\d.]+)px\)/.exec(explodeTransform(i, 4, 1, 1000))![1]);
-    expect(z(0)).toBeLessThan(0);
-    expect(z(3)).toBeGreaterThan(0);
-    close(z(0) + z(3), 0, 0.02);
-    close(z(1) + z(2), 0, 0.02);
   });
 });

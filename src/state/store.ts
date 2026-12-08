@@ -7,7 +7,8 @@ import type { DraftBox, Job, Mode, StudioState, ViewState } from './contract';
 import { EMPTY_HISTORY, recordEdit, redoStep, undoStep, type History, type Snapshot } from './history';
 import { newLayerId } from './importers';
 import { clampZoom, fitView, zoomAbout } from '../canvas/coords';
-import { explodedBounds, explodedCamera } from '../canvas/geometry';
+import { explodedFit } from '../canvas/geometry';
+import { planeOf } from '../canvas/images';
 
 export interface StudioInternals {
   _history: History;
@@ -74,8 +75,8 @@ export const useStudio = create<StudioStore>()((set, get) => {
   /** Camera for a doc: the whole doc when assembled, the projected exploded stack when exploded. */
   const fitTo = (doc: StudioDoc, vp: { w: number; h: number }, exploded: number) => {
     if (exploded > 0) {
-      const bb = explodedBounds(doc.layers.filter((l) => l.visible), { w: doc.width, h: doc.height }, exploded);
-      if (bb) return explodedCamera(bb, vp.w, vp.h);
+      const fit = explodedFit(doc.layers.filter((l) => l.visible).map(planeOf), { w: doc.width, h: doc.height }, exploded, vp.w, vp.h);
+      if (fit) return fit;
     }
     return fitView(doc.width, doc.height, vp.w, vp.h);
   };

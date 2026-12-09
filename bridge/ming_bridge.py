@@ -660,14 +660,22 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(k, v)
         self.end_headers()
         if not head_only:
-            self.wfile.write(data)
+            try:
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError):
+                sys.stderr.write("[bridge] client disconnected before the response was sent\n")
+                self.close_connection = True
 
     def _json(self, status, obj, headers=None):
         self._send(status, json.dumps(obj, separators=(",", ":")).encode("utf-8"),
                    "application/json; charset=utf-8", headers)
 
     def _error(self, rej: Reject):
-        self._json(rej.status, {"error": {"message": rej.message, "type": rej.etype, "code": rej.code}}, rej.headers)
+        try:
+            self._json(rej.status, {"error": {"message": rej.message, "type": rej.etype, "code": rej.code}}, rej.headers)
+        except (BrokenPipeError, ConnectionResetError):
+            sys.stderr.write("[bridge] client disconnected before the error response was sent\n")
+            self.close_connection = True
 
     # ---- request gate: Host (DNS-rebinding guard), Origin allowlist, auth
     def _gate(self, method: str, path: str):
@@ -776,7 +784,8 @@ class Handler(BaseHTTPRequestHandler):
             self._error(rej)
         except Exception:  # never leak internals to the client
             traceback.print_exc(file=sys.stderr)
-            self._error(Reject(500, "internal bridge error (see bridge log)", "internal_error", "server_error"))
+            if not self.close_connection:
+                self._error(Reject(500, "internal bridge error (see bridge log)", "internal_error", "server_error"))
 
     def _preflight(self):
         origin = self.headers.get("Origin")

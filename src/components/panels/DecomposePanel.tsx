@@ -70,6 +70,7 @@ export function DecomposePanel() {
       ? {
           ...conn.design,
           model: roleModelId('layer', [...(conn.lastTest.design?.models ?? []), conn.layer.model]),
+          timeoutMs: Math.max(conn.design.timeoutMs, conn.layer.timeoutMs, 1_800_000),
         }
       : conn.layer;
     const seed = parseSeed(form.seed);

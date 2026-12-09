@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { roleModelId } from './shared';
+import { roleModelId, decomposeLayerConfig } from './shared';
 import { DESIGN_MODEL, LAYER_MODEL } from '../links';
 
 describe('roleModelId (one server for both roles)', () => {
@@ -24,5 +24,18 @@ describe('roleModelId (one server for both roles)', () => {
   it('falls back to the role constant when nothing usable is known', () => {
     expect(roleModelId('design', [undefined, ''])).toBe(DESIGN_MODEL);
     expect(roleModelId('layer', ['inclusionAI/Ming-Image-0.2-Design'])).toBe(LAYER_MODEL);
+  });
+});
+
+describe('decomposeLayerConfig (per-task timeouts)', () => {
+  it('inherits the layer timeout when not shared', () => {
+    const cfg = decomposeLayerConfig(false, { timeoutMs: 600_000 }, { timeoutMs: 1_800_000 });
+    expect(cfg.timeoutMs).toBe(1_800_000);
+  });
+
+  it('takes the max of all three timeouts when shared, at least 1_800_000', () => {
+    expect(decomposeLayerConfig(true, { timeoutMs: 180_000 }, { timeoutMs: 600_000 }).timeoutMs).toBe(1_800_000);
+    expect(decomposeLayerConfig(true, { timeoutMs: 2_400_000 }, { timeoutMs: 600_000 }).timeoutMs).toBe(2_400_000);
+    expect(decomposeLayerConfig(true, { timeoutMs: 180_000 }, { timeoutMs: 3_600_000 }).timeoutMs).toBe(3_600_000);
   });
 });

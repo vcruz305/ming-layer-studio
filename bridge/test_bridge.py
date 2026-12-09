@@ -615,5 +615,25 @@ class HandlerCorsRegressionTests(unittest.TestCase):
             proc.stop()
 
 
+class DisconnectRegressionTests(unittest.TestCase):
+    """A client that closes the socket before the bridge finishes its job must not crash the server."""
+
+    def test_client_disconnect_during_post_does_not_affect_next_get(self):
+        proc = BridgeProc(model="design")
+        try:
+            # Open a raw socket, send a POST that would trigger a job, close immediately.
+            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            s.connect(("127.0.0.1", proc.port))
+            req = b"POST /v1/images/generations HTTP/1.0\r\nHost: 127.0.0.1\r\nContent-Length: 2\r\n\r\n{}"
+            s.sendall(req)
+            s.close()
+            # Server must still answer a GET /v1/health after the abrupt close.
+            time.sleep(0.05)  # brief settle
+            status, _, _ = call(proc.base, "GET", "/v1/health", timeout=5)
+            self.assertEqual(status, 200)
+        finally:
+            proc.stop()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

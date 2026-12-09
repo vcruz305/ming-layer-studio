@@ -225,7 +225,10 @@ function EndpointSection({
           />
         </Field>
         <Field label="Timeout (seconds)">
-          <NumberInput value={Math.round(cfg.timeoutMs / 1000)} min={5} max={1800} step={1} onCommit={(v) => onPatch({ timeoutMs: v * 1000 })} />
+          <NumberInput value={Math.round(cfg.timeoutMs / 1000)} min={5} max={3600} step={1} onCommit={(v) => onPatch({ timeoutMs: v * 1000 })} />
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            Per request. Layer decomposition at 1024 can take 10-15 min.
+          </p>
         </Field>
       </div>
 

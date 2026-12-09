@@ -13,10 +13,11 @@ import type { Layer, Rect, Transform } from '../types';
 import { clampZoom, screenToDoc, zoomAbout, type Pt, type ViewMap } from './coords';
 import {
   angleDeg, CARD_OUTLINE_PX, CARD_RADIUS_PX, explodeCardCss, explodeCards, explodedBoundsOf, explodedCamera,
-  explodeRigCss, gizmoOf, layerCss, moveTransform, oppositeCornerWorld, perspectiveDistance, pickLayer,
+  explodeRigCss, gizmoOf, layerCss, moveTransform, oppositeFrameCornerWorld, perspectiveDistance, pickLayer,
   rotateTransform, scaleFromCorner, type AlphaMask, type CornerName, type ExplodeCard,
 } from './geometry';
-import { loadAlphaMask, peekAlphaMask, planeOf } from './images';
+import { loadAlphaMask, peekAlphaMask, peekContentFraction, planeOf } from './images';
+import { contentRectFor } from './images';
 import { tintedObjectUrl } from './render';
 import { BoxTool } from './BoxTool';
 import { isSpaceHeld, trackSpaceKey } from './interaction';
@@ -25,7 +26,7 @@ type Gesture =
   | { kind: 'pan'; sx: number; sy: number; panX: number; panY: number }
   | { kind: 'move'; id: string; t0: Transform; p0: Pt }
   | { kind: 'rotate'; id: string; t0: Transform; center: Pt; a0: number }
-  | { kind: 'scale'; id: string; t0: Transform; bounds: Rect; corner: CornerName; anchor: Pt }
+  | { kind: 'scale'; id: string; t0: Transform; bounds: Rect; corner: CornerName; anchor: Pt; frame?: Rect }
   | { kind: 'wipe' }
   | { kind: 'pinch'; dist: number; mid: Pt };
 
@@ -495,9 +496,14 @@ export function Workspace({ showHud = false }: { showHud?: boolean } = {}) {
       }
       if (CORNER_NAMES.includes(name)) {
         const corner = name as CornerName;
+        // The resize anchors on the frame's opposite corner so a content-corner drag scales the
+        // content in place; frame is captured at gesture start and reused by the move handler.
+        const frame = sel.raster?.url
+          ? contentRectFor(sel.bounds, peekContentFraction(sel.raster.url)) ?? sel.bounds
+          : sel.bounds;
         beginTransform({
-          kind: 'scale', id: sel.id, t0: sel.transform, bounds: sel.bounds, corner,
-          anchor: oppositeCornerWorld(sel.bounds, sel.transform, corner),
+          kind: 'scale', id: sel.id, t0: sel.transform, bounds: sel.bounds, corner, frame,
+          anchor: oppositeFrameCornerWorld(sel.bounds, sel.transform, frame, corner),
         });
         return;
       }
@@ -585,6 +591,7 @@ export function Workspace({ showHud = false }: { showHud?: boolean } = {}) {
         const p = docAt(e.clientX, e.clientY);
         const t = scaleFromCorner({
           bounds: g.bounds, t0: g.t0, corner: g.corner, anchor: g.anchor, pointer: p, keepRatio: e.shiftKey,
+          frame: g.frame,
         });
         st.updateLayer(g.id, { transform: t }, { history: false });
         return;
@@ -617,7 +624,14 @@ export function Workspace({ showHud = false }: { showHud?: boolean } = {}) {
   // pre-decompose box workflow). Exploded mode draws the layers, not a flat copy of the picture.
   const showBackdrop = !!doc?.source && (explodedMode ? !hasLayers : !hasVisibleLayers);
   const selected = doc && selectedId ? doc.layers.find((l) => l.id === selectedId) : undefined;
-  const gizmo = selected && !isDecompose && !explodedMode ? gizmoOf(selected.bounds, selected.transform, view.zoom) : null;
+  // Selection frame hugs the visible content, not the full layer bounds (Ming layers carry low-alpha
+  // residue across the whole canvas, so the bounds are much larger than the content). Fallback: bounds.
+  const frameRect = selected && selected.raster?.url
+    ? contentRectFor(selected.bounds, peekContentFraction(selected.raster.url)) ?? selected.bounds
+    : selected?.bounds;
+  const gizmo = selected && !isDecompose && !explodedMode && frameRect
+    ? gizmoOf(selected.bounds, selected.transform, view.zoom, frameRect)
+    : null;
   const cellDoc = Math.max(8, docMax / 48);
 
   const zoomBy = (factor: number) => {

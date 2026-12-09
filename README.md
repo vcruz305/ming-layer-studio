@@ -26,7 +26,7 @@ endpoint. Details of the three demos are in [docs/demos.md](docs/demos.md). The 
 
 ![Welcome screen with the demo button, the connect button and the drop zone](docs/assets/screenshots/01-welcome.png)
 
-![Edit view of the product-ad demo: six layers in the stack, no endpoint needed](docs/assets/screenshots/02-demo-edit.png)
+![Edit view of the photoreal Painted set demo: seven Ming layers, the leather hat selected with a frame that hugs the hat, no endpoint needed](docs/assets/screenshots/02-demo-edit.png)
 
 ## Features
 
@@ -37,13 +37,13 @@ endpoint. Details of the three demos are in [docs/demos.md](docs/demos.md). The 
   tint, and undo or redo.
 - **Exploded view:** pull the layers apart in 3D to check overlaps and stacking.
 
-  ![Exploded view of the product-ad demo, layers pulled apart with labels](docs/assets/screenshots/03-exploded-view.png)
+  ![Exploded view of the Painted set demo: each layer floats as a cropped card in a 3D stack](docs/assets/screenshots/03-exploded-view.png)
 
 - **Source compare:** compare the layers against the original image.
 - **Vectorize:** trace any layer to SVG paths in a Web Worker with VTracer. Presets: logo, flat, pixel,
   detailed, photo.
 
-  ![Vectorize tab, screenshot taken on the former character demo (no longer bundled): the Eyes layer traced, with raster and vector previews](docs/assets/screenshots/04-vectorize.png)
+  ![Vectorize tab on the product-ad demo: the headline layer traced in the browser, raster and vector previews side by side (15 paths, 11.4 KB)](docs/assets/screenshots/04-vectorize.png)
 
 - **Layered SVG export:** hybrid (recommended), raster or full-vector modes. See [docs/svg-export.md](docs/svg-export.md).
 
@@ -58,7 +58,7 @@ endpoint. Details of the three demos are in [docs/demos.md](docs/demos.md). The 
 The app needs an inference endpoint for Generate and Decompose. Demo mode does not. Pick one of three ways
 to connect. Full details and troubleshooting are in [docs/connect.md](docs/connect.md).
 
-![Connection wizard with a design and a layer endpoint, both not tested](docs/assets/screenshots/06-connect-wizard.png)
+![Connection wizard in shared-server mode, connected to a local ming-bridge (fake mode, for the screenshot)](docs/assets/screenshots/06-connect-wizard.png)
 
 1. **Direct from the Pages site to a local server.** Run a vLLM-Omni server on your machine, for example
    at `http://127.0.0.1:8091/v1`, and make sure your server sends
@@ -204,7 +204,7 @@ Sources: [`bench/results/export.md`](bench/results/export.md) and [`bench/result
 The screenshot above (07) is the Chrome mobile viewport. Full table, the feature-by-feature record and how to add a
 result: [docs/browser-support.md](docs/browser-support.md).
 
-![Mobile viewport at 412 x 915: the Edit view of the former character demo (no longer bundled)](docs/assets/screenshots/07-mobile-demo-edit.png)
+![Mobile viewport at 412 x 915: the Painted set demo in the Edit view](docs/assets/screenshots/07-mobile-demo-edit.png)
 
 ## Development
 

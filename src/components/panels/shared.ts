@@ -28,6 +28,20 @@ export function randomSeed(): string {
   return String(Math.floor(Math.random() * 2_147_483_647));
 }
 
+/**
+ * The layer endpoint config to use for decomposition. With one server for both roles, the config must
+ * inherit the design entry's URL/key/protocol but name the Layer model and use a timeout long enough for
+ * the longest real decomposition (bucket 1024, 6-7 layers, 10-15 min), so we take the max of all three.
+ */
+export function decomposeLayerConfig(
+  shared: boolean,
+  design: { timeoutMs: number },
+  layer: { timeoutMs: number },
+): { timeoutMs: number } {
+  if (!shared) return { timeoutMs: layer.timeoutMs };
+  return { timeoutMs: Math.max(design.timeoutMs, layer.timeoutMs, 1_800_000) };
+}
+
 /** Capability gate. Before the first test, capabilities are unknown, so the action stays enabled and the provider reports real errors. */
 export function supports(caps: Capabilities | undefined, key: 'generate' | 'edit' | 'decompose' | 'bbox' | 'rig'): boolean {
   return caps ? caps[key] : true;

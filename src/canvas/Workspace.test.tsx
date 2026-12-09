@@ -174,6 +174,24 @@ describe('Workspace rendering', () => {
   });
 });
 
+describe('Workspace selection frame', () => {
+  it('draws the frame around the layer bounds when the mask has not loaded (fallback path)', () => {
+    // When peekContentFraction returns undefined (mask still loading), the frame uses the bounds.
+    const l = layer('a', { bounds: { x: 10, y: 20, w: 100, h: 50 } });
+    useStudio.setState({
+      doc: doc([l]), selectedId: 'a', boxes: [], mode: 'generate',
+      view: { zoom: 1, panX: 0, panY: 0, exploded: 0, showSource: false }, _history: EMPTY_HISTORY, _gesture: null,
+    });
+    const { container } = render(<Workspace />);
+    const handles = [...container.querySelectorAll('[data-handle]')];
+    expect(handles).toHaveLength(5); // 4 corners + 1 rotate
+    // The frame should be at the bounds, not a content rect.
+    const se = handles.find((h) => h.getAttribute('data-handle') === 'se');
+    expect(Number(se!.getAttribute('cx'))).toBeCloseTo(110, 1); // bounds.x + bounds.w
+    expect(Number(se!.getAttribute('cy'))).toBeCloseTo(70, 1); // bounds.y + bounds.h
+  });
+});
+
 describe('Workspace interaction', () => {
   it('click selects the topmost layer under the pointer, and empty space clears the selection and pans', () => {
     setDoc([layer('back', { bounds: { x: 0, y: 0, w: 200, h: 200 } }), layer('front')]);

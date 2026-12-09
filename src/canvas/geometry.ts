@@ -79,20 +79,26 @@ export interface GizmoGeometry {
   center: Pt;
 }
 
-/** Handle positions in doc px. `zoom` keeps the rotate handle a constant on-screen distance. */
-export function gizmoOf(bounds: Rect, t: Transform, zoom: number): GizmoGeometry {
+/**
+ * Handle positions in doc px. `zoom` keeps the rotate handle a constant on-screen distance.
+ * `frame` (the visible content rect, in the same pre-transform space as `bounds`) replaces the
+ * bounds as the handle rectangle; the affine `m` is ALWAYS built from the layer bounds, so the
+ * rotation/scale pivot stays the bounds centre no matter what rectangle the handles hug.
+ */
+export function gizmoOf(bounds: Rect, t: Transform, zoom: number, frame?: Rect): GizmoGeometry {
   const m = layerAffine(bounds, t);
-  const c = centerOf(bounds);
-  const hw = bounds.w / 2;
-  const hh = bounds.h / 2;
+  const f = frame ?? bounds;
+  const c = centerOf(f);
+  const hw = f.w / 2;
+  const hh = f.h / 2;
   const names: CornerName[] = ['nw', 'ne', 'se', 'sw'];
   return {
     corners: names.map((name) => {
       const s = CORNER_SIGN[name];
       return { name, p: applyAffine(m, { x: c.x + s.x * hw, y: c.y + s.y * hh }) };
     }),
-    topMid: applyAffine(m, { x: c.x, y: bounds.y }),
-    rotate: applyAffine(m, { x: c.x, y: bounds.y - ROTATE_HANDLE_OFFSET_PX / Math.max(zoom, 1e-6) }),
+    topMid: applyAffine(m, { x: c.x, y: f.y }),
+    rotate: applyAffine(m, { x: c.x, y: f.y - ROTATE_HANDLE_OFFSET_PX / Math.max(zoom, 1e-6) }),
     center: applyAffine(m, c),
   };
 }
@@ -102,6 +108,14 @@ export function oppositeCornerWorld(bounds: Rect, t: Transform, corner: CornerNa
   const s = CORNER_SIGN[corner];
   const c = centerOf(bounds);
   return applyAffine(layerAffine(bounds, t), { x: c.x - s.x * bounds.w / 2, y: c.y - s.y * bounds.h / 2 });
+}
+
+/** Like `oppositeCornerWorld`, but the frame replaces the bounds as the rectangle (anchor of a
+ * content-corner resize). The affine is still built from the layer bounds. */
+export function oppositeFrameCornerWorld(bounds: Rect, t: Transform, frame: Rect, corner: CornerName): Pt {
+  const s = CORNER_SIGN[corner];
+  const c = centerOf(frame);
+  return applyAffine(layerAffine(bounds, t), { x: c.x - s.x * frame.w / 2, y: c.y - s.y * frame.h / 2 });
 }
 
 export function angleDeg(dx: number, dy: number): number {
@@ -123,22 +137,27 @@ export function rotateTransform(t0: Transform, startAngle: number, nowAngle: num
  * Anchored corner scale. `anchor` is the opposite corner's world point captured at gesture start,
  * so it stays put while the dragged corner follows the pointer (exactly, in the layer's rotated
  * frame). `keepRatio` scales both axes by the mean of the two factors.
+ *
+ * `frame` (the visible content rect, pre-transform space) replaces the bounds as the rectangle
+ * being scaled: the size factors divide the frame's w/h, and the pin keeps the frame's opposite
+ * corner fixed. The resulting transform is still about the bounds centre (same affine as before).
+ * Without `frame` the maths is identical to scaling the bounds themselves.
  */
 export function scaleFromCorner(args: {
-  bounds: Rect; t0: Transform; corner: CornerName; anchor: Pt; pointer: Pt; keepRatio: boolean;
+  bounds: Rect; t0: Transform; corner: CornerName; anchor: Pt; pointer: Pt; keepRatio: boolean; frame?: Rect;
 }): Transform {
-  const { bounds, t0, corner, anchor, pointer, keepRatio } = args;
+  const { bounds, t0, corner, anchor, pointer, keepRatio, frame } = args;
   const s = CORNER_SIGN[corner];
   const rad = (t0.rotation * Math.PI) / 180;
   const cos = Math.cos(rad);
   const sin = Math.sin(rad);
-  // v = Rᵀ (pointer − anchor) = S'·(sx·w, sy·h)  ⇒  S' = v / (corner sign · size)
+  // v = Rᵀ (pointer − anchor) = S'·(sx·fw, sy·fh)  ⇒  S' = v / (corner sign · frame size)
   const dx = pointer.x - anchor.x;
   const dy = pointer.y - anchor.y;
   const vx = cos * dx + sin * dy;
   const vy = -sin * dx + cos * dy;
-  const bw = Math.max(bounds.w, 1e-6);
-  const bh = Math.max(bounds.h, 1e-6);
+  const bw = Math.max((frame ?? bounds).w, 1e-6);
+  const bh = Math.max((frame ?? bounds).h, 1e-6);
   let sx = Math.max(MIN_SCALE, (vx * s.x) / bw);
   let sy = Math.max(MIN_SCALE, (vy * s.y) / bh);
   if (keepRatio) {
@@ -146,10 +165,13 @@ export function scaleFromCorner(args: {
     sx = Math.max(MIN_SCALE, t0.scaleX * k);
     sy = Math.max(MIN_SCALE, t0.scaleY * k);
   }
-  // Keep the opposite corner pinned: t' = anchor − c − R·S'·q_opp, with q_opp = −sign·size/2.
+  // Keep the (frame's) opposite corner pinned: t' = anchor − c − R·S'·q_opp, where c is the
+  // BOUNDS centre (the pivot) and q_opp = frameOppCorner − c, so the pinned point lands on the
+  // frame's opposite corner while the scale stays about the bounds centre.
   const c = centerOf(bounds);
-  const qx = (-s.x * bw) / 2;
-  const qy = (-s.y * bh) / 2;
+  const fc = centerOf(frame ?? bounds);
+  const qx = fc.x - c.x - (s.x * bw) / 2;
+  const qy = fc.y - c.y - (s.y * bh) / 2;
   const rx = cos * (sx * qx) - sin * (sy * qy);
   const ry = sin * (sx * qx) + cos * (sy * qy);
   return { x: anchor.x - c.x - rx, y: anchor.y - c.y - ry, scaleX: sx, scaleY: sy, rotation: t0.rotation };

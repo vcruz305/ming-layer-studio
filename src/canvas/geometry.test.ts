@@ -3,8 +3,8 @@ import type { Layer, Rect, Transform } from '../types';
 import { IDENTITY } from '../types';
 import {
   applyAffine, ALPHA_THRESHOLD, centerOf, CORNER_SIGN, gizmoOf, hitLayer, invertAffine,
-  layerAffine, layerCss, layerCorners, oppositeCornerWorld, pickLayer, rotateTransform, scaleFromCorner,
-  moveTransform, toLocal, type AlphaMask,
+  layerAffine, layerCss, layerCorners, oppositeCornerWorld, oppositeFrameCornerWorld, pickLayer,
+  rotateTransform, scaleFromCorner, moveTransform, toLocal, type AlphaMask,
 } from './geometry';
 
 const close = (a: number, b: number, eps = 1e-7) => expect(Math.abs(a - b)).toBeLessThan(eps);
@@ -111,6 +111,70 @@ describe('gizmo and anchored scaling', () => {
     close(g.corners[2].p.y, 150);
     close(g.rotate.x, 200);
     close(g.rotate.y, 50 - 28 / 2);
+  });
+
+  it('gizmo with a frame hugs the frame corners, not the bounds corners', () => {
+    const frame: Rect = { x: 130, y: 70, w: 140, h: 60 };
+    const g = gizmoOf(B, T(), 1, frame);
+    // nw corner of frame
+    close(g.corners[0].p.x, frame.x);
+    close(g.corners[0].p.y, frame.y);
+    // se corner of frame
+    close(g.corners[2].p.x, frame.x + frame.w);
+    close(g.corners[2].p.y, frame.y + frame.h);
+    // center of frame
+    close(g.center.x, frame.x + frame.w / 2);
+    close(g.center.y, frame.y + frame.h / 2);
+  });
+
+  it('gizmo corners with rotation equal applyAffine(layerAffine(bounds, t), frameCorner)', () => {
+    const frame: Rect = { x: 120, y: 60, w: 160, h: 80 };
+    const t = T({ rotation: 90 });
+    const m = layerAffine(B, t);
+    const g = gizmoOf(B, t, 1, frame);
+    for (let i = 0; i < 4; i++) {
+      const s = CORNER_SIGN[g.corners[i].name];
+      const expected = applyAffine(m, {
+        x: frame.x + (s.x > 0 ? frame.w : 0),
+        y: frame.y + (s.y > 0 ? frame.h : 0),
+      });
+      close(g.corners[i].p.x, expected.x, 1e-6);
+      close(g.corners[i].p.y, expected.y, 1e-6);
+    }
+  });
+
+  it('scaleFromCorner with frame keeps the frame opposite corner fixed (rotation 0)', () => {
+    const frame: Rect = { x: 130, y: 70, w: 140, h: 60 };
+    const t0 = T();
+    const anchor = oppositeFrameCornerWorld(B, t0, frame, 'se');
+    const pointer = { x: anchor.x + 50, y: anchor.y + 30 };
+    const t1 = scaleFromCorner({ bounds: B, t0, corner: 'se', anchor, pointer, keepRatio: false, frame });
+    // Frame's se corner (opposite of anchor) must stay at anchor
+    const aNow = oppositeFrameCornerWorld(B, t1, frame, 'se');
+    close(aNow.x, anchor.x, 1e-6);
+    close(aNow.y, anchor.y, 1e-6);
+  });
+
+  it('scaleFromCorner with frame keeps the frame opposite corner fixed (rotation 30)', () => {
+    const frame: Rect = { x: 130, y: 70, w: 140, h: 60 };
+    const t0 = T({ rotation: 30 });
+    const anchor = oppositeFrameCornerWorld(B, t0, frame, 'nw');
+    const pointer = { x: anchor.x - 40, y: anchor.y - 20 };
+    const t1 = scaleFromCorner({ bounds: B, t0, corner: 'nw', anchor, pointer, keepRatio: false, frame });
+    const aNow = oppositeFrameCornerWorld(B, t1, frame, 'nw');
+    close(aNow.x, anchor.x, 1e-6);
+    close(aNow.y, anchor.y, 1e-6);
+  });
+
+  it('scaleFromCorner without frame is unchanged (no-frame path identical to before)', () => {
+    // Same inputs as the existing test but calling without frame — must match exactly.
+    const t0 = T({ rotation: 25, x: 5, y: -4 });
+    const anchor = oppositeCornerWorld(B, t0, 'se');
+    const pointer = { x: anchor.x + 40, y: anchor.y + 25 };
+    const t1 = scaleFromCorner({ bounds: B, t0, corner: 'se', anchor, pointer, keepRatio: false });
+    const aNow = oppositeCornerWorld(B, t1, 'se');
+    close(aNow.x, anchor.x, 1e-6);
+    close(aNow.y, anchor.y, 1e-6);
   });
 });
 
